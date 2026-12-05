@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 产业深度洞察 · 多赛道分析 | 2026-05-30</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f0f0d;--bg2:#151512;--card:#1c1c18;--card-h:#22221d;--bd:#2a2a25;--bd-g:#3d3d35;
+    --t:#d4cfc4;--t2:#9e9e90;--tm:#737368;--cyan:#5eaaa0;--purple:#9b8ec4;--green:#6b9e6b;--red:#d4756b;--gold:#d4a853;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-width:thin;scrollbar-color:#2a2a25 #0f0f0d}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0a0a0f}::-webkit-scrollbar-thumb{background:#252536}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;overflow-x:hidden}
+  #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px) saturate(180%);background:rgba(15,15,13,0.94);border-bottom:1px solid var(--bd);height:60px}
+  .topnav-in{max-width:1350px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:100%}
+  .brand{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;letter-spacing:1px;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+  .tabs{display:flex;gap:2px;list-style:none;overflow-x:auto}
+  .tab{padding:8px 15px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--t2);cursor:pointer;background:transparent;border:none;white-space:nowrap;transition:all .2s}
+  .tab:hover{color:var(--t);background:rgba(255,255,255,.04)}
+  .tab.on{color:#fff;background:rgba(94,170,160,.12);box-shadow:inset 0 -2px 0 var(--cyan)}
+  .tab.news{color:#d4a853}.tab.news.on{background:rgba(212,168,83,.15);box-shadow:inset 0 -2px 0 var(--gold)}
+  .tab .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block;margin-left:4px;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .main{position:relative;z-index:1;margin-top:60px;min-height:calc(100vh - 60px)}
+  .panel{display:none;padding:32px 24px 60px;max-width:1250px;margin:0 auto;animation:in .25s ease}
+  .panel.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .sl{font-family:'Orbitron',monospace;font-size:11px;font-weight:600;letter-spacing:3px;color:var(--cyan);margin-bottom:8px}
+  .st{font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+  .sd{font-size:14px;color:var(--t2);margin-bottom:24px;line-height:1.7}
+
+  .info-box{background:linear-gradient(135deg,rgba(94,170,160,.06),rgba(155,142,196,.04));border:1px solid rgba(94,170,160,.15);border-radius:14px;padding:24px;margin-bottom:20px}
+  .info-box h3{margin-bottom:12px;font-size:16px}
+  .info-box p,.info-box li{font-size:14px;color:var(--t2);line-height:1.8}
+  .hl-w{color:#d4a853;font-weight:700;background:rgba(212,168,83,.12);padding:1px 3px;border-radius:2px}
+  .hl-r{color:#d88a80;font-weight:600}
+  .hl-c{color:#8ec8b8;font-weight:600}
+  .hl-g{color:#7aaf7a;font-weight:600}
+
+  .sgrid{display:grid;gap:14px}
+  .sgrid2{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+  .sgrid3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .overview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ov-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--bd);border-radius:12px;cursor:pointer;transition:all .3s}
+  .ov-card:hover{background:var(--card-h);border-color:var(--bd-g);transform:translateX(4px)}
+  .ov-icon{font-size:32px;width:48px;text-align:center;flex-shrink:0}
+  .ov-body{min-width:0}
+  .ov-name{font-size:14px;font-weight:700;margin-bottom:4px}
+  .ov-desc{font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ov-meta{text-align:right;flex-shrink:0}
+  .ov-num{font-family:'Orbitron',monospace;font-size:18px;font-weight:800}
+  .ov-unit{font-size:10px;color:var(--tm);margin-top:2px}
+  @media(max-width:768px){.overview-grid{grid-template-columns:1fr}.ov-card{grid-template-columns:auto 1fr auto;gap:10px}}
+  .gc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:22px;transition:all .3s}
+  .gc:hover{background:var(--card-h);border-color:var(--bd-g);transform:translateY(-2px)}
+  .ct{font-size:17px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .cl{list-style:none;padding:0;font-size:13px;color:var(--t2)}
+  .cl li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .cl li:last-child{border-bottom:none}
+  .cl strong{color:var(--t)}
+
+  .tw{overflow-x:auto;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+  .tw table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+  .tw th{padding:14px 14px;text-align:left;font-weight:600;font-size:11px;letter-spacing:.8px;color:var(--t2);border-bottom:1px solid var(--bd);background:rgba(0,0,0,.2)}
+  .tw td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.5}
+  .tw tr:last-child td{border:none}.tw tr:hover td{background:rgba(255,255,255,.01)}
+  .tw td:first-child{font-weight:600;color:var(--t)}
+
+  .sh{font-size:18px;font-weight:800;margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+  .sh2{font-size:15px;font-weight:700;color:var(--cyan);margin:20px 0 10px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10px;font-weight:600;margin:2px;letter-spacing:.3px}
+  .t-up{background:rgba(94,170,160,.14);color:#8ec8b8}
+  .t-mid{background:rgba(155,142,196,.14);color:#b0a3c8}
+  .t-down{background:rgba(107,158,107,.14);color:#7aaf7a}
+  .t-hot{background:rgba(212,168,83,.16);color:#d4a853;font-weight:700}
+
+  /* Stats */
+  .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:20px}
+  .stc{text-align:center;padding:20px 12px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+  .sv{font-family:'Orbitron',monospace;font-size:26px;font-weight:800}
+
+  /* News */
+  .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px}
+  .ni{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:15px;cursor:pointer;transition:all .25s;display:grid;grid-template-columns:85px 1fr auto;gap:10px;align-items:start}
+  .ni:hover{background:var(--card-h);border-color:var(--bd-g);transform:translateX(3px)}
+  .ni.w{border-left:3px solid var(--gold)}.ni.b{border-left:3px solid var(--red)}
+  .nt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)}
+  .nh{font-size:13px;font-weight:600;line-height:1.4}
+  .nh a{color:inherit;text-decoration:none}.nh a:hover{color:var(--cyan)}
+  .filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+  .fc{padding:5px 12px;border-radius:100px;font-size:11px;font-weight:600;border:1px solid var(--bd);background:transparent;color:var(--t2);cursor:pointer;transition:all .2s}
+  .fc.on,.fc:hover{border-color:var(--cyan);color:#8ec8b8;background:rgba(94,170,160,.08)}
+  .fc.watch{border-color:var(--gold);color:#d4a853}
+
+  .footer{border-top:1px solid var(--bd);padding:28px;text-align:center;color:var(--tm);font-size:12px;line-height:1.8;margin-top:30px}
+  .disc{display:inline-block;padding:8px 16px;border-radius:8px;background:rgba(212,117,107,.05);border:1px solid rgba(212,117,107,.1);font-size:11px}
+  @media(max-width:768px){.tabs{overflow-x:auto}.tab{padding:6px 11px;font-size:12px}.sgrid2,.sgrid3,.ng{grid-template-columns:1fr}}
+
+  /* ═══ Company Detail Modal ═══ */
+  .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-overlay.on{display:flex}
+  .modal{background:var(--card);border:1px solid var(--bd-g);border-radius:18px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;padding:36px 32px;position:relative;animation:modalIn .25s ease}
+  @keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--t2);font-size:22px;cursor:pointer;transition:all .2s;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .modal-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .modal h2{font-size:22px;font-weight:800;margin-bottom:6px}
+  .modal .sub{font-size:13px;color:var(--t2);margin-bottom:20px}
+  .modal-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+  .mm{padding:12px 8px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);text-align:center}
+  .mm .val{font-family:'Orbitron',monospace;font-size:15px;font-weight:800;line-height:1.2;word-break:break-all}
+  .mm .lbl{font-size:10px;color:var(--tm);margin-top:4px}
+  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  .modal-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:18px}
+  .modal-card h4{font-size:14px;font-weight:700;margin-bottom:8px}
+  .modal-card ul{list-style:none;padding:0;font-size:12px;color:var(--t2);line-height:1.8}
+  .modal-card li::before{content:'› ';color:var(--tm)}
+  .mini-chart{width:100%;height:50px;margin-top:8px}
+  .co-click{cursor:pointer;border-bottom:2px dotted var(--accent-a);transition:all .2s;position:relative}
+  .co-click:hover{color:var(--accent-a);border-bottom-color:#fff}
+  .co-click::after{content:' 🔍';font-size:10px;opacity:.5}
+  .score-box{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-weight:800;font-size:14px}
+  @media(max-width:768px){.modal-grid{grid-template-columns:1fr}.modal-metrics{grid-template-columns:repeat(3,1fr)}.modal{padding:24px 18px}.mm .val{font-size:13px}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="topnav"><div class="topnav-in">
+  <div class="brand" data-panel="home">AI·DEEP</div>
+  <div class="tabs">
+    <button class="tab on" data-panel="overview">📋 总览</button>
+    <button class="tab" data-panel="compute">🖥️ 算力基建</button>
+    <button class="tab" data-panel="chip">🧠 AI芯片</button>
+    <button class="tab" data-panel="optical">🔌 光模块</button>
+    <button class="tab" data-panel="model">🤖 大模型</button>
+    <button class="tab" data-panel="embody">🦾 具身智能</button>
+    <button class="tab" data-panel="storage">💾 AI+存储</button>
+    <button class="tab" data-panel="pcb">📟 AI+PCB</button>
+    <button class="tab" data-panel="energy">⚡ 算电协同</button>
+    <button class="tab news" data-panel="news24h">📡 快讯<span class="dot"></span></button>
+  </div>
+</div></nav>
+
+<div class="main" id="mainView">
+
+<!-- HOME -->
+<div class="panel on" id="panel-home">
+  <div style="display:flex;align-items:center;justify-content:center;text-align:center;min-height:75vh">
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);margin-bottom:14px">2026-05-30 · 43份券商/机构研报 · 9大核心赛道</div>
+      <h1 style="font-family:'Orbitron',monospace;font-size:clamp(28px,5vw,50px);font-weight:800;line-height:1.15;margin-bottom:16px"><span style="background:linear-gradient(135deg,#5eaaa0,#9b8ec4);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AI 产业深度洞察<br>多赛道交叉分析</span></h1>
+      <p style="font-size:15px;color:var(--t2);max-width:650px;margin:0 auto 28px;line-height:1.7">每个赛道深入分析：<strong style="color:var(--t)">产业重要性</strong> → <strong style="color:var(--t)">市场体量与用量</strong> → <strong style="color:var(--t)">技术方向</strong> → <strong style="color:var(--t)">细分零部件/材料拆解</strong> → <strong style="color:var(--t)">公司分析评分</strong></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="tab on" style="padding:12px 22px;font-size:14px" data-panel="overview">📋 开始浏览</button>
+        <button class="tab news" style="padding:12px 22px;font-size:14px;color:#d4a853;border:1px solid var(--gold)" data-panel="news24h">📡 24h快讯</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="panel" id="panel-overview">
+  <div class="sl">📋 Overview</div>
+  <h2 class="st">AI 产业全景总览</h2>
+  <div class="sg">
+    <div class="stc"><span style="font-size:22px">📊</span><div class="sv" style="color:#8ec8b8">8</div><div style="font-size:12px;color:var(--t2)">核心赛道</div></div>
+    <div class="stc"><span style="font-size:22px">🏢</span><div class="sv" style="color:#b0a3c8">80+</div><div style="font-size:12px;color:var(--t2)">重点公司覆盖</div></div>
+    <div class="stc"><span style="font-size:22px">📄</span><div class="sv" style="color:#d4a853">43</div><div style="font-size:12px;color:var(--t2)">券商/机构研报</div></div>
+    <div class="stc"><span style="font-size:22px">💰</span><div class="sv" style="color:#7aaf7a">$2.6T</div><div style="font-size:12px;color:var(--t2)">2026全球AI支出</div></div>
+    <div class="stc"><span style="font-size:22px">🔌</span><div class="sv" style="color:#d4a853">1,050</div><div style="font-size:12px;color:var(--t2)">数据中心用电(TWh)</div></div>
+    <div class="stc"><span style="font-size:22px">🧠</span><div class="sv" style="color:#b0a3c8">4.4亿</div><div style="font-size:12px;color:var(--t2)">国产AI App月活</div></div>
+  </div>
+  <div class="sh" style="margin-top:8px">📊 产业景气度·供需·估值 — 历史位置全景</div>
+  <div class="sgrid sgrid2" style="margin-bottom:20px">
+    <div class="gc" style="background:linear-gradient(135deg,rgba(107,158,107,.05),rgba(212,117,107,.03));border-color:rgba(107,158,107,.2)">
+      <div class="ct" style="color:#7aaf7a">🔥 景气度：历史峰值区间</div>
+      <div class="cl">
+        <li><strong>当前位置：</strong>AI产业景气度处于有史以来最高区间。费城半导体指数年内暴涨<span class="hl-r">79.3%</span>，超越1995年互联网泡沫时期62%涨幅</li>
+        <li><strong>对比历史：</strong>类似1996-1999年互联网基建期（非2000年泡沫顶峰）——算力基建本质是「淘金热卖铲子」，需求真实且持续</li>
+        <li><strong>关键差异：</strong>本轮驱动来自企业端真实付费（智谱ARR $2.5亿+60x），而非纯概念炒作。Gartner确认2026年企业端AI支出开始真正发力</li>
+        <li><strong>风险信号：</strong>费城半导体指数年初至今涨79.3%，短期拥挤度极高；全球半导体交易已成「最拥挤交易」之一</li>
+      </div>
+    </div>
+    <div class="gc" style="background:linear-gradient(135deg,rgba(212,168,83,.05),rgba(212,117,107,.03));border-color:rgba(212,168,83,.2)">
+      <div class="ct" style="color:#d4a853">⚖️ 供需格局：结构性紧缺 > 全面过剩</div>
+      <div class="cl">
+        <li><strong>极度紧缺：</strong>HBM4(紧缺至2028)、CoWoS封装(台积电产能翻倍仍不够)、1.6T光模块(缺口超300万只)、GPU租赁(6周翻倍)</li>
+        <li><strong>持续偏紧：</strong>CPU(推理时代需求爆发，交货周期12周+)、DDR5/HBM(涨价60-100%)、AI服务器PCB(满产满销)、液冷(渗透初期)</li>
+        <li><strong>趋于平衡：</strong>NAND Flash(产能逐步释放)、普通服务器(传统需求平稳)</li>
+        <li><strong>供过于求风险：</strong>国内AI芯片低端重复建设(10家适配V4，但仅前3家有真实竞争力)；工商储备案高增但实际装机远低于备案</li>
+      </div>
+    </div>
+    <div class="gc" style="background:linear-gradient(135deg,rgba(212,117,107,.06),rgba(212,168,83,.03));border-color:rgba(212,117,107,.2)">
+      <div class="ct" style="color:#d88a80">💰 估值水位：历史极高区间，但高增长部分消化</div>
+      <div class="cl">
+        <li><strong>AI板块整体：</strong>寒武纪PE 303x、海光266x、中际旭创86x（TTM），绝对值处于<span class="hl-r">历史99%分位</span>。5月超80家A股科技公司发布减持公告</li>
+        <li><strong>PEG视角：</strong>中际旭创PEG 0.55(合理)、沪电PEG 0.43(偏低)、寒武纪PEG约1.5(偏高)，增速可部分消化高估值</li>
+        <li><strong>对比2000年互联网泡沫：</strong>当前AI龙头有真实利润（寒武纪净利20.59亿、中际旭创净利108亿），vs 2000年多数互联网公司无盈利。但估值水平已部分price-in 2027年预期</li>
+        <li><strong>机构共识：</strong>全覆盖「买入」评级（无一看空），但多家机构DCF模型显示当前股价已隐含较乐观假设（中际旭创DCF合理估值¥921 vs 现价¥1,161）</li>
+      </div>
+    </div>
+    <div class="gc" style="background:linear-gradient(135deg,rgba(94,170,160,.05),rgba(155,142,196,.03));border-color:rgba(94,170,160,.2)">
+      <div class="ct" style="color:#8ec8b8">🔄 周期位置判断</div>
+      <div class="cl">
+        <li><strong>长周期(8-10年)：</strong>AI处于新一轮需求周期<span class="hl-c">早期偏中段</span>（类比2000年代互联网→2010年代移动互联网→2020年代AI）</li>
+        <li><strong>中周期(4-6年)：</strong>产能周期<span class="hl-r">扩张初期</span>——2026全球CSP资本开支$7000亿+，但产能释放需2-3年（晶圆厂/数据中心建设周期）</li>
+        <li><strong>短周期(3-5季度)：</strong>库存周期<span class="hl-c">主动补库</span>——存储芯片涨价、GPU预定至2026Q3、PCB满产满销</li>
+        <li><strong>综合判断：</strong>当前处于「景气高位、估值偏高、但增长真实」阶段。短期拥挤风险不可忽视（MSCI调整日科创50跌5%），中长期AI产业趋势确定性极高</li>
+      </div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card" style="border-left:3px solid #5eaaa0" onclick="showPanel('compute')">
+      <div class="ov-icon">🖥️</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#8ec8b8">算力基建</div>
+        <div class="ov-desc"><strong>AI产业链核心资产</strong> · 市值万亿美元级。全链通胀：CPU+15%、GPU租赁6周翻倍、云服务全面涨价。催化：算力网升级国家级基础设施</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#8ec8b8">$2.6T</div><div class="ov-unit">全球AI支出·+47%</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #d4a853" onclick="showPanel('chip')">
+      <div class="ov-icon">🧠</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#d4a853">AI芯片</div>
+        <div class="ov-desc"><strong>算力物理载体</strong> · 国产替代最紧迫环节。10家国产芯片厂完成DeepSeek-V4适配，国产份额79%。催化：H20安全风险曝光→自主可控加速</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#d4a853">79%</div><div class="ov-unit">国产份额·$240亿市场</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #9b8ec4" onclick="showPanel('optical')">
+      <div class="ov-icon">🔌</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#b0a3c8">光模块/光互联</div>
+        <div class="ov-desc"><strong>AI集群互联核心</strong> · 光的速度决定AI效率。800G→1.6T→CPO，1.6T缺口超300万只。催化：英伟达Rubin标配1.6T，博通CPO量产</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#b0a3c8">$200亿</div><div class="ov-unit">市场·+40%·缺口300万</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #7aaf7a" onclick="showPanel('model')">
+      <div class="ov-icon">🤖</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#7aaf7a">AI大模型</div>
+        <div class="ov-desc"><strong>产业核心驱动引擎</strong> · 国产模型能力跨过临界点。中国Token调用=美国4.3倍，智谱ARR $2.5亿(+60x)。催化：Agent元年+智能体政策出台</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#7aaf7a">12.96万亿</div><div class="ov-unit">周Token·全球第一</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #d88a80" onclick="showPanel('embody')">
+      <div class="ov-icon">🦾</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#d88a80">具身智能</div>
+        <div class="ov-desc"><strong>十五五国家级未来产业</strong> · 智元年产能10万台。机器人大脑=最大瓶颈。催化：特斯拉百万台工厂2027年开建，国内主机厂数千台出货</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#d88a80">500亿</div><div class="ov-unit">上海2027产业规模目标</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #5eaaa0" onclick="showPanel('storage')">
+      <div class="ov-icon">💾</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#8ec8b8">AI+存储</div>
+        <div class="ov-desc"><strong>推理时代最被低估的瓶颈</strong> · KV Cache成优化关键。HBM4紧缺至2028，DDR5涨价60-100%。催化：3D DRAM初露端倪，长存长鑫跻身全球前列</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#8ec8b8">+105%</div><div class="ov-unit">HBM产能·超级周期</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #9b8ec4" onclick="showPanel('pcb')">
+      <div class="ov-icon">📟</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#b0a3c8">AI+PCB</div>
+        <div class="ov-desc"><strong>电子工业之母</strong> · 高端产能满产满销。AI服务器PCB价值量5-15倍传统。催化：英伟达Rubin→更高层数PCB需求，ABF载板国产替代</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#b0a3c8">$937亿</div><div class="ov-unit">2029全球PCB·净利+70%</div></div>
+    </div>
+    <div class="ov-card" style="border-left:3px solid #7aaf7a" onclick="showPanel('energy')">
+      <div class="ov-icon">⚡</div>
+      <div class="ov-body">
+        <div class="ov-name" style="color:#7aaf7a">算电协同</div>
+        <div class="ov-desc"><strong>AI的尽头是电力</strong> · 算力网升国家级基础设施。数据中心用电Q1 +44%。催化：中卫首个绿电直供项目投运，CBAM碳关税全面施行</div>
+      </div>
+      <div class="ov-meta"><div class="ov-num" style="color:#7aaf7a">229亿kWh</div><div class="ov-unit">Q1数据中心用电·+44%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ 算力基建 ════════ -->
+<div class="panel" id="panel-compute">
+  <div class="sl">🖥️ Sector 01</div>
+  <h2 class="st">算力基础设施 — AI 产业的核心引擎</h2>
+  <p class="sd">数据来源：国金证券《国内算力黄金年代》(2026.5.6)、国泰会议纪要(2026.5.7)、东吴证券算力硬件业绩报告</p>
+
+  <!-- 1. 产业重要性 -->
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>算力基础设施是 <strong style="color:var(--t)">AI 产业链最核心、最底层的资产</strong>。没有算力就没有大模型训练，没有推理就没有 AI 应用落地。<strong style="color:#d88a80">2026年算力产业链已实质性进入全链通胀阶段</strong>，算力短缺程度持续升温，行业景气度正从核心芯片向 AIDC、云与算力服务、配套电力设备等环节全面外溢。</p>
+    <p style="margin-top:10px">国金证券核心判断：<strong style="color:#8ec8b8">「好用的算力本身就是最核心的稀缺资产」</strong>。</p>
+  </div>
+
+  <!-- 2. 市场体量 -->
+  <div class="sh">🔵 二、市场体量与用量</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td>全球AI总支出(2026)</td><td style="color:#d88a80;font-weight:700">$2.596万亿(+47%)</td><td>Gartner 2026.5</td></tr>
+        <tr><td>AI基础设施支出</td><td style="color:#d88a80;font-weight:700">$1.431万亿(占比45%)</td><td>Gartner</td></tr>
+        <tr><td>全球CSP资本开支(2026)</td><td style="color:#d88a80;font-weight:700">突破$7,000亿</td><td>鸿海/多份研报</td></tr>
+        <tr><td>中国智能算力规模(2028E)</td><td style="color:#8ec8b8;font-weight:700">持续翻倍增长</td><td>国金证券</td></tr>
+        <tr><td>国产AI服务器出货量</td><td style="color:#7aaf7a;font-weight:700">同比+123%</td><td>每日经济新闻</td></tr>
+        <tr><td>中国模型周Token调用量</td><td style="color:#d88a80;font-weight:700">12.96万亿(环比+31.48%)</td><td>OpenRouter</td></tr>
+        <tr><td>字节跳动AI资本支出</td><td style="color:#d88a80;font-weight:700">超2,000亿元</td><td>鸿海/产业链调研</td></tr>
+        <tr><td>NVIDIA B200租赁价(6周)</td><td style="color:#d88a80;font-weight:700">$2.31→$4.95/小时(翻倍)</td><td>ORNN</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. 涨价周期全景 -->
+  <div class="sh">🔵 三、算力全链通胀 — 2026年已确认的涨价周期</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>环节</th><th>厂商</th><th>涨价幅度</th><th>时间</th><th>核心驱动</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CPU</strong></td><td>英特尔/AMD</td><td style="color:#d88a80;font-weight:700">+10-15%</td><td>2026.3-4</td><td>推理时代CPU需求爆发，产能瓶颈</td></tr>
+        <tr><td><strong>GPU租赁</strong></td><td>NVIDIA B200现货</td><td style="color:#d88a80;font-weight:700">+114%(6周)</td><td>2026.3-4</td><td>算力供不应求，H系列无货</td></tr>
+        <tr><td><strong>DRAM</strong></td><td>三星/SK海力士</td><td style="color:#d88a80;font-weight:700">+60-100%</td><td>2026Q1</td><td>HBM挤压产能+AI需求爆发</td></tr>
+        <tr><td><strong>NAND</strong></td><td>三星/铠侠</td><td style="color:#d88a80;font-weight:700">翻倍</td><td>2026Q1</td><td>多模态推动存储需求跃升</td></tr>
+        <tr><td><strong>阿里云</strong></td><td>阿里云MU/DDoS</td><td style="color:#d88a80;font-weight:700">+2-50%</td><td>2026.4</td><td>Token调用爆发驱动大厂云优先涨价</td></tr>
+        <tr><td><strong>腾讯云</strong></td><td>混元模型API</td><td style="color:#d88a80;font-weight:700">≈5x</td><td>2026.3</td><td>模型免费→付费切换</td></tr>
+        <tr><td><strong>百度云</strong></td><td>AI算力+文件存储</td><td style="color:#d88a80;font-weight:700">+5-30%</td><td>2026.3</td><td>算力需求溢出</td></tr>
+        <tr><td><strong>CDN</strong></td><td><span class="co-click" onclick="openModal('网宿科技')">网宿科技</span></td><td style="color:#d88a80;font-weight:700">+35-40%</td><td>2026.2</td><td>AI推理流量攀升</td></tr>
+        <tr><td><strong>谷歌云</strong></td><td>Google Cloud</td><td style="color:#d88a80;font-weight:700">+42-100%</td><td>2026.1</td><td>数据传输+AI计算涨价</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4. 细分环节拆解 -->
+  <div class="sh">🔵 四、产业链细分环节与零部件/材料拆解</div>
+  <div class="sgrid sgrid3">
+    <div class="gc"><div class="ct">🖥️ 服务器/机柜</div>
+      <div class="cl">
+        <li><strong>GPU模组：</strong>NVIDIA B200/GB300，单机8卡，价值量$25万+</li>
+        <li><strong>CPU：</strong>Intel Xeon/AMD EPYC/海光CPU，推理时代需求爆发</li>
+        <li><strong>内存：</strong>HBM3E/HBM4，8-12颗/GPU，单颗$3,000+</li>
+        <li><strong>存储：</strong>NVMe SSD 30TB+，企业级QLC</li>
+        <li><strong>网卡：</strong>400G/800G NIC，CX-7/CX-8</li>
+        <li><strong>电源：</strong>3kW+冗余电源，AI服务器价值量$500-800</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔌 光互联/网络</div>
+      <div class="cl">
+        <li><strong>光模块：</strong>800G/1.6T，单台AI服务器配8-16个，$500-3000/个</li>
+        <li><strong>CPO/LPO：</strong>2026核心方向，降低功耗40-60%</li>
+        <li><strong>交换机：</strong>51.2T/102.4T，单端口400G/800G</li>
+        <li><strong>光纤：</strong>SMF/MMF，多模→单模迁移</li>
+        <li><strong>DAC/AEC：</strong>短距互联，替代光模块降成本</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">❄️ 散热/液冷</div>
+      <div class="cl">
+        <li><strong>冷板式液冷：</strong>当前主流，单机柜散热30-50kW</li>
+        <li><strong>浸没式液冷：</strong>下代方向，PUE可低至1.03</li>
+        <li><strong>冷却液：</strong>氟化液/合成油，单价$50-200/升</li>
+        <li><strong>CDU：</strong>冷量分配单元，价值量$3-8万/台</li>
+        <li><strong>曙光数创：</strong>全球液冷PUE最低标杆</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🏗️ AIDC</div>
+      <div class="cl">
+        <li><strong>机柜：</strong>40-100kW/柜，传统仅5-10kW</li>
+        <li><strong>供电：</strong>双路+UPS+柴发，单MW造价¥800-1500万</li>
+        <li><strong>变压器：</strong>110kV→10kV→400V三级变压</li>
+        <li><strong>绿电直供：</strong>中卫云基地50万千瓦光伏+150万千瓦风电</li>
+        <li><strong>算电协同：</strong>从「电支撑算」→「算优化电」</li>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 公司分析 -->
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>2026-2029年全球AI支出CAGR超30%，算力基建直接受益</li><li>中国智能算力规模两年翻两番(2025E)</li><li>国产芯片突破后，2026H2算力基建有望快速增长</li><li>推理时代GPU:CPU从8:1→1:1，CPU/存储/网络需求结构性爆发</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① DeepSeek-V4适配→国产芯片放量</li><li>② 算力网升级国家级基础设施(2026政府工作报告)</li><li>③ COMPUTEX 2026(6/2-5): 英伟达Rubin架构发布</li><li>④ CPU/GPU全链涨价周期确认→业绩兑现加速</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球第一梯队：</strong>中科曙光(超算液冷全球领先)</li><li><strong>进口替代主力：</strong>浪潮信息(国产机柜/AI服务器出货+123%)</li><li><strong>核心受益：</strong>润泽科技(AIDC稀缺标的)、网宿科技(CDN定价权)</li><li>中国ODM交付从单台→整机柜→Pod级跃迁，竞争力全球领先</li></div></div>
+  </div>
+
+  <div class="sh">🔵 五、核心公司深度分析</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>赛道</th><th>核心竞争力</th><th>PE(TTM)</th><th>EPS</th><th>成长验证</th><th style="text-align:center">综合</th></tr></thead>
+      <tbody>
+        <tr><td><span class="hl-w co-click" onclick="openModal('中科曙光')">中科曙光</span></td><td>超算+液冷</td><td>ScaleX640超节点系统；曙光数创浸没式液冷PUE全球最低；国家队超算龙头</td><td style="color:#8ec8b8;font-weight:600">—</td><td style="color:#8ec8b8;font-weight:600">—</td><td>AI服务器出货+123%</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="hl-w co-click" onclick="openModal('浪潮信息')">浪潮信息</span></td><td>AI服务器ODM</td><td>国产机柜超节点出货；交付从单台→整机柜→Pod级；工程溢价能力提升</td><td style="color:#8ec8b8;font-weight:600">—</td><td style="color:#8ec8b8;font-weight:600">—</td><td>毛利率上行通道</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.5</td></tr>
+        <tr><td><span class="hl-w co-click" onclick="openModal('润泽科技')">润泽科技</span></td><td>AIDC</td><td>算力网国家战略核心受益；大厂资本开支跃升推动供需格局优化</td><td style="color:#8ec8b8;font-weight:600">—</td><td style="color:#8ec8b8;font-weight:600">—</td><td>AIDC→涨价周期可期</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.3</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('华勤技术')">华勤技术</span></td><td>服务器ODM</td><td>超节点出货+交付复杂度提升→利润率双升</td><td style="color:#8ec8b8;font-weight:600">—</td><td style="color:#8ec8b8;font-weight:600">—</td><td>格局改善</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('网宿科技')">网宿科技</span></td><td>CDN+云</td><td>CDN率先涨价35-40%，算力推理流量直接受益</td><td style="color:#8ec8b8;font-weight:600">—</td><td style="color:#8ec8b8;font-weight:600">—</td><td>涨价传导</td><td style="text-align:center;font-weight:800;color:#8ec8b8">7.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ AI芯片 ════════ -->
+<div class="panel" id="panel-chip">
+  <div class="sl">🧠 Sector 02</div>
+  <h2 class="st">AI 芯片 — 国产替代核心战场</h2>
+  <p class="sd">数据来源：国金证券算力报告、Bernstein中国AI芯片市场报告、公司2026Q1季报</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>AI芯片是 <strong style="color:var(--t)">算力实现的物理载体</strong>，是整个AI产业链的「发动机」。美国出口管制持续加码背景下，<strong style="color:#d88a80">国产AI芯片替代已从「可选项」变成「必选项」</strong>。国产芯片从「替代可用」向「自主好用」加速升级，2026年国产份额预计从58%跃升至79%。</p>
+  </div>
+
+  <div class="sh">🔵 二、市场体量与用量</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📊 市场规模</div><div class="cl"><li>2026中国AI芯片市场：<strong>240亿美元</strong></li><li>国产份额：79%(vs2025年58%)</li><li>全球GPU租赁规模：月增30%+</li><li>国产算力芯片营收2025：326亿元(+87%)</li></div></div>
+    <div class="gc"><div class="ct">🏭 产能与出货</div><div class="cl"><li>寒武纪预付款18.97亿(锁定上游产能)</li><li>海光信息Q1营收40.34亿(+68%)</li><li>华为昇腾出货81.2万张(国产第一)</li><li>英伟达中国市占率降至55%</li></div></div>
+    <div class="gc"><div class="ct">🔗 适配进展</div><div class="cl"><li><strong>10家国产芯片厂商</strong>完成DeepSeek-V4适配</li><li>寒武纪/昇腾Day0首发适配</li><li>海光DCU-3G获安全可靠I级认证</li><li>下半年昇腾950超节点量产</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、技术方向</div>
+  <div class="sgrid sgrid2">
+    <div class="gc"><div class="ct">🧬 GPU路线(英伟达/国产GPU)</div>
+      <div class="cl">
+        <li><strong>当前：</strong>Blackwell GB200/300量产，算力密度提升3-5x</li>
+        <li><strong>下一代：</strong>Rubin架构(COMPUTEX 2026展示)，2026H2量产</li>
+        <li><strong>国产对标：</strong>昇腾950超节点、寒武纪思元新一代</li>
+        <li><strong>关键指标：</strong>FP16算力/TDP功耗/显存带宽/HBM容量</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔲 ASIC路线(博通/平头哥/昆仑芯)</div>
+      <div class="cl">
+        <li><strong>当前：</strong>谷歌TPU v6/Amazon Trainium3/平头哥真武910</li>
+        <li><strong>趋势：</strong>ASIC SAM从$150-200亿(2024)→$600-900亿(2027)</li>
+        <li><strong>优势：</strong>性价比高于GPU(特定场景)，功耗更低</li>
+        <li><strong>国产：</strong>百度昆仑芯/阿里平头哥/清微智能(可重构)</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">⚡ 推理芯片(边缘/端侧)</div>
+      <div class="cl">
+        <li><strong>当前：</strong>推理时代来临，GPU:CPU配比从8:1→1:1</li>
+        <li><strong>趋势：</strong>NPU/端侧AI芯片(手机/PC/眼镜)</li>
+        <li><strong>国产：</strong>芯原股份(NPU IP)、云天励飞(边缘推理)</li>
+        <li><strong>关键：</strong>能效比(TOPS/W)取代峰值算力为核心指标</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔗 互联与封装</div>
+      <div class="cl">
+        <li><strong>NVLink：</strong>GPU间互联带宽900GB/s+</li>
+        <li><strong>Chiplet：</strong>先进封装→降低单片成本，提升良率</li>
+        <li><strong>HBM：</strong>HBM4 12Hi堆叠，带宽1.5TB/s+</li>
+        <li><strong>CoWoS：</strong>台积电产能翻倍仍供不应求</li>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">🔵 四、细分芯片/零部件成本拆解</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>产品</th><th>核心组成</th><th>成本占比</th><th>关键供应商</th><th>国产替代状态</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AI训练GPU</strong></td><td>计算Die+HBM+CoWoS封装+PCB</td><td>HBM 40-50% / 芯片Die 30-35% / 封装 10-15%</td><td>台积电/三星/海力士</td><td>寒武纪/昇腾(7nm,追赶中)</td></tr>
+        <tr><td><strong>AI推理芯片</strong></td><td>芯片Die+DDR5+FC-BGA封装</td><td>Die 50-60% / 内存 20-25% / 封装 8-12%</td><td>台积电/海光/三星</td><td>海光DCU/昇腾(已可用)</td></tr>
+        <tr><td><strong>HBM4</strong></td><td>12层DRAM堆叠+逻辑Die+TSV+微凸块</td><td>DRAM 60% / TSV 15% / 逻辑Die 15%</td><td>SK海力士/三星</td><td>暂无(长鑫存储研发中)</td></tr>
+        <tr><td><strong>CoWoS封装</strong></td><td>硅中介层+微凸块+C4凸块+基板</td><td>中介层 30% / 基板 25% / 组装 25%</td><td>台积电</td><td>长电/通富(XDFOI追赶)</td></tr>
+        <tr><td><strong>ABF载板</strong></td><td>ABF树脂+铜箔+激光钻孔</td><td>材料 40% / 制造 40% / 检测 20%</td><td>味之素/揖斐电</td><td>深南电路/兴森科技(验证中)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>2026中国AI芯片240亿美元→2029年1.34万亿人民币(沙利文预测)</li><li>国产份额79%(2026)→2029年预计超85%</li><li>GPU/ASIC/端侧AI芯片三线并进，端侧SoC场景井喷</li><li>交换芯片国产化率极低，有望成下一个高赔率国产替代方向</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① DeepSeek-V4发布→10家国产芯片厂Day0适配</li><li>② 英伟达H20安全风险曝光→AI芯片自主可控势在必行</li><li>③ 昇腾950超节点下半年量产→国产芯片供给改善</li><li>④ 9款国产AI芯片获「安全可靠」I级认证</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球对比：</strong>国产GPU性能≈英伟达上一代(3-5年差距)，推理场景已可用</li><li><strong>格局变迁：</strong>从华为/寒武纪/海光「三足鼎立」→10家「群雄逐鹿」</li><li><strong>核心标的：</strong>寒武纪(净利+185%)、海光信息(DCU I级认证)、芯原股份(NPU IP)</li><li>中国AI芯片厂商从「替代可用」→「自主好用」加速升级</li></div></div>
+  </div>
+
+  <div class="sh">🔵 五、10家国产AI芯片厂完整名录与评分</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>核心产品</th><th>DeepSeek适配</th><th>技术壁垒</th><th>PE(TTM)</th><th>产能/生态</th><th style="text-align:center">综合</th></tr></thead>
+      <tbody>
+        <tr><td><span class="hl-w co-click" onclick="openModal('寒武纪')">寒武纪</span></td><td>思元系列AI训练/推理芯片</td><td>Day 0 vLLM全适配</td><td>9.5(软硬一体优化)</td><td style="color:#d88a80;font-weight:600">303x</td><td>9.5(预付+154%锁定产能)</td><td style="text-align:center;font-weight:800;color:#d4a853">9.4</td></tr>
+        <tr><td>华为昇腾</td><td>昇腾910B/950系列</td><td>Day 0全系列适配</td><td>9.5(达芬奇架构)</td><td style="color:var(--tm)">—(未上市)</td><td>9.5(生态最强)</td><td style="text-align:center;font-weight:800;color:#d4a853">9.5</td></tr>
+        <tr><td><span class="hl-w co-click" onclick="openModal('海光信息')">海光信息</span></td><td>DCU深算系列</td><td>DCU完成适配</td><td>9.0(类CUDA生态)</td><td style="color:#d88a80;font-weight:600">266x</td><td>8.5(x86兼容+DCU稀缺)</td><td style="text-align:center;font-weight:800;color:#d4a853">8.8</td></tr>
+        <tr><td>摩尔线程</td><td>MTT S5000全功能GPU</td><td>适配V4-Flash</td><td>7.5</td><td>7.0</td><td style="text-align:center;font-weight:800;color:#9b8ec4">7.3</td></tr>
+        <tr><td>沐曦股份</td><td>AI芯片</td><td>适配V4-Flash</td><td>7.5</td><td>6.5</td><td style="text-align:center;font-weight:800;color:#9b8ec4">7.0</td></tr>
+        <tr><td>百度昆仑芯</td><td>昆仑芯AI芯片</td><td>适配V4-Flash</td><td>7.5</td><td>7.5(百度生态)</td><td style="text-align:center;font-weight:800;color:#9b8ec4">7.5</td></tr>
+        <tr><td>阿里平头哥</td><td>真武810E/910</td><td>适配V4-Flash</td><td>8.0</td><td>8.0(阿里云生态)</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.0</td></tr>
+        <tr><td>天数智芯</td><td>AI芯片</td><td>适配V4-Flash</td><td>6.5</td><td>6.0</td><td style="text-align:center;font-weight:800;color:#8ec8b8">6.3</td></tr>
+        <tr><td>清微智能</td><td>RPU可重构芯片</td><td>适配V4-Flash</td><td>7.0(可重构架构独特)</td><td>6.0</td><td style="text-align:center;font-weight:800;color:#8ec8b8">6.5</td></tr>
+        <tr><td>曦望</td><td>S2芯片</td><td>适配V4-Flash</td><td>6.0</td><td>5.5</td><td style="text-align:center;font-weight:800;color:#8ec8b8">5.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ 光模块 ════════ -->
+<div class="panel" id="panel-optical">
+  <div class="sl">🔌 Sector 03</div>
+  <h2 class="st">光模块/光互联 — AI 算力的高速公路</h2>
+  <p class="sd">数据来源：国金证券算力报告、华安证券OCS光交换机深度、东吴证券算力硬件报告、LightCounting</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>光模块是 <strong style="color:var(--t)">AI算力集群互联的核心载体</strong>——没有光的传输，GPU集群只是一堆孤岛。AI大模型训练需要海量GPU/TPU协同，对通信带宽、时延和功耗提出极高要求。<strong style="color:#d88a80">光模块从800G→1.6T→CPO/LPO，是AI产业链中最确定的量价齐升赛道之一。</strong>数据通信光互联2026年市场增速约40%，规模近$200亿。</p>
+  </div>
+
+  <div class="sh">🔵 二、市场体量与用量</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td>2026数据通信光互联市场</td><td style="color:#d88a80;font-weight:700">≈$200亿(+40% YoY)</td><td>LightCounting</td></tr>
+        <tr><td>1.6T光模块缺口(2026)</td><td style="color:#d88a80;font-weight:700">超300万只</td><td>产业调研</td></tr>
+        <tr><td>全球OCS光交换机市场</td><td style="color:#d88a80;font-weight:700">$7.8亿(2025)→$20.2亿(2031), CAGR 17.2%</td><td>华安证券</td></tr>
+        <tr><td>CPO渗透率(2026E)</td><td style="color:#8ec8b8;font-weight:700">快速提升，预计2028年占光模块市场20%+</td><td>LightCounting</td></tr>
+        <tr><td>硅光模块份额</td><td style="color:#7aaf7a;font-weight:700">加速替代传统III-V方案，2026年占比升至30%+</td><td>LightCounting</td></tr>
+        <tr><td>单AI集群光模块用量</td><td style="color:#d88a80;font-weight:700">10,000 GPU集群需8,000-32,000个800G光模块</td><td>英伟达/谷歌</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 三、技术方向与路线图</div>
+  <div class="sgrid sgrid2">
+    <div class="gc"><div class="ct">⚡ 1. 光模块速率升级：800G→1.6T→3.2T</div>
+      <div class="cl">
+        <li><strong>2025主流：</strong>800G OSFP/QSFP-DD，单通道100G/200G</li>
+        <li><strong>2026过渡：</strong>1.6T OSFP，单通道200G，英伟达Rubin标配</li>
+        <li><strong>2027+：</strong>3.2T，单通道400G，共封装/硅光深度融合</li>
+        <li><strong>核心：</strong>DSP芯片(博通/Marvell)仍是瓶颈，LPO绕过DSP降低功耗40-60%</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔥 2. CPO(共封装光学)— 颠覆性技术</div>
+      <div class="cl">
+        <li><strong>原理：</strong>将光引擎直接与交换芯片封装在同一基板，消除电信号传输瓶颈</li>
+        <li><strong>优势：</strong>功耗↓50-70%、带宽密度↑5-10x、延迟↓10x</li>
+        <li><strong>代表：</strong>博通(Bailly CPO)、英伟达(Spectrum-X CPO)、台积电(COUPE)</li>
+        <li><strong>2026节点：</strong>博通51.2T Bailly CPO量产，英伟达102.4T CPO送样</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔌 3. LPO(线性驱动可插拔)</div>
+      <div class="cl">
+        <li><strong>原理：</strong>移除功耗最大的DSP芯片，用线性驱动+SerDes直驱</li>
+        <li><strong>优势：</strong>功耗↓40-50%、成本↓30%、延迟↓5x</li>
+        <li><strong>劣势：</strong>传输距离受限(<5km)，需要交换机侧协同</li>
+        <li><strong>定位：</strong>800G/1.6T短期方案，与CPO长期互补</li>
+      </div>
+    </div>
+    <div class="gc"><div class="ct">🔄 4. OCS光交换机 — 新蓝海</div>
+      <div class="cl">
+        <li><strong>原理：</strong>MEMS微镜阵列全光信号交换，无需光电转换</li>
+        <li><strong>场景：</strong>Scale-Up(TPUv4集群 48台OCS/4096芯片)+Scale-Out(Jupiter)+DCI</li>
+        <li><strong>市场：</strong>2025年$7.8亿→CAGR 17.2%→2031年$20.2亿</li>
+        <li><strong>核心器件：</strong>MEMS微镜阵列(赛微电子/英唐智控)，技术壁垒最高</li>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">🔵 四、细分产品层级与价值量拆解</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>层级</th><th>产品</th><th>速率</th><th>单价(2026)</th><th>单集群用量(万GPU)</th><th>技术路线</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tier 0: 芯片级</strong></td><td>CPO引擎 (硅光芯片+EIC+PIC)</td><td>51.2T/102.4T</td><td style="color:#d88a80">$800-1500/引擎</td><td>8-16个/交换机</td><td>硅光+3D封装</td></tr>
+        <tr><td><strong>Tier 1: 模块级</strong></td><td>1.6T OSFP光模块</td><td>1.6Tbps</td><td style="color:#d88a80">$1,500-3,000</td><td>8,000-16,000个</td><td>EML/SiPho+DSP</td></tr>
+        <tr><td><strong>Tier 1B</strong></td><td>1.6T LPO光模块</td><td>1.6Tbps</td><td>$800-1,500</td><td>8,000-16,000个</td><td>线性直驱(无DSP)</td></tr>
+        <tr><td><strong>Tier 2: 模块级</strong></td><td>800G DR8/FR8</td><td>800Gbps</td><td>$400-800</td><td>16,000-32,000个</td><td>EML/SiPho+LPO</td></tr>
+        <tr><td><strong>Tier 3: 交换机级</strong></td><td>OCS光交换机</td><td>136口/320口</td><td>$15-30万/台</td><td>48台/4096芯片</td><td>MEMS微镜</td></tr>
+        <tr><td><strong>核心器件</strong></td><td>DSP芯片</td><td>—</td><td>$50-100/颗</td><td>每模块1颗</td><td>博通(80%+份额)>>Marvell</td></tr>
+        <tr><td><strong>核心器件</strong></td><td>EML/CW激光器</td><td>200G PAM4</td><td>$10-30/颗</td><td>每模块4-8颗</td><td>Lumentum/相干/三安</td></tr>
+        <tr><td><strong>核心器件</strong></td><td>硅光芯片(PIC)</td><td>—</td><td>$20-50/片</td><td>每模块1片</td><td>Intel/中际旭创/光迅</td></tr>
+        <tr><td><strong>OCS核心器件</strong></td><td>MEMS微镜阵列</td><td>136/320通道</td><td>$3-8万/阵列</td><td>每台OCS 1个</td><td>赛微电子/英唐智控</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>2026数据通信光互联≈$200亿→2030年$500亿+，CAGR 25%+</li><li>单AI集群光模块用量每代GPU翻倍(Rubin vs Blackwell)</li><li>CPO市场2025年$8亿→2030年$70亿+(CAGR 50%+)</li><li>硅光模块占比从15%(2024)→50%+(2030)，结构性替代</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① 英伟达Rubin标配1.6T光模块(2026H2量产)</li><li>② 博通51.2T Bailly CPO首次量产(2026)</li><li>③ COMPUTEX 2026黄仁勋展示新架构光互联</li><li>④ 谷歌TPU v7集群扩大→OCS需求爆发</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球光模块龙头：</strong>中际旭创(全球第一)、新易盛/天孚通信(全球前五)</li><li><strong>硅光布局：</strong>光迅科技/华工科技/剑桥科技硅光模块出货</li><li><strong>CPO/OCS：</strong>赛微电子(MEMS微镜量产)、英唐智控(OCS全制程)</li><li>中国光模块产业全球份额超40%，800G/1.6T领先全球</li></div></div>
+  </div>
+
+  <div class="sh">🔵 五、核心公司深度分析</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>核心产品</th><th>AI光互联竞争力</th><th>PE(TTM)</th><th>EPS(TTM)</th><th>毛利率</th><th style="text-align:center">评分</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#d4a853;font-weight:700"><span class="co-click" onclick="openModal('中际旭创')">中际旭创</span></td><td>800G/1.6T光模块</td><td>全球光模块份额第一；英伟达/谷歌核心供应商</td><td style="color:#d88a80;font-weight:600">86x</td><td style="color:#7aaf7a;font-weight:600">¥13.47</td><td style="color:#d4a853;font-weight:600">46%</td><td style="text-align:center;font-weight:800;color:#d4a853">9.5</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('新易盛')">新易盛</span></td><td>800G/1.6T光模块</td><td>全球前五；800G LPO方案领先；北美大客户深度绑定</td><td style="color:#d88a80;font-weight:600">61x</td><td style="color:#7aaf7a;font-weight:600">¥2.80(Q1)</td><td style="color:#d4a853;font-weight:600">49%</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('天孚通信')">天孚通信</span></td><td>光器件(FA/隔离器/透镜)</td><td>全球光器件龙头；CPO封装上游核心受益；英伟达光引擎代工</td><td style="color:#d88a80;font-weight:600">161x</td><td style="color:#7aaf7a;font-weight:600">¥20.17亿(净利)</td><td style="color:#d4a853;font-weight:600">57%</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('光迅科技')">光迅科技</span></td><td>光模块+硅光芯片</td><td>国产硅光方案领先；央企背景；800G/1.6T硅光模块送样</td><td style="color:#d88a80;font-weight:600">—</td><td style="color:#7aaf7a;font-weight:600">—</td><td style="color:#d4a853;font-weight:600">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.3</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('华工科技')">华工科技</span></td><td>光模块+激光</td><td>800G模块批量出货；CPO技术储备；高校产学研背景</td><td style="color:#d88a80;font-weight:600">—</td><td style="color:#7aaf7a;font-weight:600">—</td><td style="color:#d4a853;font-weight:600">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.0</td></tr>
+        <tr><td style="color:#8ec8b8;font-weight:700"><span class="co-click" onclick="openModal('赛微电子')">赛微电子</span></td><td>MEMS微镜(OCS核心器件)</td><td>国内MEMS工艺领军者；瑞典Silex量产MEMS-OCS；北京Fab3试产</td><td style="color:#d88a80;font-weight:600">—</td><td style="color:#7aaf7a;font-weight:600">—</td><td style="color:#d4a853;font-weight:600">35%</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('英唐智控')">英唐智控</span></td><td>OCS全制程+MEMS微振镜</td><td>拟收购光隆集成→OCS全制程布局；工业MEMS微振镜已批量</td><td style="color:#d88a80;font-weight:600">—</td><td style="color:#7aaf7a;font-weight:600">—</td><td style="color:#d4a853;font-weight:600">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('剑桥科技')">剑桥科技</span></td><td>800G光模块+CPO</td><td>CPO技术先发布局；北美市场渠道；800G批量交付</td><td style="color:#d88a80;font-weight:600">—</td><td style="color:#7aaf7a;font-weight:600">—</td><td style="color:#d4a853;font-weight:600">—</td><td style="text-align:center;font-weight:800;color:#8ec8b8">7.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ 大模型 ════════ -->
+<div class="panel" id="panel-model">
+  <div class="sl">🤖 Sector 03</div>
+  <h2 class="st">AI 大模型 — 产业核心驱动引擎</h2>
+  <p class="sd">数据来源：国金证券算力报告、东吴证券AI应用报告、OpenRouter数据、各公司官方定价</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>大模型是 <strong style="color:var(--t)">AI产业链的核心驱动引擎</strong>——模型的每一次能力跃升，都直接创造上游算力需求和下游应用空间。2026年标志性转折：<strong style="color:#d88a80">国产模型能力跨过临界点</strong>，从「抽卡」跨越至「稳定输出可用结果」，真实推动算力需求爆发。</p>
+  </div>
+
+  <div class="sh">🔵 二、市场体量与关键指标</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📊 全球市场</div><div class="cl"><li>2026Q1全球大模型总收入：<strong>$207亿</strong></li><li>Anthropic 31.4% | OpenAI 29% | Google 12.1%</li><li>全球AI模型支出$326亿(+110%)</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国市场</div><div class="cl"><li>周Token调用量：<strong>12.96万亿(环比+31%)</strong></li><li>= 美国4.3倍</li><li>国产App月活：<strong>4.4亿</strong></li><li>智谱API ARR: <strong>$2.5亿(+60x)</strong></li></div></div>
+    <div class="gc"><div class="ct">💰 定价指标</div><div class="cl"><li>GPT-5.5输出价: <strong>$180/百万token</strong></li><li>DeepSeek-V4输出价: <strong>¥24元(≈$3.3)</strong></li><li>性价比差距：<strong>≈1/50</strong></li><li>DeepSeek价格仍在快速下调中</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、技术方向与路线图</div>
+  <div class="sgrid sgrid2">
+    <div class="gc"><div class="ct">🧬 1. 长程智能体(Agent)</div>
+      <div class="cl"><li>2026年最重要的scaling方向(中信证券)</li><li>从Vibe Coding→Agentic Engineering</li><li>GPT-5.5可自主完成人类20小时工程任务</li><li>DeepSeek-V4：Agent作为独立专家方向单独训练</li></div></div>
+    <div class="gc"><div class="ct">📐 2. 长上下文延伸</div>
+      <div class="cl"><li>GPT-5.5: 100万Token窗口</li><li>DeepSeek-V4: 1200万Token(SubCube架构)</li><li>Kimi K2.6: 多智能体集群突破上限</li><li>百万Token推理成本降至商业可行水平</li></div></div>
+    <div class="gc"><div class="ct">💰 3. 定价权二元分化</div>
+      <div class="cl"><li><strong>OpenAI路线:</strong> 算力霸权→昂贵API→高端生产力标准</li><li><strong>DeepSeek路线:</strong> 算法效率→极低成本→重新定义AI定价</li><li>全球AI产业形成不可调和的两极格局</li></div></div>
+    <div class="gc"><div class="ct">🔬 4. 推理优化技术</div>
+      <div class="cl"><li>CSA+HCA混合注意力(KV Cache压缩至传统10%)</li><li>Muon优化器替代AdamW</li><li>MoE架构→降显存/提吞吐→压缩推理成本</li><li>工具调用格式: JSON→XML(降低转义错误)</li></div></div>
+  </div>
+
+  <div class="sh">🔵 四、主要厂商 API 定价全景对比</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>模型</th><th>输入(百万token)</th><th>输出(百万token)</th><th>vs GPT-5.5输出价</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(212,117,107,.06)"><td><strong>GPT-5.5</strong></td><td>$5(缓存)/$10</td><td style="color:#d88a80;font-weight:700">$180</td><td>基准</td><td>算力霸权路线</td></tr>
+        <tr><td>Claude Opus 4.7</td><td>$5</td><td>$25</td><td>14%</td><td>安全/高端企业</td></tr>
+        <tr><td>Gemini 3.1 Pro</td><td>$2-4</td><td>$12-18</td><td>7-10%</td><td>多模态/谷歌生态</td></tr>
+        <tr style="background:rgba(94,170,160,.06)"><td><span class="hl-w">DeepSeek-V4-Pro</span></td><td style="color:#7aaf7a;font-weight:700">¥0.025-12</td><td style="color:#7aaf7a;font-weight:700">¥24</td><td style="color:#7aaf7a;font-weight:700">≈1/50</td><td>算法效率路线</td></tr>
+        <tr style="background:rgba(94,170,160,.06)"><td><span class="hl-w">DeepSeek-V4-Flash</span></td><td style="color:#7aaf7a;font-weight:700">¥0.2-1</td><td style="color:#7aaf7a;font-weight:700">¥2</td><td style="color:#7aaf7a;font-weight:700">≈1/150</td><td>极致性价比</td></tr>
+        <tr><td>GLM-5.1</td><td>¥6-8</td><td>¥24-28</td><td>≈1/5</td><td>MaaS平台/港股上市</td></tr>
+        <tr><td>Qwen3.6-Plus</td><td>¥2</td><td>¥12</td><td>≈1/12</td><td>开源生态</td></tr>
+        <tr><td>Kimi K2.6</td><td>¥1.1-6.5</td><td>¥27</td><td>≈1/5</td><td>C端+长上下文</td></tr>
+        <tr><td>MiniMax M2.7</td><td>¥2.1</td><td>¥8.4</td><td>≈1/20</td><td>全球化C端</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>全球大模型收入2026Q1 $207亿，年化增速>100%</li><li>中国周Token调用12.96万亿(+31%周环比)，居全球第一</li><li>Agent化+多模态+推理降本三浪叠加，Token消耗指数级增长</li><li>智谱日均4.2万亿token→隐含日均千万元级营收潜力</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① DeepSeek-V4/GPT-5.5/Claude Opus 4.7 同日发布→全球模型竞赛白热化</li><li>② 国产模型ARR跃进式增长(智谱$2.5亿+60x, MiniMax $1.5亿)</li><li>③ 智能体政策专项出台(2026.5)→19个典型应用场景</li><li>④ 下半年国产昇腾950超节点批量上市→推理成本再降</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球十大调用量中国占五席</strong>，跻身全球AI第一梯队</li><li>智谱AI港股上市「全球大模型第一股」(市值579亿港元)</li><li>MiniMax港股上市(C端收入70%+海外70%+，全球化典范)</li><li>定价权二元格局：中国走算法效率路线→性价比碾压→抢占全球市场份额</li></div></div>
+  </div>
+
+  <div class="sh">🔵 五、核心公司分析</div>
+  <div class="sgrid sgrid3">
+    <div class="gc"><div class="ct">🚀 DeepSeek</div><div class="cl"><li><strong>定位：</strong>开源旗手，算法效率极致</li><li><strong>技术壁垒：</strong>V4 Codeforces分>GPT-5.4；CSA+HCA注意力；Muon优化器；100万→1200万上下文</li><li><strong>商业策略：</strong>以极致性价比抢占全球份额，下半年适配昇腾950后价格再降</li><li><strong>不可替代性：⭐⭐⭐⭐⭐</strong> 重新定义AI成本基准</li></div></div>
+    <div class="gc"><div class="ct">📊 智谱AI</div><div class="cl"><li><strong>定位：</strong>港股上市「全球大模型第一股」</li><li><strong>商业模式：</strong>MaaS「放大器+环路」飞轮；API ARR $2.5亿(+60x)；三度涨价仍供不应求</li><li><strong>技术：</strong>GLM-5开源SOTA，744B参数，自研Slime框架</li><li><strong>估值：</strong>市值578.9亿港元</li></div></div>
+    <div class="gc"><div class="ct">🌟 MiniMax</div><div class="cl"><li><strong>定位：</strong>「模型+应用」双轮驱动</li><li><strong>特点：</strong>ARR超$1.5亿；C端收入70%+海外收入70%+</li><li><strong>稀缺性：</strong>唯一走OpenAI/Anthropic平台化路线的中国公司</li><li><strong>估值：</strong>千亿人民币合理，乐观2027年2000亿</li></div></div>
+    <div class="gc"><div class="ct">🌙 Kimi(月之暗面)</div><div class="cl"><li><strong>定位：</strong>长上下文+多智能体集群</li><li><strong>优势：</strong>K2.6周调用1.58万亿token登顶；$20亿融资</li><li><strong>壁垒：</strong>多智能体集群架构突破行业上限</li><li><strong>估值：</strong>千亿人民币级</li></div></div>
+  </div>
+</div>
+
+<!-- ════════ 具身智能 ════════ -->
+<div class="panel" id="panel-embody">
+  <div class="sl">🦾 Sector 04</div>
+  <h2 class="st">具身智能 — AI 物理化落地的终极场景</h2>
+  <p class="sd">数据来源：东吴证券《大脑：具身智能落地的关键》(2025.10)、《关节轴承迎人形机器人发展浪潮》(2025.10)、36氪/行业报道</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>具身智能被列入 <strong style="color:var(--t)">「十五五」国家级未来产业（与6G并列）</strong>。人形机器人 = Agentic AI + Physical AI，是AI从数字世界走向物理世界的终极场景。核心逻辑链：<strong style="color:#d88a80">大脑是最大瓶颈</strong>（王兴兴："现在最大问题是模型问题"）→ 大脑突破后，肢体/零部件需求全面爆发。</p>
+  </div>
+
+  <div class="sh">🔵 二、市场体量与用量预测</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">🏭 产能规划</div><div class="cl"><li>成都智元基地：年产能<strong>10万台</strong>(首批200台已下线)</li><li>上海目标2027年核心产业规模<strong>500亿</strong></li><li>台积电三年内机器人芯片产能扩大两倍</li></div></div>
+    <div class="gc"><div class="ct">🧠 大脑公司估值</div><div class="cl"><li>银河通用：¥115亿(中国最高)</li><li>Physical Intelligence(美)：$24亿</li><li>Skild AI(美)：$45亿</li><li>Tesla Optimus：未单独估值</li></div></div>
+    <div class="gc"><div class="ct">🔩 单台机器人零部件用量</div><div class="cl"><li>关节轴承：<strong>100-150个</strong>(单台¥1-7.5万)</li><li>减速器：<strong>20-40个</strong>(单台¥3-8万)</li><li>伺服电机：<strong>30-50个</strong>(单台¥3-6万)</li><li>传感器：视觉+力觉+触觉(¥0.5-1.5万)</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、技术路线(三大路线并行)</div>
+  <div class="sgrid sgrid2">
+    <div class="gc"><div class="ct">1️⃣ 端到端VLA(视觉-语言-动作)</div><div class="cl"><li><strong>代表：</strong>Tesla Optimus、Figure AI(Helix)、Physical Intelligence(π)</li><li><strong>优势：</strong>单一模型直接从感知到动作，泛化潜力最大</li><li><strong>劣势：</strong>数据需求极大，仍有很大改善空间</li></div></div>
+    <div class="gc"><div class="ct">2️⃣ 大脑+小脑分层</div><div class="cl"><li><strong>代表：</strong>通研院(中国)、智元机器人</li><li><strong>优势：</strong>模块化/可泛化/可解释，工程落地最快</li><li><strong>劣势：</strong>模块间通信损失，端到端性能可能受限</li></div></div>
+    <div class="gc"><div class="ct">3️⃣ 世界模型</div><div class="cl"><li><strong>代表：</strong>Google DeepMind、OpenAI、Skild AI</li><li><strong>优势：</strong>内建物理世界认知，规划能力最强</li><li><strong>劣势：</strong>研究仍处于特别早期阶段</li></div></div>
+    <div class="gc"><div class="ct">4️⃣ 中美路径分化</div><div class="cl"><li><strong>美国：</strong>「仿真优先」(NVIDIA GR00T: 11h生成78万条合成轨迹)</li><li><strong>中国：</strong>「真实优先」(亦庄/张江/帕西尼物理数据工厂)</li><li><strong>中国优势：</strong>VTLA路线，触觉数据护城河天然属于制造业深厚的国家</li></div></div>
+  </div>
+
+  <div class="sh">🔵 四、细分零部件/材料深度拆解</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>零部件</th><th>单台用量</th><th>单价</th><th>单台价值量</th><th>核心供应商</th><th>国产替代率</th></tr></thead>
+      <tbody>
+        <tr><td><strong>关节轴承</strong>(衬垫自润滑)</td><td>100-150个</td><td>¥100-500</td><td><strong>¥10,000-75,000</strong></td><td>龙溪股份(75%国内份额)、长盛轴承</td><td>高(>80%)</td></tr>
+        <tr><td><strong>谐波减速器</strong></td><td>15-25个</td><td>¥1,500-3,000</td><td><strong>¥22,500-75,000</strong></td><td>绿的谐波、来福谐波、日本哈默纳科</td><td>中(50-60%)</td></tr>
+        <tr><td><strong>RV减速器</strong></td><td>5-10个</td><td>¥3,000-8,000</td><td><strong>¥15,000-80,000</strong></td><td>双环传动、日本纳博特斯克</td><td>低(20-30%)</td></tr>
+        <tr><td><strong>行星滚柱丝杠</strong></td><td>10-15个</td><td>¥1,000-3,000</td><td><strong>¥10,000-45,000</strong></td><td>恒而达、瑞士Rollvis</td><td>低(15-25%)</td></tr>
+        <tr><td><strong>伺服电机</strong></td><td>30-50个</td><td>¥500-2,000</td><td><strong>¥15,000-100,000</strong></td><td>汇川技术、禾川科技、鸣志电器</td><td>中(40-55%)</td></tr>
+        <tr><td><strong>灵巧手模组</strong></td><td>2只</td><td>¥10,000-30,000/只</td><td><strong>¥20,000-60,000</strong></td><td>鸣志电器、兆威机电</td><td>中(40%)</td></tr>
+        <tr><td><strong>力/触觉传感器</strong></td><td>20-40个</td><td>¥200-1,000</td><td><strong>¥4,000-40,000</strong></td><td>柯力传感、汉威科技</td><td>低(20-30%)</td></tr>
+        <tr><td><strong>IMU</strong></td><td>3-8个</td><td>¥100-500</td><td><strong>¥300-4,000</strong></td><td>芯动联科、美泰科技</td><td>中(45%)</td></tr>
+        <tr><td><strong>关节轴承衬垫材料</strong></td><td>—</td><td>PTFE织物/PTFE纤维</td><td>关键技术壁垒</td><td>龙溪股份(自研衬垫)</td><td>高</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 五、核心公司分析</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>细分</th><th>核心竞争力</th><th>PE(TTM)</th><th style="text-align:center">评分</th></tr></thead>
+      <tbody>
+        <tr><td>Tesla Optimus</td><td>本体+大脑</td><td>全球最强机器人工程能力+AI全栈</td><td style="color:var(--tm)">—(未单独上市)</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.5</td></tr>
+        <tr><td>智元机器人</td><td>本体+大脑(中国)</td><td>成都年产能10万台；端到端方案</td><td>⭐⭐⭐⭐</td><td style="text-align:center;font-weight:800;color:#d4a853">8.8</td></tr>
+        <tr><td>通研院</td><td>专门大脑(中国)</td><td>与宇树合作；大小脑分层路线；通智大脑联盟</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.5</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('龙溪股份')">龙溪股份</span></td><td>关节轴承</td><td>国内市占率75%/全球15%；C919配套；衬垫自研</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('绿的谐波')">绿的谐波</span></td><td>谐波减速器</td><td>国产替代先锋；人形机器人量产核心受益</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.5</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('汇川技术')">汇川技术</span></td><td>伺服电机/驱动</td><td>国产伺服龙头；工业+机器人双轮驱动</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>2025-2040年中国人形机器人产业规模CAGR超50%</li><li>特斯拉规划2027年底建设<strong>100万台/年</strong>工厂产能</li><li>2027年有望在导览/工业/物流场景具备商业化价值</li><li>供应链窗口期远短于电动车→战略决断要早</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① 特斯拉Optimus小批量量产(2026)</li><li>② 国内主机厂今年出货数千台→数十亿订单</li><li>③ 机器人大模型突破=激活大规模产业化的钥匙</li><li>④ 价值量排序：执行器>灵巧手>电机>减速器>传感器</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>供应链龙头：</strong>龙溪股份(关节轴承75%国内份额/C919配套)</li><li><strong>汽车Tier1跨界：</strong>拓普/三花/汇川执行器总成切入</li><li><strong>差异化优势：</strong>中国VTLA路线，触觉数据护城河天然属于制造业大国</li><li>短期靠商务切入，长期靠降本能力获得大份额</li></div></div>
+  </div>
+
+</div>
+
+<!-- ════════ AI+存储 ════════ -->
+<div class="panel" id="panel-storage">
+  <div class="sl">💾 Sector 05</div>
+  <h2 class="st">AI+存储 — 新超级周期起点</h2>
+  <p class="sd">数据来源：国金证券《AI驱动存储新周期》(2025.11.28)、东吴证券算力硬件业绩报告、TrendForce</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>存储是 <strong style="color:var(--t)">AI推理时代最被低估的瓶颈环节</strong>。2026Q1存储行业营收536.75亿(+196.73%)，毛利率50.4%(+30.7pct)。三大核心驱动：<strong style="color:#d88a80">1)大模型推理KV Cache膨胀 → 2)多模态数据从KB→TB→EB → 3)推理降本→应用爆发→存储需求指数级增长</strong>。</p>
+  </div>
+
+  <div class="sh">🔵 二、三重周期嵌套框架</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">⏳ 长周期(8-10年)</div><div class="cl"><li><strong>需求周期</strong></li><li>PC→手机→服务器→<strong>AI</strong></li><li>AI是新一轮需求驱动力</li><li>每轮长周期存储市场跃升一个台阶</li></div></div>
+    <div class="gc"><div class="ct">🏭 中周期(4-6年)</div><div class="cl"><li><strong>产能周期</strong></li><li>2026 DRAM Capex 613亿美元(+14%)</li><li>NAND Capex 222亿美元(+5%)</li><li>HBM扩产但产能增量有限</li></div></div>
+    <div class="gc"><div class="ct">📦 短周期(3-5季度)</div><div class="cl"><li><strong>库存周期</strong></li><li>DRAM 2026Q1涨价60-70%</li><li>NAND 闪存供应价翻倍</li><li>主动补库阶段</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、存储产品层级与AI用量</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>存储层级</th><th>产品</th><th>容量/性能</th><th>AI中角色</th><th>紧缺程度</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tier 0: GPU内存</strong></td><td>HBM3E/HBM4</td><td>80-192GB/GPU, 3.35-6TB/s带宽</td><td>训练/推理核心显存</td><td style="color:#d88a80;font-weight:700">极度紧缺→2028</td></tr>
+        <tr><td><strong>Tier 1: CPU内存</strong></td><td>DDR5-8800</td><td>512GB-2TB/节点</td><td>KV Cache/模型参数缓存</td><td style="color:#d88a80;font-weight:700">紧缺</td></tr>
+        <tr><td><strong>Tier 2: 本地SSD</strong></td><td>NVMe PCIe 5.0 SSD</td><td>30-120TB/节点</td><td>训练数据缓存/推理KV Cache卸载</td><td style="color:#d4a853;font-weight:700">偏紧</td></tr>
+        <tr><td><strong>Tier 3: 网络存储</strong></td><td>全闪存阵列/QLC SSD</td><td>PB级</td><td>训练数据集/模型检查点</td><td>中等</td></tr>
+        <tr><td><strong>Tier 4: 对象/冷存储</strong></td><td>HDD 30TB+/磁带</td><td>EB级</td><td>历史数据归档/原始语料</td><td>充足</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>AI Capex将新增<strong>百亿美金</strong>存储需求(开源证券测算)</li><li>HBM需求2025-2028 CAGR超60%</li><li>KV Cache卸载至SSD/3D DRAM等新方案加速渗透</li><li>3D DRAM初露端倪→存储架构变革新周期</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① HBM4紧缺持续至2028→存储超级周期延长</li><li>② 推理成本下降→多模态应用爆发→存储需求跃升</li><li>③ 长存长鑫持续扩产→国产存储跻身全球前列</li><li>④ DDR5渗透率超70%→澜起科技接口芯片量价齐升</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>存储芯片：</strong>长存(Xtacking 3D NAND)跻身全球TOP3，长鑫DRAM追赶中</li><li><strong>接口芯片：</strong>澜起科技全球DDR5接口市场份额前列</li><li><strong>模组/主控：</strong>江波龙/佰维存储全球份额持续提升</li><li>中国在HBM领域仍有差距，3D DRAM新赛道有望弯道超车</li></div></div>
+  </div>
+
+  <div class="sh">🔵 四、核心公司</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>核心产品</th><th>AI驱动逻辑</th><th>不可替代性</th><th style="text-align:center">评分</th></tr></thead>
+      <tbody>
+        <tr><td>三星电子</td><td>HBM3E/HBM4 + DDR5 + NAND</td><td>全球HBM产能最大，2026Q1 DRAM涨价60-70%</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.5</td></tr>
+        <tr><td>SK海力士</td><td>HBM3E(领先) + DDR5</td><td>HBM良率行业最高，DDR5统一涨40%</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.3</td></tr>
+        <tr><td>美光科技</td><td>HBM3E + DDR5 + NAND</td><td>年内涨225%首跻万亿市值</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.8</td></tr>
+        <tr><td><span class="hl-w co-click" onclick="openModal('澜起科技')">澜起科技</span></td><td>DDR5内存接口芯片</td><td>DDR5时代接口芯片量价齐升，AI服务器标配</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.5</td></tr>
+        <tr><td>铠侠</td><td>3D NAND(218层+)</td><td>NAND供应价翻倍，QLC/PLC持续演进</td><td>⭐⭐⭐</td><td style="text-align:center;font-weight:800;color:#8ec8b8">7.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ AI+PCB ════════ -->
+<div class="panel" id="panel-pcb">
+  <div class="sl">📟 Sector 06</div>
+  <h2 class="st">AI+PCB — 结构性增长引擎</h2>
+  <p class="sd">数据来源：华金证券《算力系列报告之PCB》(2025.9.30)、东吴证券算力硬件业绩报告</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>PCB是<strong style="color:var(--t)">所有电子元器件的物理载体</strong>，被誉为「电子工业之母」。AI算力硬件迭代对PCB提出三大核心要求：<strong style="color:#d88a80">高频高速 + 低信号损耗 + 高散热性能</strong>。AI服务器单台PCB价值量<strong style="color:#d88a80">5-15倍</strong>于传统服务器。2026Q1 PCB板块营收825亿元(+30%)，净利润80亿(+51%)，<strong style="color:#7aaf7a">量价齐升</strong>。</p>
+  </div>
+
+  <div class="sh">🔵 二、市场体量</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">🌍 全球市场</div><div class="cl"><li>2024: $750亿 → <strong>2029: $937亿</strong></li><li>CAGR: 4.6%</li><li>高多层PCB：2029年<strong>$1,710亿</strong></li></div></div>
+    <div class="gc"><div class="ct">📟 高阶HDI</div><div class="cl"><li>2024占比47% → <strong>2029占比57%</strong></li><li>2029市场规模<strong>$96亿</strong></li><li>AI加速HDI需求爆发</li></div></div>
+    <div class="gc"><div class="ct">💰 PCB板块业绩</div><div class="cl"><li>2025营收3014亿(+25.72%)</li><li>2025净利280亿(+70%)</li><li>26Q1营收825亿(+30%)净利80亿(+51%)</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、AI服务器PCB：细分材料与价值量拆解</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>PCB类型</th><th>层数</th><th>材料等级</th><th>AI服务器用量</th><th>单台价值量</th><th>核心供应商</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GPU载板(ABF)</strong></td><td>14-18层</td><td>ABF树脂+低CTE</td><td>8片/台(B200 8-GPU)</td><td style="color:#d88a80;font-weight:700">$40-60/片→$320-480/台</td><td>揖斐电/新光电气/深南电路</td></tr>
+        <tr><td><strong>主板/背板</strong></td><td>24-36层</td><td>Ultra-Low-Loss(Df<0.002)</td><td>1-2片/台</td><td style="color:#d88a80;font-weight:700">$500-1,500/片</td><td>沪电股份/<span class="co-click" onclick="openModal('鹏鼎控股')">鹏鼎控股</span></td></tr>
+        <tr><td><strong>加速卡PCB</strong></td><td>16-22层</td><td>Low-Loss/Mid-Loss</td><td>8片/台(1片/GPU)</td><td style="color:#d88a80;font-weight:700">$80-150/片→$640-1,200/台</td><td>胜宏科技/深南电路</td></tr>
+        <tr><td><strong>交换机PCB</strong></td><td>28-40层</td><td>Ultra-Low-Loss</td><td>1-4片/交换机</td><td style="color:#d88a80;font-weight:700">$1,000-3,000/片</td><td>沪电股份/深南电路</td></tr>
+        <tr><td><strong>电源PCB</strong></td><td>6-10层</td><td>高Tg/厚铜</td><td>4-8片/台</td><td>$50-150/片</td><td>景旺电子/崇达技术</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 四、关键材料升级路径</div>
+  <div class="sgrid sgrid3">
+    <div class="gc"><div class="ct">🪵 CCL(覆铜板)</div><div class="cl"><li>FR-4 → Mid-Loss → <strong>Low-Loss → Ultra-Low-Loss</strong></li><li>趋肤效应→低粗糙度反转铜箔(RTF)</li><li>AI覆铜板(M7/M8)已涨价</li><li><strong>核心标的：</strong>生益科技/南亚新材</li></div></div>
+    <div class="gc"><div class="ct">🧵 电子布</div><div class="cl"><li>E-glass → <strong>Q布(低介电常数)</strong></li><li>Q布Dk<3.5(vs E-glass Dk~6.0)</li><li>可能颠覆传统玻纤布路线</li><li><strong>核心标的：</strong>宏和科技/菲利华</li></div></div>
+    <div class="gc"><div class="ct">🔩 铜箔</div><div class="cl"><li>常规铜箔 → <strong>RTF(反转铜箔)</strong></li><li>超低粗糙度降低趋肤效应损耗</li><li>HVLP铜箔为下一代方向</li><li><strong>核心标的：</strong>铜冠铜箔/德福科技</li></div></div>
+  </div>
+
+  <div class="sh">🔵 增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>全球PCB 2029年$937亿，高阶HDI占比升至57%</li><li>AI覆铜板(M7/M8)+ABF载板+BT载板已涨价，量价齐升</li><li>英伟达Rubin/谷歌V8/亚马逊T3大量出货→下半年需求再加速</li><li>PCB板块2025年净利+70%，26Q1+51%→高景气持续</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① AI服务器单台PCB价值量5-15x传统→龙头业绩持续超预期</li><li>② 高阶HDI+ABF载板供不应求→高端产能紧缺涨价</li><li>③ 国产大模型Token爆发→国内AI服务器出货量+123%</li><li>④ Q布/Low-Loss材料迭代→结构性升级红利</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球领先：</strong>沪电股份/深南电路进入全球AI服务器PCB核心供应链</li><li><strong>ABF载板破局：</strong>深南电路/兴森科技国产替代(日系垄断打破)</li><li><strong>高端CCL追赶：</strong>生益科技/南亚新材M7/M8已量产</li><li>中国PCB产业链全球份额超50%，AI高端化持续升级</li></div></div>
+  </div>
+
+  <div class="sh">🔵 五、核心公司评分</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>公司</th><th>核心产品</th><th>AI PCB竞争力</th><th>不可替代性</th><th style="text-align:center">评分</th></tr></thead>
+      <tbody>
+        <tr><td><span class="co-click" onclick="openModal('沪电股份')">沪电股份</span></td><td>企业通信/高速板</td><td>AI服务器高速板龙头，海外大客户核心供应商</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('深南电路')">深南电路</span></td><td>封装基板+PCB</td><td>ABF载板国产替代先锋，高壁垒</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#d4a853">9.0</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('胜宏科技')">胜宏科技</span></td><td>HDI+高多层板</td><td>HDI产能充裕，结构升级直接受益</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.5</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('鹏鼎控股')">鹏鼎控股</span></td><td>消费电子+服务器</td><td>全球最大PCB厂，多元化布局</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.3</td></tr>
+        <tr><td><span class="co-click" onclick="openModal('东山精密')">东山精密</span></td><td>FPC+硬板+结构件</td><td>软硬板+结构件一站式方案</td><td style="color:var(--tm)">—</td><td style="text-align:center;font-weight:800;color:#9b8ec4">8.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ 算电协同 ════════ -->
+<div class="panel" id="panel-energy">
+  <div class="sl">⚡ Sector 07</div>
+  <h2 class="st">算电协同 + 工商储</h2>
+  <p class="sd">数据来源：东吴证券《商业模式多样化》(2026.5.6)、开源证券算电协同报告、新闻联播</p>
+
+  <div class="sh">🔵 一、产业定位与重要性</div>
+  <div class="info-box">
+    <p>2026年《政府工作报告》提出实施超大规模智算集群、<strong style="color:var(--t)">算电协同</strong>等新基建工程。算力网正式升级为<strong style="color:#d88a80">国家级基础设施（与水、电、路并列）</strong>。互联网数据服务用电量2026Q1达<strong style="color:#d88a80">229亿千瓦时(+44%)</strong>，占全社会用电量接近1%。</p>
+  </div>
+
+  <div class="sh">🔵 二、算电协同两大核心逻辑</div>
+  <div class="sgrid sgrid2" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📍 空间协同</div><div class="cl"><li><strong>算力跟着绿电走</strong></li><li>算力项目布局宁夏/内蒙古等新能源富集区</li><li>中卫云基地：50万千瓦光伏+150万千瓦风电→绿电直供算力园区</li><li>减少西电东送长距离传输损耗</li><li>2025年园区绿电占比超65%</li></div></div>
+    <div class="gc"><div class="ct">⏱️ 时间协同</div><div class="cl"><li><strong>算力跟着电价走</strong></li><li>光伏充足/电价低谷时→集中大模型训练等高负荷计算</li><li>实现能源消耗与用电成本最优配置</li><li>从「电支撑算」→「算优化电」跨越</li></div></div>
+  </div>
+
+  <div class="sh">🔵 三、工商储6大商业模式(东吴证券)</div>
+  <div class="tw" style="margin-bottom:16px">
+    <table>
+      <thead><tr><th>模式</th><th>场景</th><th>经济性</th><th>核心驱动</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1.光+储自用</strong></td><td>工商业企业</td><td>德国回收期<strong>4.21年</strong>(125kW+250kWh)</td><td>高电价区域节约电费</td></tr>
+        <tr><td><strong>2.峰谷套利</strong></td><td>独立工商储</td><td>德国综合价差≈€0.18/kWh，回收期<strong>4.21年</strong></td><td>电价波动创造套利空间</td></tr>
+        <tr><td><strong>3.辅助服务</strong></td><td>调频/调峰</td><td>德国FCR收益10-25€/MW/h，回收期<strong>3.94年</strong></td><td>容量电价长期合同(最长15年)</td></tr>
+        <tr><td><strong>4.缺电刚需</strong></td><td>非洲/东南亚/乌克兰</td><td>替代柴油，年节省>160万元(孟加拉案例)</td><td>电网薄弱/频繁停电</td></tr>
+        <tr><td><strong>5.瞬时响应</strong></td><td>半导体/医疗/数据中心</td><td>μs级切换 vs 柴油10-15秒启动</td><td>高敏感负荷零中断</td></tr>
+        <tr><td><strong>6.碳关税/ESG</strong></td><td>出口企业</td><td>CBAM 2026.1施行+苹果/谷歌供应链要求</td><td>100%绿电强制要求</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">🔵 四、2026全球工商储预测</div>
+  <div class="sgrid sgrid3">
+    <div class="gc"><div class="ct">🌍 海外</div><div class="cl"><li><strong>17.8GWh (+82% YoY)</strong></li><li>欧洲12.4GWh(翻倍)</li><li>澳大利亚/东南亚步入爆发前夜</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国</div><div class="cl"><li><strong>15.9GWh (+51% YoY)</strong></li><li>零碳园区2030年12GWh空间</li><li>台区储能新增量</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心标的</div><div class="cl"><li>德业/固德威/阳光电源/海博思创</li><li>曙光数创(液冷/北交所)</li><li>并行科技(算力服务/北交所)</li></div></div>
+
+  <div class="sh">增长前景与核心催化剂</div>
+  <div class="sgrid sgrid3" style="margin-bottom:16px">
+    <div class="gc"><div class="ct">📈 增长前景</div><div class="cl"><li>互联网数据服务用电2026Q1 <strong>229亿kWh(+44%)</strong></li><li>全球工商储2026海外17.8GWh(+82%)+中国15.9GWh(+51%)</li><li>数据中心电力需求1,050TWh→2028翻倍</li><li>八大国家枢纽智算规模占全国超80%</li></div></div>
+    <div class="gc"><div class="ct">⚡ 核心催化剂</div><div class="cl"><li>① 首个算电协同绿电直供项目投运(中卫50万kW+150万kW)</li><li>② 算力网升级国家级基础设施→与水/电/路并列</li><li>③ CBAM碳关税2026.1施行→工商储刚需</li><li>④ 零碳园区试点扩容→规模化落地</li></div></div>
+    <div class="gc"><div class="ct">🇨🇳 中国上市公司地位</div><div class="cl"><li><strong>全球逆变器龙头：</strong>阳光电源(大储+工商储TOP3)</li><li><strong>户储→工商储升级：</strong>德业股份/固德威海外渠道领先</li><li><strong>液冷标杆：</strong>曙光数创(全球液冷PUE最低)</li><li>中国储能+绿电+算力协同全产业链优势突出</li></div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ════════ 24h快讯 ════════ -->
+<div class="panel" id="panel-news24h">
+  <div class="sl">📡 Live Feed</div><h2 class="st">24h AI产业快讯</h2>
+  <div class="filter-row">
+    <button class="fc on" data-nf="all">全部(15)</button>
+    <button class="fc watch" data-nf="watched">⭐关注(12)</button>
+    <button class="fc" data-nf="breaking">🔴重大(5)</button>
+    <button class="fc" data-nf="policy">📋政策(3)</button>
+    <button class="fc" data-nf="market">📊市场(10)</button>
+  </div>
+  <div class="ng">
+    <div class="ni b w" data-nt="breaking watched market" data-url="https://www.163.com/dy/article/KS87ISN505568W0A.html"><div><div class="nt">11:37</div><div style="font-size:10px;color:var(--tm)">05-30</div></div><div class="nh"><a href="https://www.163.com/dy/article/KS87ISN505568W0A.html" target="_blank"><span class="hl-w co-click" onclick="openModal('寒武纪')">寒武纪</span>大涨9%，<span class="hl-w co-click" onclick="openModal('海光信息')">海光信息</span>涨停，<span class="hl-w co-click" onclick="openModal('澜起科技')">澜起科技</span>狂飙17%</a></div><div style="font-size:10px;color:var(--tm)">东方财富</div></div>
+    <div class="ni b w" data-nt="breaking watched market" data-url="https://finance.eastmoney.com/a/202605293753229561.html"><div><div class="nt">10:15</div><div style="font-size:10px;color:var(--tm)">05-30</div></div><div class="nh"><a href="https://finance.eastmoney.com/a/202605293753229561.html" target="_blank"><span class="hl-r">史上最大芯片融资</span>：阿波罗/黑石为Anthropic筹<span class="hl-r">360亿美元</span>债务</a></div><div style="font-size:10px;color:var(--tm)">东方财富</div></div>
+    <div class="ni w" data-nt="watched market" data-url="https://www.chnfund.com/article/AR44f59f27-7c51-5364-ac2d-3a210da2882b"><div><div class="nt">09:50</div><div style="font-size:10px;color:var(--tm)">05-30</div></div><div class="nh"><a href="https://www.chnfund.com/article/AR44f59f27-7c51-5364-ac2d-3a210da2882b" target="_blank">半导体全线爆发，<span class="hl-w">中芯国际</span>AI芯片订单饱满</a></div><div style="font-size:10px;color:var(--tm)">中国基金报</div></div>
+    <div class="ni b w" data-nt="breaking watched market" data-url="https://cj.sina.com.cn/articles/view/1905628462/7195952e01901oe1y"><div><div class="nt">15:00</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://cj.sina.com.cn/articles/view/1905628462/7195952e01901oe1y" target="_blank">MSCI调整生效：<span class="hl-w">中芯国际</span>/<span class="hl-w co-click" onclick="openModal('寒武纪')">寒武纪</span>/<span class="hl-w co-click" onclick="openModal('海光信息')">海光信息</span>领跌</a></div><div style="font-size:10px;color:var(--tm)">新浪财经</div></div>
+    <div class="ni w" data-nt="watched market" data-url="https://paper.cnstock.com/html/2026-05/29/content_2223226.htm"><div><div class="nt">20:30</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://paper.cnstock.com/html/2026-05/29/content_2223226.htm" target="_blank"><span class="hl-w co-click" onclick="openModal('澜起科技')">澜起科技</span>股东询价转让1%，20家机构接盘<span class="hl-r">30.58亿</span></a></div><div style="font-size:10px;color:var(--tm)">上海证券报</div></div>
+    <div class="ni b w" data-nt="breaking watched market" data-url="https://news.qq.com/rain/a/20260530A01UUA00"><div><div class="nt">18:00</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://news.qq.com/rain/a/20260530A01UUA00" target="_blank">半导体减持共振：大基金减持<span class="hl-w">中芯国际</span>至7.99%</a></div><div style="font-size:10px;color:var(--tm)">腾讯财经</div></div>
+    <div class="ni w" data-nt="watched market" data-url="https://bond.stockstar.com/SN2026052800035400.shtml"><div><div class="nt">16:45</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://bond.stockstar.com/SN2026052800035400.shtml" target="_blank"><span class="hl-w">圣泉集团</span>可转债获证监会批复同意注册</a></div><div style="font-size:10px;color:var(--tm)">证券之星</div></div>
+    <div class="ni" data-nt="tech" data-url="https://cn.investing.com/news/stock-market-news/article-3392660"><div><div class="nt">14:20</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://cn.investing.com/news/stock-market-news/article-3392660" target="_blank">COMPUTEX 2026：黄仁勋展示Rubin GPU+Vera CPU</a></div><div style="font-size:10px;color:var(--tm)">Investing</div></div>
+    <div class="ni" data-nt="policy" data-url="https://m.sohu.com/a/1028148980_121925623"><div><div class="nt">16:00</div><div style="font-size:10px;color:var(--tm)">05-29</div></div><div class="nh"><a href="https://m.sohu.com/a/1028148980_121925623" target="_blank">算力网升级国家级基础设施，Token套餐9.9元起</a></div><div style="font-size:10px;color:var(--tm)">搜狐/政策</div></div>
+    <div class="ni w" data-nt="watched market" data-url="https://www.chinastarmarket.cn/detail/2311512"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://www.chinastarmarket.cn/detail/2311512" target="_blank"><span class="hl-w co-click" onclick="openModal('寒武纪')">寒武纪</span>Q1营收<span class="hl-r">28.85亿(+159%)</span>净利10.13亿</a></div><div style="font-size:10px;color:var(--tm)">科创板日报</div></div>
+    <div class="ni w" data-nt="watched market tech" data-url="https://stcn.com/article/detail/3895869.html"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://stcn.com/article/detail/3895869.html" target="_blank"><span class="hl-w co-click" onclick="openModal('海光信息')">海光信息</span>Q1营收<span class="hl-r">40.34亿(+68%)</span>DCU-3G获认证</a></div><div style="font-size:10px;color:var(--tm)">证券时报</div></div>
+    <div class="ni" data-nt="tech" data-url="https://www.chinastarmarket.cn/detail/2160186"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://www.chinastarmarket.cn/detail/2160186" target="_blank">DeepSeek-V4发布当日<span class="hl-r">8家国产芯片Day0适配</span></a></div><div style="font-size:10px;color:var(--tm)">科创板日报</div></div>
+    <div class="ni" data-nt="policy" data-url="https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_5ea5b1663f264fcea69df0ab00d1f6f3.html"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_5ea5b1663f264fcea69df0ab00d1f6f3.html" target="_blank">八部门「AI+制造」：打造<span class="hl-r">1000个工业智能体</span></a></div><div style="font-size:10px;color:var(--tm)">工信部</div></div>
+    <div class="ni" data-nt="market tech" data-url="https://www.donews.com/news/detail/4/6533984.html"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://www.donews.com/news/detail/4/6533984.html" target="_blank">GPT-5.5与DeepSeek-V4同日发布，定价权正式分野</a></div><div style="font-size:10px;color:var(--tm)">DoNews</div></div>
+    <div class="ni" data-nt="market tech" data-url="https://www.nbd.com.cn/rss/zaker/articles/4377743.html"><div><div class="nt">—</div><div style="font-size:10px;color:var(--tm)">05-28</div></div><div class="nh"><a href="https://www.nbd.com.cn/rss/zaker/articles/4377743.html" target="_blank">AI算力2025&26Q1全景扫描：<span class="hl-w co-click" onclick="openModal('寒武纪')">寒武纪</span>/<span class="hl-w">海光</span>领跑</a></div><div style="font-size:10px;color:var(--tm)">每日经济新闻</div></div>
+  </div>
+</div>
+
+</div>
+
+<footer class="footer"><div class="container">
+  <p><strong>AI·DEEP</strong> — AI 产业深度洞察 · 多赛道交叉分析</p>
+  <p style="margin-top:6px">数据来源：国金证券、东吴证券、华金证券、开源证券、方正证券、麦高证券、国信证券、信达证券、华安证券、西南证券、华龙证券、华鑫证券、山西证券、华夏幸福、中国信通院、世界银行、国际可再生能源署、经合组织、联合国贸发会议、世界经济论坛 · 共43份券商/机构研报</p>
+  <p>生成时间 2026-05-30 ｜ 基于 C:\Users\dongyongkang\OneDrive\2. 学习\5. 投资\投资知识\3. AI-智能应用\ 目录下全部研报</p>
+  <div class="disc">⚠️ 免责声明：本报告信息仅供参考研究，不构成投资建议。评分为主观分析，投资决策请以官方披露为准。</div>
+</div></footer>
+
+<!-- ═══ COMPANY DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('on')">✕</button>
+    <h2 id="modal-title"></h2>
+    <div class="sub" id="modal-sub"></div>
+    <div id="modal-score" style="margin-bottom:16px"></div>
+    <div class="modal-metrics" id="modal-metrics"></div>
+    <div class="modal-grid">
+      <div class="modal-card" style="border-left:3px solid var(--green)"><h4 style="color:#7aaf7a">✅ 核心优势</h4><ul id="modal-strengths"></ul></div>
+      <div class="modal-card" style="border-left:3px solid var(--red)"><h4 style="color:#d88a80">⚠️ 风险与劣势</h4><ul id="modal-weaknesses"></ul></div>
+    </div>
+    <div class="modal-card" style="border-left:3px solid var(--gold)"><h4 style="color:#d4a853">⚡ 核心催化剂</h4><ul id="modal-catalysts"></ul></div>
+    <p style="font-size:11px;color:var(--tm);margin-top:14px;text-align:center">数据来源：Yahoo Finance/同花顺/东方财富/券商研报 · 2026年5月</p>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let pts=[];
+function rs(){canvas.width=innerWidth;canvas.height=innerHeight}rs();addEventListener('resize',rs);
+class P{constructor(){this.reset();this.y=Math.random()*canvas.height}reset(){this.x=Math.random()*canvas.width;this.y=-10;this.size=Math.random()*1.5+.4;this.speedY=Math.random()*.3+.08;this.speedX=Math.random()*.12-.06;this.opacity=Math.random()*.35+.08}update(){this.y+=this.speedY;this.x+=this.speedX;if(this.y>canvas.height+10)this.reset()}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=`rgba(212,168,83,${this.opacity})`;ctx.fill()}}
+for(let i=0;i<60;i++){let p=new P();p.y=Math.random()*canvas.height;pts.push(p)}
+(function an(){ctx.clearRect(0,0,canvas.width,canvas.height);pts.forEach(p=>{p.update();p.draw()});requestAnimationFrame(an)})();
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  const panel=document.getElementById('panel-'+id);if(panel)panel.classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  const tab=document.querySelector(`[data-panel="${id}"]`);
+  if(tab&&tab.classList.contains('tab'))tab.classList.add('on');
+  history.replaceState(null,'','#'+id);document.getElementById('mainView').scrollIntoView()
+}
+document.querySelectorAll('[data-panel]').forEach(el=>{el.addEventListener('click',()=>showPanel(el.dataset.panel))});
+const hash=location.hash.slice(1);
+if(hash&&document.getElementById('panel-'+hash))showPanel(hash);else showPanel('overview');
+document.querySelectorAll('.fc').forEach(chip=>{chip.addEventListener('click',()=>{
+  document.querySelectorAll('.fc').forEach(c=>c.classList.remove('on'));chip.classList.add('on');
+  const f=chip.dataset.nf;
+  document.querySelectorAll('.ni').forEach(item=>{
+    if(f==='all'){item.style.display='';return}
+    item.style.display=(item.dataset.nt||'').includes(f)?'':'none';
+  });
+})});
+document.querySelectorAll('.ni').forEach(item=>{item.addEventListener('click',e=>{if(e.target.closest('a'))return;const u=item.dataset.url;if(u)open(u,'_blank')})});
+
+// ═══ Company Modal System ═══
+const companyData={
+'中际旭创':{code:'300308',price:'1,161',pe:'87x(TTM)/40x(2026E)',pb:'37',eps:'¥13.47(TTM)/¥26.57(2026E)',peg:'0.55',gm:'46%',target:'¥921-1,500',upside:'+30%',mcap:'1.29万亿',rating:9.5,
+  sector:'光模块',pos:'全球光模块出货量第一·英伟达核心供应商',
+  intro:'中际旭创是全球光模块行业的绝对龙头，800G/1.6T高速光模块出货量稳居全球第一。公司深度绑定英伟达和谷歌，是英伟达Spectrum-X网络方案的核心光模块供应商。2025年全年营收382亿（+60%）、净利108亿（+109%），2026Q1营收195亿（+192%）、净利57亿（+262%），业绩持续炸裂。毛利率46%呈持续走高态势（高端800G/1.6T占比提升），ROIC高达40.5%体现极强的生意回报能力。尽管PE(TTM)87x处于历史高位，但PEG仅0.55说明高增长可充分消化估值。公司正在向CPO（共封装光学）和硅光芯片方向延伸，有望打开第二增长曲线。',
+  strengths:['全球800G/1.6T出货量第一','英伟达/谷歌核心供应商(深度绑定)','Q1营收+192%/净利+262%','毛利率46%持续走高','ROIC 40.5%生意回报极强'],
+  weaknesses:['PE 87x·PB处于历史99%分位','β=1.32高波动','DCF合理估值¥921 vs 现价¥1,161(溢价26%)','1.6T放量节奏受下游Capex节奏影响'],
+  catalysts:['英伟达Rubin标配1.6T光模块(2026H2)','CPO光引擎代工突破→单价值量跃升','海外泰国工厂产能扩张','硅光模块方案量产'],},
+'寒武纪':{code:'688256',price:'1,310',pe:'303x(TTM)/161x(2026E)',pb:'67',eps:'¥4.30(TTM)/¥8.15(2026E)',peg:'~1.5',gm:'55%',target:'¥1,450-2,406',upside:'+41%(高盛)',mcap:'8,230亿',rating:9.4,
+  sector:'AI芯片',pos:'国产AI芯片第一梯队·A股股王',
+  intro:'寒武纪是中国AI芯片领域的旗帜性企业，也是A股股价最高的公司。公司专注AI训练和推理芯片的自主研发，覆盖云端、边缘端、终端全场景。2025年首次实现年度盈利（净利20.59亿），2026Q1营收暴增159%至28.85亿、净利增185%至10.13亿，预付款飙升至18.97亿（锁定上游产能），正式进入业绩兑现期。公司是DeepSeek-V4发布当日实现Day0适配的仅有两家厂商之一（另一家为华为昇腾），标志着国产AI芯片从"替代可用"进入"自主好用"阶段。高盛给出¥2,406目标价，潜在涨幅41.5%，20家机构全数"买入"评级。',
+  strengths:['Q1营收+159%/净利+185%','预付款+154%锁定产能保证交付','Day0适配DeepSeek-V4（业界仅两家）','净利率35%行业领先','软硬一体深度优化（vLLM开源适配代码）'],
+  weaknesses:['PE 303x处于历史极高水平','实体清单限制先进制程代工（7nm以下受限）','第一大客户收入占比高达88%','先进制程产能依赖台积电/中芯国际'],
+  catalysts:['下半年昇腾950超节点量产后适配→打开新市场','新一代智能处理器微架构研发中','高盛目标价¥2,406(+41.5%)','AI推理芯片向大模型场景延伸'],},
+'海光信息':{code:'688041',price:'294',pe:'251x(TTM)/152x(2026E)',pb:'29',eps:'¥1.12(TTM)/¥1.94(2026E)',peg:'~1.8',gm:'56%',target:'¥303-360',upside:'+5-22%',mcap:'6,831亿',rating:8.8,
+  sector:'AI芯片/CPU',pos:'国产CPU+DCU双轮驱动·推理时代核心受益',
+  intro:'海光信息是国内极少数同时拥有x86兼容CPU和GPGPU（DCU深算系列）的芯片公司，这两条产品线在AI推理时代形成独特互补——CPU负责调度，DCU负责加速。2026Q1营收40.34亿（+68%），DCU-3G获得中国信息安全测评中心"安全可靠"I级认证（有效期三年），类CUDA生态大幅降低开发者迁移成本。5月6日开盘17分钟即20cm涨停创历史新高，总市值一度突破8200亿。在AMD上调服务器CPU TAM至1200亿美元、推理时代CPU需求爆发的背景下，海光是国内最纯正的"卖铲子"标的。38家机构全覆盖"强力买入"评级。',
+  strengths:['Q1营收40亿(+68%)创新高','DCU-3G获安全可靠I级认证(3年)','x86兼容CPU"独一份"稀缺性','推理时代CPU+DCU双受益','类CUDA生态·迁移成本极低'],
+  weaknesses:['PE 251x依然偏高','CPU直接竞争Intel/AMD','先进制程代工受限(7nm+)','ROE仅15%低于寒武纪'],
+  catalysts:['国产服务器CPU放量(信创)','DCU在推理场景渗透加速','DeepSeek-V4适配→需求拉动','CPU涨价周期(Intel+10-15%)→国产替代窗口'],},
+'中际旭创300':{code:'300308',price:'1,161',pe:'86(TTM)/40(2026E)',pb:'34',eps:'13.47(TTM)/26.57(2026E)',peg:'0.55',gm:'46%',target:'¥921-1,500',upside:'+30%',mcap:'1.29万亿',rating:9.5,sector:'光模块',pos:'全球第一',strengths:[],weaknesses:[],catalysts:[]},
+'新易盛':{code:'300502',price:'706',pe:'66x(TTM)',pb:'34',eps:'¥2.80(Q1)',peg:'~0.8',gm:'49%',target:'—',upside:'—',mcap:'6,268亿',rating:9.0,
+  sector:'光模块',pos:'全球前五·LPO方案领先',
+  intro:'新易盛是全球光模块行业前五的头部玩家，以800G LPO（线性驱动可插拔）方案在北美大客户中建立差异化优势。2026Q1 EPS 2.80元位列光模块行业第二（仅次于中际旭创），ROE 14.5%行业前三。LPO方案通过移除功耗最大的DSP芯片实现40-50%功耗降低，在AI数据中心能效焦虑加剧的背景下，LPO有望从"可选方案"变为"标配"。公司深度绑定北美头部云厂商，受益于海外Capex持续高增长。相比中际旭创PE 87x，新易盛PE 66x具备一定相对估值优势。',
+  strengths:['800G LPO方案行业领先(功耗↓40-50%)','北美大客户深度绑定','Q1 EPS ¥2.80行业第二','ROE 14.5%行业前三','PE 66x vs 中际87x(相对估值优势)'],
+  weaknesses:['市值和份额低于中际旭创','1.6T LPO量产进度需跟踪验证','产品线相对单一(光模块为主)'],
+  catalysts:['1.6T LPO方案量产放量','CPO技术储备→第二增长曲线','北美云厂商Capex持续高增'],},
+'天孚通信':{code:'300394',price:'455',pe:'163x(TTM)',pb:'59',eps:'¥20.17亿净利(2025)',peg:'~1.0',gm:'57%',target:'—',upside:'—',mcap:'3,540亿',rating:9.0,
+  sector:'光器件',pos:'全球光器件龙头·英伟达光引擎代工',
+  intro:'天孚通信是全球光器件行业龙头，产品覆盖光纤阵列(FAU)、隔离器、透镜、光引擎等核心光器件。公司是全球首家交付800G/1.6T光引擎的企业，FAU光纤阵列全球市占率第一。2025年营收51.63亿（+59%）、净利20.17亿（+50%），毛利率高达57%位居行业最高。最核心的催化剂在于——公司是英伟达光引擎的代工商，随着英伟达从800G向1.6T乃至CPO演进，天孚的单机价值量将实现数倍跃升。公司正推进H股上市，有望进一步提升估值中枢。PE 163x虽高，但若CPO引擎放量，2027-2028年EPS有望实现翻倍增长。',
+  strengths:['全球首家交付800G/1.6T光引擎','FAU光纤阵列全球市占率第一','毛利率57%行业最高','英伟达光引擎核心代工商','净利+50%持续高增'],
+  weaknesses:['PE 163x处于历史极高水平','H股上市可能摊薄EPS','光器件ASP长期下行压力','客户集中度风险(英伟达占比高)'],
+  catalysts:['CPO引擎量产→单价值量数倍跃升','英伟达Rubin配套1.6T光引擎','H股上市→估值中枢提升','MEMS光器件新品类拓展'],},
+'赛微电子':{code:'300456',price:'50.03',pe:'26x(TTM)',pb:'5.8',eps:'—',peg:'—',gm:'35%',target:'—',upside:'—',mcap:'299亿',rating:9.0,
+  sector:'MEMS/OCS',pos:'国内MEMS工艺领军者·OCS核心器件独家量产',
+  intro:'赛微电子是国内MEMS工艺开发与晶圆制造领军者，MEMS业务占比83%。核心看点是MEMS微镜阵列——OCS光交换机的核心器件。瑞典Silex已量产MEMS-OCS，北京Fab3启动试产。谷歌TPU v7集群扩大+英伟达DCI引入OCS→全球OCS市场2025年$7.8亿→2031年$20.2亿(CAGR 17.2%)。PE仅26x在AI板块中属于低估值标的。',
+  strengths:['国内MEMS工艺领军者(营收83%)','瑞典Silex量产MEMS-OCS','北京Fab3试产→国产替代','OCS核心器件壁垒极高'],
+  weaknesses:['OCS市场仍处早期($7.8亿)','Fab3产能爬坡需要时间','MEMS代工竞争加剧'],
+  catalysts:['谷歌TPU v7→OCS需求爆发','英伟达DCI OCS方案引入','Fab3量产→业绩弹性','PE仅26x·AI板块低估值'],},
+'沪电股份':{code:'002463',price:'132',pe:'59x(TTM)/44x(2026E)',pb:'16',eps:'—',peg:'0.43',gm:'—',target:'¥83-115',upside:'已超目标价',mcap:'2,539亿',rating:9.0,
+  sector:'PCB',pos:'AI服务器高速板龙头·PEG仅0.43',
+  intro:'沪电股份是全球AI服务器高速PCB板的核心供应商，产品覆盖企业通信高速板和汽车电子PCB。2025年营收62.14亿（+42%）、AI相关高阶产线维持满产满销，Q1净利增速超50%。公司的核心看点在于：英伟达每一代GPU升级（Blackwell→Rubin）都意味着PCB层数从24层向36层+跃迁，单台AI服务器的PCB价值量随之翻倍。当前PE(TTM)59x看似不低，但PEG仅0.43（2026E PE 44x对应EPS增速49%），是AI板块中罕见的"高增长低PEG"标的。2027E PE更是仅29x，若EPS增速持续兑现，当前估值有显著安全边际。',
+  strengths:['AI服务器高速板核心供应商','PEG仅0.43(AI板块最低之一)','2027E PE仅29x(增速50%+)','海外大客户深度绑定','高端产能满产满销'],
+  weaknesses:['股价已超所有机构目标价','PCB竞争格局分散(护城河有限)','铜箔/CCL原材料成本上涨压力'],
+  catalysts:['英伟达Rubin→更高层数PCB(24→36层+)','ABF载板国产替代(新增长曲线)','800G交换机PCB价值量升级'],},
+'澜起科技':{code:'688008',price:'253',pe:'121x(TTM)',pb:'14.8',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'2,900亿',rating:8.5,
+  sector:'存储接口芯片',pos:'DDR5内存接口芯片全球龙头',
+  intro:'澜起科技是全球DDR5内存接口芯片的龙头企业，产品是AI服务器CPU与DDR5内存之间的"桥梁芯片"。AI服务器CPU通道数远超传统服务器（支持更多DDR5通道），每颗CPU需要配套更多接口芯片，量价齐升逻辑清晰。公司年内股价涨幅125%验证产业高景气，刚刚完成股东询价转让（交易总额30.58亿元，受让方含瑞银341万股、摩根士丹利170万股、华夏基金102万股等20家顶级机构），显示机构高度认可。但DDR5渗透率已达70%+，增量空间在收窄；且国家大基金集中减持中芯国际等半导体股，板块情绪承压。',
+  strengths:['全球DDR5接口芯片龙头','AI服务器CPU通道数暴增→量价齐升','年内涨幅125%验证景气','20家顶级机构接盘(瑞银/大摩/华夏)'],
+  weaknesses:['PE 121x估值偏高','DDR5渗透率已达70%·增量空间收窄','股东询价转让(¥250.08/股·30.58亿)','半导体板块减持共振情绪'],
+  catalysts:['DDR5全面替代DDR4(剩余30%空间)','HBM配套接口芯片(新品类)','AI服务器CPU升级→更多DDR5通道'],},
+'中科曙光':{code:'603019',price:'88.22',pe:'58x(TTM)',pb:'5.7',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'1,290亿',rating:9.0,
+  sector:'超算/液冷',pos:'国家队超算龙头·浸没式液冷全球标杆',
+  intro:'中科曙光是中国科学院旗下的国家队超算龙头，旗下曙光数创（920808）是全球浸没式液冷技术的标杆企业——PUE低至1.03（全球最低水平），单机柜散热能力可达200kW+。公司推出的ScaleX640超节点系统是国产算力整机柜交付的标志性产品。随着算力网正式升级为国家级基础设施（与水、电、路并列），中科曙光作为"国家队"将直接受益于政策红利和政府采购。国产AI服务器出货量暴增123%，超节点批量出货带动ODM利润率提升。PE 58x在AI板块中处于中等偏低水平，PB仅5.7x具备一定安全边际。',
+  strengths:['曙光数创液冷PUE全球最低(1.03)','ScaleX640超节点系统','算力网国家战略核心受益','国产AI服务器出货+123%','PE 58x·PB 5.7x(相对合理)'],
+  weaknesses:['政府/国企订单占比高(周期性)','液冷渗透速度受数据中心建设节奏影响','子公司曙光数创独立上市(利润分流)'],
+  catalysts:['算力网升级国家级基础设施→政策红利','超节点批量出货→利润率提升','浸没式液冷标准制定→行业爆发'],},
+'浪潮信息':{code:'000977',price:'64.63',pe:'37x(TTM)/25x(2026E)',pb:'4.3',eps:'¥1.64(TTM)/¥2.24-2.60(2026E)',peg:'~0.8',gm:'6.6%',target:'¥68.25',upside:'+6%',mcap:'948亿',rating:8.5,
+  sector:'AI服务器ODM',pos:'国产AI服务器龙头·连续3年中国第一',
+  intro:'浪潮信息是中国最大的AI服务器制造商，AI服务器连续3年蝉联中国市场第一，液冷服务器也位居国内榜首。2025年营收1,648亿（+43%），经营现金流暴增7,184%创历史新高。公司正从传统的"白牌服务器组装"向"超节点整机柜/Pod级系统交付"升级——交付单元从单台服务器跃迁为整机柜乃至Pod级系统，头部ODM的工程溢价能力显著提升。但公司毛利率仅6.6%（客户结构以大互联网为主，议价能力弱），2026Q1营收同比下滑24%显示季度波动较大。PE仅37x在AI板块中属于低估值，2026E PE仅25x具备防御价值。',
+  strengths:['AI服务器连续3年中国第一','2025年营收1,648亿(+43%)','经营现金流+7,184%','超节点交付→毛利率提升通道','PE仅37x(AI板块最低之一)'],
+  weaknesses:['毛利率仅6.6%(大客户议价能力弱)','2026Q1营收-24%季度波动大','芯片供应受制于英伟达/Intel','ODM壁垒有限·竞争激烈'],
+  catalysts:['Agent规模化落地→超节点需求爆发','国产芯片(昇腾/寒武纪)适配→出货弹性','液冷服务器渗透率提升','交付模式升级→利润率改善'],},
+'润泽科技':{code:'300442',price:'83.87',pe:'26x(TTM)',pb:'9.6',eps:'¥0.36(Q1)',peg:'~0.7',gm:'46%',target:'¥150.51(国泰海通)',upside:'+79%',mcap:'1,368亿',rating:8.3,
+  sector:'AIDC',pos:'AIDC液冷龙头·字节跳动核心供应商',
+  intro:'润泽科技是国内AIDC（智算中心）领域的稀缺标的，也是字节跳动豆包大模型的核心算力基础设施供应商（来自字节的收入占比超60%）。公司规划全球9大集群、算力规模约6GW，运营规模约750MW，2025年AIDC业务收入暴增73%。液冷技术行业领先（PUE低至1.15），已协助客户完成百千瓦级超节点国产智算集群部署。2026Q1营收18.4亿（+54%）、净利5.82亿（+35%），扣非增长扎实。公司已通过REITs上市形成"募投管退"资本闭环，并布局香港和印尼两大境外节点。PE仅26x(TTM)是AI板块中最低的标的之一，国泰海通给出¥150.51目标价（潜在涨幅79%）。',
+  strengths:['AIDC收入+73%高增长','字节跳动核心供应商(>60%收入)','液冷PUE 1.15行业领先','全球9大集群·规划6GW','REITs"募投管退"资本闭环'],
+  weaknesses:['扣非净利仅+6.87%(REITs一次性收益扰动)','重资产扩张·资金压力大','客户集中度高(字节跳动占比60%+)'],
+  catalysts:['算力网升级国家级基础设施','豆包大模型训练/推理需求爆发','境外布局(香港/印尼·规划600MW)','国泰海通目标价¥150.51(+79%)'],},
+'龙溪股份':{code:'600592',price:'20.17',pe:'58x(TTM)',pb:'3.1',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'81亿',rating:9.0,
+  sector:'关节轴承',pos:'国内关节轴承市占率75%·全球15%',
+  intro:'龙溪股份是国内自润滑关节轴承行业的绝对龙头，国内市场占有率达75%、全球15%，深耕轴承领域超70年。公司产品已成功配套C919大飞机，技术壁垒极高（衬垫自润滑技术为自主研发）。在人形机器人领域，单台人形机器人关节轴承价值量可达5,200元，百万台量产对应52亿元市场空间（约为2024年国内关节轴承市场的4倍）。公司与宇树科技等头部本体厂商已有合作。PE 58x虽不低但市值仅81亿，若人形机器人量产兑现，弹性极大。',
+  strengths:['国内关节轴承75%份额·全球15%','C919大飞机配套(航空级品质背书)','衬垫自润滑技术壁垒高(自研PTFE衬垫)','单台机器人关节轴承价值量¥5,200'],
+  weaknesses:['航空航天市场占比>50%(政府订单周期)','市值仅81亿·流动性偏弱','人形机器人量产仍处早期(数千台级)'],
+  catalysts:['人形机器人量产→百倍市场空间(52亿)','C919批产→国产替代加速','特斯拉Optimus供应链潜在突破'],},
+'绿的谐波':{code:'688017',price:'306',pe:'410x(TTM)',pb:'15.7',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'561亿',rating:8.5,
+  sector:'谐波减速器',pos:'国产谐波减速器龙头',
+  intro:'绿的谐波是国内谐波减速器行业的领军企业，国产替代空间巨大（当前国产化率约50-60%）。人形机器人对谐波减速器的需求远超工业机器人——单台人形机器人需要15-25个谐波减速器，价值量约2.25-7.5万元。若特斯拉Optimus百万台量级量产，仅谐波减速器的年市场空间就可达百亿级。但PE高达410x反映市场已充分定价机器人预期，且公司目前仍以工业机器人为主，人形机器人占比极小。需要持续跟踪人形机器人订单的实际落地节奏。',
+  strengths:['国产谐波减速器市占率第一','单台机器人减速器价值量¥2.25-7.5万','人形机器人量产核心受益'],
+  weaknesses:['PE 410x极高(充分price-in预期)','与日本哈默纳科仍有精度差距','人形机器人实际订单占比极小'],
+  catalysts:['人形机器人量产→百亿级增量市场','国产替代加速(日系份额压缩)','汽车Tier1跨界合作→渠道拓展'],},
+'汇川技术':{code:'300124',price:'73.96',pe:'42x(TTM)',pb:'5.5',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'1,783亿',rating:8.3,
+  sector:'伺服电机/驱动',pos:'国产伺服龙头·工业自动化领军',
+  intro:'汇川技术是中国工业自动化领域的领军企业，伺服电机市占率国内第一。公司在机器人领域的布局分为两条线：一是通过执行器总成切入人形机器人供应链（发挥汽车Tier1的配套研发能力），二是继续巩固工业机器人伺服系统的市场份额。PE 42x在AI/机器人板块中估值相对合理，市值1,783亿具备较好流动性。但人形机器人业务目前占比极小，业绩主要驱动力仍来自传统工业自动化和新能源汽车电控。',
+  strengths:['国产伺服电机市占率第一','工业+机器人双轮驱动','PE 42x相对合理','汽车Tier1配套研发能力突出'],
+  weaknesses:['人形机器人业务占比极小','伺服电机竞争格局分散','谐波磁场电机等新路线不确定性'],
+  catalysts:['人形机器人执行器总成切入','新能源汽车电控持续高增','工业自动化复苏→伺服需求回暖'],},
+'深南电路':{code:'002916',price:'411',pe:'77x(TTM)',pb:'17.0',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'2,735亿',rating:9.0,
+  sector:'PCB/封装基板',pos:'ABF载板国产替代先锋',
+  strengths:['ABF载板国产替代先锋·高壁垒','封装基板+高端PCB双轮驱动','AI GPU载板核心供应商'],
+  weaknesses:['ABF载板良率爬坡需要时间','日系竞争对手(揖斐电)技术领先','产能扩张资金压力'],
+  catalysts:['英伟达Rubin→更高层数PCB','ABF载板国产替代加速','先进封装扩产→需求爆发'],},
+'光迅科技':{code:'002281',price:'204',pe:'159x(TTM)',pb:'15.9',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'1,590亿',rating:8.3,
+  sector:'光模块/硅光芯片',pos:'国产硅光方案领先',
+  strengths:['国产硅光芯片方案领先','央企背景·资源充沛','800G/1.6T硅光模块送样'],
+  weaknesses:['规模远小于中际旭创/新易盛','硅光量产进度需验证','央企体制·决策效率偏低'],
+  catalysts:['硅光模块渗透率提升','1.6T硅光方案量产','央企整合/改革红利'],},
+'华工科技':{code:'000988',price:'152',pe:'90x(TTM)',pb:'13.1',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'1,527亿',rating:8.0,
+  sector:'光模块/激光',pos:'800G模块批量出货',
+  strengths:['800G模块批量出货','CPO技术储备','高校产学研背景(华科大)'],
+  weaknesses:['光模块市占率远低于前三','盈利能力待验证','产品线较分散(激光+光模块)'],
+  catalysts:['1.6T模块送样突破','CPO方案验证通过','激光+光模块协同'],},
+'胜宏科技':{code:'300476',price:'369',pe:'77x(TTM)',pb:'23.1',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'—',rating:8.5,
+  sector:'PCB',pos:'HDI+高多层板龙头',
+  strengths:['HDI产能充裕·结构升级受益','AI服务器PCB核心供应商','量价齐升·业绩高增'],
+  weaknesses:['规模小于沪电/鹏鼎','高端产品占比仍需提升','竞争格局分散'],
+  catalysts:['英伟达Rubin→更高层数HDI','高阶HDI占比升至57%','国产替代+海外扩张'],},
+'鹏鼎控股':{code:'002938',price:'105',pe:'66x(TTM)',pb:'7.0',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'2,425亿',rating:8.3,
+  sector:'PCB',pos:'全球最大PCB厂商·苹果+AI双驱动',
+  intro:'鹏鼎控股是全球营收规模最大的PCB厂商，苹果核心供应商。AI服务器PCB占比快速提升中，Apple Silicon AI服务器带来增量需求。PE 66x在PCB板块处于中等水平。',
+  strengths:['全球营收最大PCB厂商','苹果+AI服务器双重客户','多元化布局降低周期波动'],
+  weaknesses:['消费电子PCB占比仍高','AI服务器PCB占比仍在爬坡'],
+  catalysts:['Apple Silicon AI服务器PCB需求','数据中心客户拓展','高阶HDI产能扩张'],},
+'东山精密':{code:'002384',price:'213',pe:'191x(TTM)',pb:'17.2',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'2,954亿',rating:8.0,
+  sector:'PCB/结构件',pos:'软硬板+结构件一站式方案',
+  intro:'东山精密是FPC+硬板+金属结构件一站式方案提供商，苹果供应链核心成员。AI服务器+汽车电子双引擎驱动，PE 191x极高但"AI+苹果"双主线逻辑清晰。',
+  strengths:['软硬板+结构件一站式方案','苹果供应链核心成员','AI服务器PCB快速增长'],
+  weaknesses:['PE 191x极高','苹果业务占比高(客户集中风险)'],
+  catalysts:['苹果AI服务器PCB订单放量','汽车电子PCB渗透率提升'],},
+'华勤技术':{code:'603296',price:'106',pe:'27x(TTM)',pb:'4.3',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'607亿',rating:8.0,
+  sector:'服务器ODM',pos:'头部ODM·超节点出货',
+  intro:'华勤技术是国内服务器ODM头部厂商，受益于AI服务器超节点出货带来的利润率改善。交付从单台→整机柜→Pod级，合格供应商稀缺时头部ODM具备工程溢价能力。',
+  strengths:['超节点出货→利润率双升','ODM格局改善'],
+  weaknesses:['毛利率偏低','与浪潮信息直接竞争'],
+  catalysts:['Agent规模化落地→超节点需求','国产芯片适配'],},
+'网宿科技':{code:'300017',price:'14.86',pe:'51x(TTM)',pb:'3.5',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'348亿',rating:7.5,
+  sector:'CDN/云',pos:'CDN龙头·AI推理流量受益',
+  intro:'网宿科技是国内CDN龙头，2026年2月率先上调CDN价格35-40%，直接受益AI推理流量爆发。AI应用使用时长增加→网络流量攀升→CDN需求增长。',
+  strengths:['CDN率先涨价35-40%','AI推理流量受益'],
+  weaknesses:['竞争格局分散','涨价持续性待验证'],
+  catalysts:['AI应用流量持续攀升','边缘AI推理'],},
+'英唐智控':{code:'300131',price:'17.38',pe:'1509x(TTM)',pb:'11.4',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'181亿',rating:8.0,
+  sector:'OCS/MEMS',pos:'OCS全制程布局·MEMS微振镜量产',
+  intro:'英唐智控以电子元器件分销起家，正向半导体制造转型。拟收购桂林光隆集成打造OCS全制程平台，子公司英唐微技术已量产多规格MEMS微振镜。市值仅181亿，若OCS放量弹性极大。',
+  strengths:['OCS全制程布局','MEMS微振镜量产','OCS市场CAGR 17.2%'],
+  weaknesses:['PE 1509x利润极薄','收购尚未完成','市值仅181亿'],
+  catalysts:['收购光隆集成→OCS闭环','谷歌/英伟达OCS需求'],},
+'剑桥科技':{code:'603083',price:'208',pe:'209x(TTM)',pb:'9.8',eps:'—',peg:'—',gm:'—',target:'—',upside:'—',mcap:'572亿',rating:7.5,
+  sector:'光模块/CPO',pos:'CPO先发布局·北美渠道',
+  intro:'剑桥科技是国内较早布局CPO的光模块厂商，800G已批量交付，北美市场渠道优势明显。PE 209x偏高，CPO商业化进度是关键。',
+  strengths:['CPO技术先发布局','北美市场渠道'],
+  weaknesses:['PE 209x极高','规模远小于同业'],
+  catalysts:['CPO方案客户验证','1.6T送样突破'],},
+};
+
+function openModal(key){
+  const d=companyData[key];if(!d)return;
+  document.getElementById('modal-overlay').classList.add('on');
+  document.getElementById('modal-title').textContent=key+' ('+d.code+')';
+  document.getElementById('modal-sub').textContent=d.sector+' · '+d.pos+' · 市值 '+d.mcap;
+  document.getElementById('modal-metrics').innerHTML=
+    '<div class="mm"><div class="val" style="color:#d4a853">¥'+d.price+'</div><div class="lbl">股价</div></div>'+
+    '<div class="mm"><div class="val" style="color:#8ec8b8">'+d.pe+'</div><div class="lbl">PE</div></div>'+
+    '<div class="mm"><div class="val" style="color:#b0a3c8">'+d.pb+'</div><div class="lbl">PB</div></div>'+
+    '<div class="mm"><div class="val" style="color:#7aaf7a">'+d.eps+'</div><div class="lbl">EPS</div></div>'+
+    '<div class="mm"><div class="val" style="color:#d4a853">'+d.peg+'</div><div class="lbl">PEG</div></div>'+
+    '<div class="mm"><div class="val" style="color:#d88a80">'+d.gm+'</div><div class="lbl">毛利率</div></div>'+
+    '<div class="mm"><div class="val" style="color:#8ec8b8">'+d.target+'</div><div class="lbl">目标价</div></div>'+
+    '<div class="mm"><div class="val" style="color:#7aaf7a">'+d.upside+'</div><div class="lbl">上涨空间</div></div>';
+  document.getElementById('modal-strengths').innerHTML=d.strengths.map(s=>'<li>'+s+'</li>').join('');
+  document.getElementById('modal-weaknesses').innerHTML=d.weaknesses.map(w=>'<li>'+w+'</li>').join('');
+  document.getElementById('modal-catalysts').innerHTML=d.catalysts.map(c=>'<li>'+c+'</li>').join('');
+  document.getElementById('modal-score').innerHTML='<span class="score-box" style="background:rgba(212,168,83,.15);color:#d4a853">⭐ '+d.rating+'/10</span>';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal-overlay').classList.remove('on')});
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('modal-overlay'))document.getElementById('modal-overlay').classList.remove('on')});
+</script>
+</body>
+</html>

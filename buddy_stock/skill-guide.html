@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buddy Stock — A 股/产业分析统一入口</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #0f0f15;
+  --card: #14141c;
+  --card-h: #1a1a26;
+  --bd: #222235;
+  --bd-g: #2a2a40;
+  --t: #e2e2e8;
+  --t2: #9898a8;
+  --tm: #6a6a7a;
+  --cyan: #00d4aa;
+  --cyan-dim: #008866;
+  --purple: #8b7cf0;
+  --purple-dim: #5a4fc0;
+  --blue: #4da6ff;
+  --green: #3ecf8e;
+  --red: #f05b56;
+  --orange: #f0a050;
+  --gold: #f0c850;
+  --pink: #e8608a;
+  --glow-cyan: rgba(0,212,170,0.15);
+  --glow-purple: rgba(139,124,240,0.12);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--t);
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Canvas Background ── */
+#particles {
+  position: fixed;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Glow Orbs ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 { width: 600px; height: 600px; background: var(--cyan); top: -200px; right: -200px; }
+.orb-2 { width: 500px; height: 500px; background: var(--purple); bottom: -200px; left: -150px; }
+.orb-3 { width: 400px; height: 400px; background: var(--blue); top: 40%; left: 50%; }
+
+/* ── Layout ── */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 100;
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(10,10,15,0.75);
+  border-bottom: 1px solid var(--bd);
+  transition: all 0.3s;
+}
+nav .inner {
+  max-width: 1100px;
+  margin:0 auto;
+  padding: 14px 24px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+nav .logo {
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+nav .links { display:flex; gap:24px; list-style:none; flex-wrap:wrap; }
+nav .links a {
+  color: var(--t2);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  letter-spacing: 0.5px;
+}
+nav .links a:hover { color: var(--cyan); }
+
+/* ── Hero ── */
+.hero {
+  padding: 140px 0 80px;
+  text-align: center;
+  position: relative;
+}
+.hero .badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--cyan-dim);
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--t) 0%, var(--cyan) 40%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+.hero .sub {
+  font-size: 1.15rem;
+  color: var(--t2);
+  max-width: 700px;
+  margin: 0 auto 32px;
+  font-weight: 300;
+}
+.hero .stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.hero .stat {
+  text-align: center;
+}
+.hero .stat .num {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .stat .label {
+  font-size: 0.78rem;
+  color: var(--tm);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ── Sections ── */
+section {
+  padding: 60px 0;
+  position: relative;
+}
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title .icon {
+  font-size: 1.3rem;
+}
+.section-title .line {
+  flex:1;
+  height:1px;
+  background: linear-gradient(90deg, var(--bd-g), transparent);
+}
+.section-desc {
+  color: var(--t2);
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--bd-g);
+  background: var(--card-h);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top:0; left:0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover::before { opacity: 1; }
+.card h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  color: var(--t);
+}
+.card p, .card li { color: var(--t2); font-size: 0.88rem; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.84rem;
+}
+thead th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border-bottom: 2px solid var(--bd);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  font-weight: 600;
+}
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bd);
+  color: var(--t2);
+}
+tbody tr:hover td {
+  background: rgba(255,255,255,0.02);
+  color: var(--t);
+}
+td code, .inline-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  background: rgba(0,212,170,0.08);
+  color: var(--cyan);
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ── Tree ── */
+.tree {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  padding: 20px 24px;
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  color: var(--t2);
+  overflow-x: auto;
+}
+.tree .branch { color: var(--purple); }
+.tree .match { color: var(--cyan); }
+.tree .arrow { color: var(--tm); }
+.tree .file { color: var(--gold); }
+
+/* ── Flow Steps ── */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.flow-step {
+  flex: 1;
+  min-width: 100px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+}
+.flow-step .phase {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+.flow-step .name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--tm);
+  font-size: 1.2rem;
+}
+
+/* ── Tags / Badges ── */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 2px 4px 2px 0;
+}
+.tag-cyan { background: rgba(0,212,170,0.12); color: var(--cyan); }
+.tag-purple { background: rgba(139,124,240,0.12); color: var(--purple); }
+.tag-blue { background: rgba(77,166,255,0.12); color: var(--blue); }
+.tag-green { background: rgba(62,207,142,0.12); color: var(--green); }
+.tag-red { background: rgba(240,91,86,0.12); color: var(--red); }
+.tag-orange { background: rgba(240,160,80,0.12); color: var(--orange); }
+.tag-gold { background: rgba(240,200,80,0.12); color: var(--gold); }
+
+/* ── Alert Box ── */
+.alert {
+  padding: 16px 20px;
+  border-radius: 10px;
+  border-left: 3px solid;
+  margin: 16px 0;
+  font-size: 0.86rem;
+}
+.alert-danger { background: rgba(240,91,86,0.06); border-color: var(--red); }
+.alert-warn { background: rgba(240,160,80,0.06); border-color: var(--orange); }
+.alert-info { background: rgba(77,166,255,0.06); border-color: var(--blue); }
+.alert-success { background: rgba(62,207,142,0.06); border-color: var(--green); }
+.alert strong { display:block; margin-bottom:4px; }
+
+/* ── Code Block ── */
+pre {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--t2);
+  overflow-x: auto;
+  margin: 16px 0;
+}
+pre .kw { color: var(--purple); }
+pre .fn { color: var(--cyan); }
+pre .str { color: var(--green); }
+pre .cm { color: var(--tm); }
+
+/* ── Score Bar ── */
+.score-bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:4px 0;
+}
+.score-bar .label { width:120px; font-size:0.8rem; color:var(--t2); text-align:right; flex-shrink:0; }
+.score-bar .track { flex:1; height:8px; background:var(--bg2); border-radius:4px; overflow:hidden; }
+.score-bar .fill { height:100%; border-radius:4px; transition: width 1s ease; }
+.score-bar .weight { width:40px; font-size:0.72rem; color:var(--tm); text-align:right; }
+
+/* ── Footer ── */
+footer {
+  text-align:center;
+  padding: 48px 24px;
+  border-top: 1px solid var(--bd);
+  color: var(--tm);
+  font-size:0.78rem;
+  position:relative;
+  z-index:1;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bd-g); border-radius:3px; }
+
+@media (max-width: 768px) {
+  .hero { padding: 100px 0 48px; }
+  nav .links { gap: 12px; }
+  .flow { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<canvas id="particles"></canvas>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <div class="inner">
+    <div class="logo">BUDDY_STOCK</div>
+    <ul class="links">
+      <li><a href="#overview">概览</a></li>
+      <li><a href="#route">路由</a></li>
+      <li><a href="#data">数据</a></li>
+      <li><a href="#company">个股</a></li>
+      <li><a href="#compare">对比</a></li>
+      <li><a href="#industry">产业</a></li>
+      <li><a href="#resource">资源控制</a></li>
+      <li><a href="#commands">命令</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="wrapper">
+    <div class="badge">SKILL v3.0</div>
+    <h1>BUDDY STOCK</h1>
+    <p class="sub">
+      A 股/产业分析统一入口 — 集成个股深度分析、行情数据、产业洞察、多公司对比，
+      统一前缀实现 DeepSeek 跨 session 缓存命中，输入成本降至 0.3%
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="num">28</div><div class="label">数据 Action</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">数据层级</div></div>
+      <div class="stat"><div class="num">15</div><div class="label">分析模块</div></div>
+      <div class="stat"><div class="num">10</div><div class="label">对比维度</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">产业深度层</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ OVERVIEW ════════════ -->
+<section id="overview">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">🎯</span> 设计理念 <span class="line"></span></div>
+    <p class="section-desc">一个前缀，全部能力。通过统一入口实现跨 session 缓存命中，消除跨 skill 前缀切换。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>🔗 统一前缀缓存</h3>
+        <p style="margin-bottom:12px;">所有功能通过 <code class="inline-code">Read("references/xxx.md")</code> 加载，而非 <code class="inline-code">Skill()</code> 调用子 skill，共享同一前缀，DeepSeek 自动命中缓存。</p>
+        <div class="alert alert-success">
+          <strong>缓存命中率提升</strong>
+          之前：3 个独立前缀 → 2 次 Cache Miss<br>
+          之后：1 个前缀 + Read 追加 → 全命中，输入成本降至 0.3%
+        </div>
+      </div>
+      <div class="card">
+        <h3>📦 三合一架构</h3>
+        <p>整合原有的 <code class="inline-code">company-analysis</code> + <code class="inline-code">stock-data-hub</code> + <code class="inline-code">industry-insight</code> 三个 skill，统一路由、统一前缀、统一上下文。</p>
+        <div style="margin-top:12px;">
+          <span class="tag tag-purple">company-analysis</span>
+          <span class="tag tag-cyan">stock-data-hub</span>
+          <span class="tag tag-blue">industry-insight</span>
+          <span style="color:var(--tm);margin:0 8px;">→</span>
+          <span class="tag tag-green">buddy_stock</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0;">
+      <h3>📂 文件结构</h3>
+      <pre><span class="cm">buddy_stock/</span>
+<span class="cm">├──</span> <span class="fn">SKILL.md</span>              <span class="cm"># 统一前缀核心（~330行）</span>
+<span class="cm">├──</span> <span class="fn">README.md</span>             <span class="cm"># 设计文档</span>
+<span class="cm">├── commands/</span>            <span class="cm"># 7 个快捷命令</span>
+<span class="cm">│   ├──</span> analyze.md        <span class="cm"># /analyze — 个股 15 模块深度</span>
+<span class="cm">│   ├──</span> compare.md        <span class="cm"># /compare — 十维度对比</span>
+<span class="cm">│   ├──</span> industry.md       <span class="cm"># /industry — 产业 HTML 看板</span>
+<span class="cm">│   ├──</span> quote.md          <span class="cm"># /quote  — 实时行情</span>
+<span class="cm">│   ├──</span> quick.md          <span class="cm"># /quick  — 快速估值快照</span>
+<span class="cm">│   ├──</span> add.md / info.md  <span class="cm"># 赛道跟踪管理</span>
+<span class="cm">│   └──</span> info_list.md
+<span class="cm">├── references/</span>          <span class="cm"># 16 个功能模块</span>
+<span class="cm">│   ├──</span> data-implementations.md  <span class="cm"># 28 Action Python 实现（~2141行）</span>
+<span class="cm">│   ├──</span> company-*.md             <span class="cm"># 个股分析 7 件套（~3800行）</span>
+<span class="cm">│   ├──</span> industry-*.md            <span class="cm"># 产业洞察 4 件套（~1500行）</span>
+<span class="cm">│   └──</span> watchlist.md             <span class="cm"># 跟踪标的池</span>
+<span class="cm">└── assets/</span>
+<span class="cm">    └──</span> dashboard-template.html   <span class="cm"># SPA 看板模板（130KB）</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ROUTE ════════════ -->
+<section id="route">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">🔀</span> 路由决策树 <span class="line"></span></div>
+    <p class="section-desc">收到用户请求后，按以下决策树自动路由到对应功能模块。</p>
+
+    <div class="tree">
+<span class="branch">用户请求</span>
+<span class="branch">├──</span> 快捷命令
+<span class="branch">│   ├──</span> <span class="match">/analyze &lt;公司名&gt;</span>     <span class="arrow">→</span> <span class="file">Read references/company-analysis.md</span>
+<span class="branch">│   ├──</span> <span class="match">/compare &lt;A&gt; &lt;B&gt;</span>      <span class="arrow">→</span> <span class="file">Read references/company-analysis.md §多公司对比</span>
+<span class="branch">│   ├──</span> <span class="match">/industry &lt;产业名&gt;</span>    <span class="arrow">→</span> <span class="file">Read references/industry-insight.md</span>
+<span class="branch">│   ├──</span> <span class="match">/quote &lt;代码&gt;</span>          <span class="arrow">→</span> 执行 data-hub §realtime_quote
+<span class="branch">│   └──</span> <span class="match">/quick &lt;公司名&gt;</span>        <span class="arrow">→</span> 执行 data-hub §realtime_quote + §eps_forecast
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「分析/研究/尽调/怎么样」+ 公司名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/company-analysis.md</span>，按 15 模块完整执行
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「行情/价格/PE/PB/市值/K线/走势」+ 公司名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/data-implementations.md</span> §行情层，按 action 表执行
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「产业/行业/赛道/产业链/看板/全景」+ 产业名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/industry-insight.md</span>，Workflow A 生成 HTML 看板
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「24h/快讯/今日/今天」+ 产业名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/industry-insight.md</span> §Workflow B，生成快讯看板
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「比较/对比/VS/vs/哪个更好」+ 多个公司名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/company-analysis.md</span> §多公司对比（十维度框架）
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「财报/三表/利润表/现金流」+ 公司名
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/data-implementations.md</span> §财报层
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「研报/机构观点/评级」+ 公司名/关键词
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/data-implementations.md</span> §研报层
+<span class="branch">│</span>
+<span class="branch">├──</span> 包含「资金流向/北向/龙虎榜/融资融券/大宗交易/解禁/分红」
+<span class="branch">│   </span><span class="arrow">→</span> <span class="file">Read references/data-implementations.md</span> §信号层 / §资金面
+<span class="branch">│</span>
+<span class="branch">└──</span> 「buddy info」/「buddy add」
+<span class="branch">    </span><span class="arrow">→</span> 执行 <span class="file">commands/info.md</span> / <span class="file">commands/add.md</span>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3>📋 快速参考卡</h3>
+      <table>
+        <thead><tr><th>用户说</th><th>执行</th></tr></thead>
+        <tbody>
+          <tr><td><code>/analyze 宁德时代</code> 或「分析一下宁德时代」</td><td>15 模块研报</td></tr>
+          <tr><td><code>/quote 600309</code> 或「万华化学什么价格」</td><td>实时行情（PE/PB/市值/换手）</td></tr>
+          <tr><td><code>/quick 宝丰能源</code></td><td>快速估值快照（PE/市值/EPS/PEG）</td></tr>
+          <tr><td><code>/compare 宁德时代 比亚迪</code> 或「哪个更好」</td><td>十维度对比表</td></tr>
+          <tr><td><code>/industry AI半导体</code></td><td>HTML 产业看板</td></tr>
+          <tr><td>「AI 产业今天有什么消息」</td><td>HTML 快讯看板</td></tr>
+          <tr><td>「宁德时代财报」</td><td>三表数据（利润+资产+现金）</td></tr>
+          <tr><td>「搜一下锂电研报」</td><td>东财 reportapi 研报列表</td></tr>
+          <tr><td>「北向资金/龙虎榜/融资融券」</td><td>对应数据表格</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ DATA ════════════ -->
+<section id="data">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">📡</span> 数据中枢 <span class="line"></span></div>
+    <p class="section-desc">八层数据源 · 28 个 Action · 全部免费</p>
+
+    <div class="card">
+      <h3>🏗️ 八层数据源架构</h3>
+      <table>
+        <thead><tr><th>层</th><th>数据源</th><th>典型数据</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-cyan">行情</span></td><td>mootdx TCP · 腾讯 HTTP · 百度 HTTP</td><td>K线(日/周/月/年) · PE/PB/市值 · K线带MA5/10/20</td></tr>
+          <tr><td><span class="tag tag-green">财报</span></td><td>新浪 HTTP · mootdx finance</td><td>三表(利润/资产/现金) · 季报快照(37字段)</td></tr>
+          <tr><td><span class="tag tag-purple">研报</span></td><td>东财 reportapi · 同花顺 · iwencai</td><td>研报列表+PDF下载 · 一致预期EPS · NL语义搜索</td></tr>
+          <tr><td><span class="tag tag-orange">信号</span></td><td>同花顺热点 · 百度 · 东财</td><td>强势股+题材归因 · 北向资金 · 龙虎榜 · 解禁</td></tr>
+          <tr><td><span class="tag tag-blue">资金</span></td><td>东财 datacenter · push2</td><td>融资融券 · 大宗交易 · 股东户数 · 资金流(120日)</td></tr>
+          <tr><td><span class="tag tag-gold">新闻</span></td><td>东财 · 财联社</td><td>个股新闻 · 全市场快讯 · 全球资讯7×24</td></tr>
+          <tr><td><span class="tag tag-red">基础</span></td><td>mootdx F10 · 东财 push2</td><td>公司资料(9类) · 行业分类 · 概念板块</td></tr>
+          <tr><td>📢 公告</td><td>巨潮 cninfo</td><td>公告全文检索</td></tr>
+          <tr><td>📐 技术</td><td>stockstats</td><td>RSI · MACD · BOLL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>⚡ 28 个 Action 速查</h3>
+      <table>
+        <thead><tr><th>域</th><th>Action</th><th>说明</th><th>必需参数</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="6"><span class="tag tag-cyan">行情</span></td><td><code>daily_kline</code></td><td>日K线(mootdx)</td><td>code, [limit=30]</td></tr>
+          <tr><td><code>weekly_kline</code></td><td>周K线</td><td>code, [limit]</td></tr>
+          <tr><td><code>monthly_kline</code></td><td>月K线</td><td>code, [limit]</td></tr>
+          <tr><td><code>realtime_quote</code></td><td>实时行情(PE/PB/市值)</td><td>code</td></tr>
+          <tr><td><code>baidu_kline_ma</code></td><td>K线带MA5/10/20</td><td>code</td></tr>
+          <tr><td><code>batch_daily_kline</code> / <code>batch_realtime</code></td><td>批量</td><td>codes</td></tr>
+          <tr><td rowspan="5"><span class="tag tag-green">财报</span></td><td><code>income_statement</code></td><td>利润表</td><td>code</td></tr>
+          <tr><td><code>balance_sheet</code></td><td>资产负债表</td><td>code</td></tr>
+          <tr><td><code>cash_flow</code></td><td>现金流量表</td><td>code</td></tr>
+          <tr><td><code>financial_snapshot</code></td><td>季报快照(37字段)</td><td>code</td></tr>
+          <tr><td><code>eps_forecast</code></td><td>一致预期EPS</td><td>code</td></tr>
+          <tr><td rowspan="4"><span class="tag tag-purple">研报</span></td><td><code>reports_by_stock</code></td><td>按标的搜研报</td><td>code</td></tr>
+          <tr><td><code>reports_by_topic</code></td><td>按主题搜研报</td><td>keywords</td></tr>
+          <tr><td><code>download_report_pdf</code></td><td>下载研报PDF</td><td>info_code, date, org, title</td></tr>
+          <tr><td><code>iwencai_search</code></td><td>NL语义搜索(需Key)</td><td>query</td></tr>
+          <tr><td rowspan="6"><span class="tag tag-orange">信号</span></td><td><code>hot_stocks</code></td><td>强势股+题材归因</td><td>[date]</td></tr>
+          <tr><td><code>northbound_flow</code></td><td>北向资金</td><td>无</td></tr>
+          <tr><td><code>concept_blocks</code></td><td>概念板块归属</td><td>code</td></tr>
+          <tr><td><code>dragon_tiger</code></td><td>个股龙虎榜</td><td>code</td></tr>
+          <tr><td><code>daily_dragon_tiger</code></td><td>全市场龙虎榜</td><td>[date]</td></tr>
+          <tr><td><code>industry_ranking</code></td><td>行业板块排名</td><td>[top_n=20]</td></tr>
+          <tr><td rowspan="6"><span class="tag tag-blue">资金</span></td><td><code>fund_flow_minute</code></td><td>分钟资金流</td><td>code</td></tr>
+          <tr><td><code>fund_flow_120d</code></td><td>120日资金流</td><td>code</td></tr>
+          <tr><td><code>margin_trading</code></td><td>融资融券</td><td>code</td></tr>
+          <tr><td><code>block_trade</code></td><td>大宗交易</td><td>code</td></tr>
+          <tr><td><code>holder_change</code></td><td>股东户数变化</td><td>code</td></tr>
+          <tr><td><code>dividend_history</code></td><td>分红送转</td><td>code</td></tr>
+          <tr><td rowspan="3">基础</td><td><code>stock_info</code></td><td>个股基本信息</td><td>code</td></tr>
+          <tr><td><code>f10_info</code></td><td>F10公司资料(9类)</td><td>code</td></tr>
+          <tr><td><code>stock_news</code> / <code>market_news</code> / <code>global_news</code></td><td>新闻</td><td>code / 无</td></tr>
+          <tr><td>公告</td><td><code>announcements</code></td><td>巨潮公告</td><td>code</td></tr>
+          <tr><td>技术</td><td><code>financial_indicators</code></td><td>RSI/MACD/BOLL</td><td>code</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🔑 腾讯财经字段索引</h3>
+      <table>
+        <thead><tr><th>索引</th><th>含义</th><th>索引</th><th>含义</th><th>索引</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td>当前价</td><td>4</td><td>昨收</td><td>31</td><td>涨跌额</td></tr>
+          <tr><td>32</td><td>涨跌幅%</td><td><strong>38</strong></td><td><strong>换手率%</strong></td><td><strong>39</strong></td><td><strong>PE(TTM)</strong></td></tr>
+          <tr><td>43</td><td>振幅%（⚠️ 不是PB）</td><td>44</td><td>流通市值(亿)</td><td><strong>45</strong></td><td><strong>总市值(亿)（A+H用此）</strong></td></tr>
+          <tr><td><strong>46</strong></td><td><strong>PB</strong></td><td>47</td><td>涨停价</td><td>48</td><td>跌停价</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-warn" style="margin-top:12px;">
+        <strong>⚠️ 注意</strong>
+        Field[43] 是振幅不是 PB，PB 在 Field[46]。A+H 公司必须用 Field[45] 获取含 H 股的总市值，Field[44] 仅流通市值。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ COMPANY ════════════ -->
+<section id="company">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">🏢</span> 个股深度分析 <span class="line"></span></div>
+    <p class="section-desc">15 个必选模块 · Phase 0-8 执行流程 · 多模型估值</p>
+
+    <div class="card">
+      <h3>📊 15 模块必选清单</h3>
+      <table>
+        <thead><tr><th style="width:40px">#</th><th>模块</th><th>最低要求</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>行业趋势与周期</td><td>≥3个子行业 + 周期位置判断</td></tr>
+          <tr><td>2</td><td>公司成长史</td><td>时间轴≥6个里程碑 + 竞争力演变</td></tr>
+          <tr><td>3</td><td>核心业务与产品</td><td>业务结构表 + 各产品5年趋势 + Q1深度</td></tr>
+          <tr><td>4</td><td>产品价格/成本追踪</td><td>近5年价格/销量/毛利率逐年数据 + 原材料走势</td></tr>
+          <tr><td>4a</td><td>矿产品/金属属性(资源型)</td><td>属性→用途推导链 + 终端应用全景表</td></tr>
+          <tr><td>5</td><td>海外业务</td><td>收入占比趋势 + 区域布局 + 风险</td></tr>
+          <tr><td>6</td><td>成本结构</td><td>成本拆解≥5项 + 行业对标 + 2年预测</td></tr>
+          <tr><td>7</td><td>竞争对手分析</td><td>全球/国内排名 + 3-5家深度对比≥8指标</td></tr>
+          <tr><td>8</td><td>近5年财务</td><td>年度≥10指标 + 逐季度20期 + Mermaid折线图</td></tr>
+          <tr><td>9</td><td>多模型估值</td><td>≥3营收模型 + ≥3利润模型 + 情景定价(3档概率)</td></tr>
+          <tr><td>10</td><td>高管与股权</td><td>核心管理层 + 前十大股东 + 股东户数趋势</td></tr>
+          <tr><td>11</td><td>风险与展望</td><td>风险矩阵≥6项 + 催化剂≥4项</td></tr>
+          <tr><td>12</td><td>综合评估</td><td>亮点≥4 + 风险≥3 + 一句话总结</td></tr>
+          <tr><td>13</td><td>历史行情复盘</td><td>近1-2年重大波段 + β vs α 对标</td></tr>
+          <tr><td>14</td><td>行业供需与产业链</td><td>供需格局表 + 产能利用率 + 扩产/出清/集中度/内卷评估 + 提价降价三情景 + 定价权分析</td></tr>
+          <tr><td>15</td><td>绿电与能源(高能耗)</td><td>绿电直连/绿证 + 电价弹性 + 碳足迹合规</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🔄 执行流程（Phase 0-8）</h3>
+      <div class="flow">
+        <div class="flow-step"><div class="phase">Phase 0</div><div class="name">公司识别 + 行情</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 0.8</div><div class="name">历史行情复盘</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 1</div><div class="name">行业趋势</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 2</div><div class="name">公司成长史</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 3</div><div class="name">核心业务</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 4</div><div class="name">成本结构</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 5</div><div class="name">竞争对手</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 6</div><div class="name">近5年财务</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 6.5</div><div class="name">多模型估值</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 7</div><div class="name">高管股权</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Phase 8</div><div class="name">风险展望</div></div>
+      </div>
+      <table style="margin-top:20px;">
+        <thead><tr><th>Phase</th><th>内容</th><th>关键操作</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>公司识别</td><td>Glob 检查已有研报 → 增量更新或新建；<code>realtime_quote</code> + <code>kline</code> + <code>baidu_kline_ma</code></td></tr>
+          <tr><td>0.8</td><td>历史行情复盘</td><td>WebSearch 涨跌波段 + 催化因素 + β vs α</td></tr>
+          <tr><td>1</td><td>行业趋势</td><td>子行业分析 + 周期位置 + 政策监管</td></tr>
+          <tr><td>2</td><td>公司成长史</td><td>创始人/里程碑/竞争力演变</td></tr>
+          <tr><td>3</td><td>核心业务</td><td>产品线价格/产量/供需 + 月度折线图 + 海外业务</td></tr>
+          <tr><td>4</td><td>成本结构</td><td>原料采购 + 成本拆解 + 行业对标 + 绿电分析</td></tr>
+          <tr><td>5</td><td>竞争对手</td><td>全球/国内排名 + 8指标深度对比</td></tr>
+          <tr><td>6</td><td>近5年财务</td><td>三表 + 现金流 + 7组Mermaid折线图</td></tr>
+          <tr><td>6.5</td><td>多模型估值</td><td>≥3营收模型 + ≥3利润模型 + 三档情景定价</td></tr>
+          <tr><td>7</td><td>高管股权</td><td>管理层 + 前十大股东 + 机构持仓</td></tr>
+          <tr><td>8</td><td>风险展望</td><td>风险矩阵 + 催化剂 + 监管处罚搜索</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ COMPARE ════════════ -->
+<section id="compare">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">⚖️</span> 多公司对比 <span class="line"></span></div>
+    <p class="section-desc">十维度加权打分框架，每个维度独立评分，加权汇总排序</p>
+
+    <div class="card">
+      <h3>📐 十维度框架</h3>
+      <table>
+        <thead><tr><th style="width:40px">#</th><th>维度</th><th style="width:50px">权重</th><th>评分要点</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>基本面</td><td><span class="tag tag-orange">15%</span></td><td>行业地位、业务结构、成长性</td></tr>
+          <tr><td>2</td><td>估值</td><td><span class="tag tag-orange">15%</span></td><td>PE/PB/PEG、历史分位、行业对比</td></tr>
+          <tr><td>3</td><td>商业模式/护城河</td><td><span class="tag tag-orange">15%</span></td><td>品牌/技术/网络效应/规模/转换成本</td></tr>
+          <tr><td>4</td><td>盈利质量</td><td>10%</td><td>毛利率/净利率/ROE/现金流质量</td></tr>
+          <tr><td>5</td><td>成长性</td><td><span class="tag tag-orange">15%</span></td><td>收入/利润增速、产能规划、新业务</td></tr>
+          <tr><td>6</td><td>管理层</td><td>8%</td><td>经验/稳定性/激励机制/诚信记录</td></tr>
+          <tr><td>7</td><td>资产负债</td><td>7%</td><td>负债率/偿债能力/融资需求</td></tr>
+          <tr><td>8</td><td>筹码/情绪</td><td>7%</td><td>股东户数趋势/机构持仓/北向资金</td></tr>
+          <tr><td>9</td><td>风险矩阵</td><td>5%</td><td>行业风险/公司风险/估值风险</td></tr>
+          <tr><td>10</td><td>ESG/治理</td><td>3%</td><td>环保/社会责任/公司治理</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:20px;">
+        <div class="score-bar"><span class="label">基本面</span><div class="track"><div class="fill" style="width:85%;background:var(--cyan)"></div></div><span class="weight">15%</span></div>
+        <div class="score-bar"><span class="label">估值</span><div class="track"><div class="fill" style="width:70%;background:var(--cyan)"></div></div><span class="weight">15%</span></div>
+        <div class="score-bar"><span class="label">商业模式/护城河</span><div class="track"><div class="fill" style="width:80%;background:var(--purple)"></div></div><span class="weight">15%</span></div>
+        <div class="score-bar"><span class="label">盈利质量</span><div class="track"><div class="fill" style="width:75%;background:var(--blue)"></div></div><span class="weight">10%</span></div>
+        <div class="score-bar"><span class="label">成长性</span><div class="track"><div class="fill" style="width:65%;background:var(--green)"></div></div><span class="weight">15%</span></div>
+        <div class="score-bar"><span class="label">管理层</span><div class="track"><div class="fill" style="width:72%;background:var(--gold)"></div></div><span class="weight">8%</span></div>
+        <div class="score-bar"><span class="label">资产负债</span><div class="track"><div class="fill" style="width:60%;background:var(--orange)"></div></div><span class="weight">7%</span></div>
+        <div class="score-bar"><span class="label">筹码/情绪</span><div class="track"><div class="fill" style="width:55%;background:var(--pink)"></div></div><span class="weight">7%</span></div>
+        <div class="score-bar"><span class="label">风险矩阵</span><div class="track"><div class="fill" style="width:68%;background:var(--red)"></div></div><span class="weight">5%</span></div>
+        <div class="score-bar"><span class="label">ESG/治理</span><div class="track"><div class="fill" style="width:50%;background:var(--tm)"></div></div><span class="weight">3%</span></div>
+        <p style="font-size:0.72rem;color:var(--tm);margin-top:8px;text-align:center;">▲ 示例评分条（每维度 1-10 分，加权汇总）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ INDUSTRY ════════════ -->
+<section id="industry">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">🏭</span> 产业洞察 <span class="line"></span></div>
+    <p class="section-desc">Workflow A：产业全景 SPA 看板 · Workflow B：24h 快讯看板 · 6 层深度结构</p>
+
+    <div class="card">
+      <h3>📋 Workflow A：产业全景洞察</h3>
+      <div class="flow" style="flex-wrap:wrap;">
+        <div class="flow-step"><div class="phase">Step 0</div><div class="name">本地研报优先</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Step 1</div><div class="name">确认产业框架</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Step 2</div><div class="name">5 维度采集</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Step 3</div><div class="name">6 层深度整合</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Step 4</div><div class="name">生成 HTML 看板</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="phase">Step 5</div><div class="name">验证 + 预览</div></div>
+      </div>
+
+      <table style="margin-top:16px;">
+        <thead><tr><th>维度</th><th>内容</th><th>搜索策略</th></tr></thead>
+        <tbody>
+          <tr><td>🇨🇳 政策与监管</td><td>政策名称 + 日期 + 核心条款</td><td>gov.cn, miit.gov.cn, 新华社</td></tr>
+          <tr><td>📊 行业数据</td><td>市场规模 + 增长率 + CAGR</td><td>stats.gov.cn, Wind, 东财</td></tr>
+          <tr><td>🔬 技术变革</td><td>技术突破 + 阶段 + 影响评估</td><td>财联社, 路透社, 科技媒体</td></tr>
+          <tr><td>🏢 公司动态</td><td>上市公司 + 最新进展</td><td>东财, 同花顺, Wind</td></tr>
+          <tr><td>🔗 产业链</td><td>上下游 + 供应链变化</td><td>财联社, 东财, Wind</td></tr>
+        </tbody>
+      </table>
+
+      <div class="alert alert-info" style="margin-top:12px;">
+        <strong>WebSearch 可 ≤4 并行</strong>
+        网络 I/O 不吃内存，适度并行加速。但 Python/Bash 禁止并行。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔬 6 层深度结构</h3>
+      <table>
+        <thead><tr><th style="width:40px">#</th><th>层</th><th>核心内容</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>产业定位与重要性</td><td>战略地位 + 驱动逻辑链</td></tr>
+          <tr><td>2</td><td>市场体量与用量</td><td>全球/中国规模 + CAGR + 用量数据</td></tr>
+          <tr><td>3</td><td>产品零件/材料及价格</td><td>零部件表（用量/单价/供应商/国产化率/趋势）</td></tr>
+          <tr><td>4</td><td>技术路线与竞争格局</td><td>主流路线 + CR3/CR5 + 国产vs外资</td></tr>
+          <tr><td>5</td><td>供需格局</td><td>⚖ 供给端 + 📈 需求端 2列卡片</td></tr>
+          <tr><td>6</td><td>核心公司分析</td><td>公司表（PE/EPS/毛利率/评分）+ Modal弹窗</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🖥️ SPA 面板架构</h3>
+      <table>
+        <thead><tr><th>面板 ID</th><th>导航标签</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>panel-home</code></td><td>Brand Logo</td><td>Hero 首页（Logo + 关键数字卡片）</td></tr>
+          <tr><td><code>panel-overview</code></td><td>📋 总览</td><td>产业全景：关键数字卡片 + 各赛道概览</td></tr>
+          <tr><td><code>panel-{sector}</code></td><td>赛道图标+名</td><td>6 层深度分析</td></tr>
+          <tr><td><code>panel-news24h</code></td><td>📡 快讯(红点)</td><td>24h 消息看板</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;font-size:0.84rem;color:var(--t2);">
+        <strong>Modal 弹窗：</strong>每个核心公司可点击弹出，含 10 项核心指标（股价/PE/PB/市值/EPS/PEG/毛利率/目标价/上涨空间）
+        + AI 多因子建议（买入/持有/观望/卖出）+ 优势/劣势/催化剂。Esc/点击X/点击蒙层关闭。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🎨 CSS 主题（护眼暖色深色）</h3>
+      <pre><span class="cm">:root {</span>
+  <span class="kw">--bg</span>:<span class="str">#0f0f0d</span>;  <span class="kw">--bg2</span>:<span class="str">#151512</span>;  <span class="kw">--card</span>:<span class="str">#1c1c18</span>;  <span class="kw">--card-h</span>:<span class="str">#22221d</span>;
+  <span class="kw">--bd</span>:<span class="str">#2a2a25</span>;  <span class="kw">--bd-g</span>:<span class="str">#3d3d35</span>;
+  <span class="kw">--t</span>:<span class="str">#d4cfc4</span>;   <span class="kw">--t2</span>:<span class="str">#9e9e90</span>;   <span class="kw">--tm</span>:<span class="str">#737368</span>;
+  <span class="kw">--cyan</span>:<span class="str">#5eaaa0</span>; <span class="kw">--purple</span>:<span class="str">#9b8ec4</span>; <span class="kw">--green</span>:<span class="str">#6b9e6b</span>;
+  <span class="kw">--red</span>:<span class="str">#d4756b</span>;  <span class="kw">--gold</span>:<span class="str">#d4a853</span>;
+<span class="cm">}</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ RESOURCE ════════════ -->
+<section id="resource">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">🧠</span> 资源控制 <span class="line"></span></div>
+    <p class="section-desc">精准限流策略：卡 Python（内存杀手），放网络（不吃内存）</p>
+
+    <div class="alert alert-danger">
+      <strong>🚨 核心原则</strong>
+      每个 Python 脚本 <code>import pandas</code> 消耗 500MB-1GB 内存，并行 3-4 个 = 内存耗尽 → 死机。
+      WebSearch/WebFetch 只是网络请求，几乎不吃本地内存，无需严格限制。
+    </div>
+
+    <div class="card">
+      <h3>📊 限制策略表</h3>
+      <table>
+        <thead><tr><th>资源</th><th style="width:100px">限制</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🔴 Bash/Python</strong></td><td><span class="tag tag-red">严格 1 个</span></td><td>import pandas = 500MB-1GB/进程，内存杀手</td></tr>
+          <tr><td>📦 数据查询</td><td><span class="tag tag-green">合并到 1 个脚本</span></td><td>减少 import 次数</td></tr>
+          <tr><td>🔍 WebSearch</td><td><span class="tag tag-blue">≤4 并行</span></td><td>网络 I/O，不吃内存</td></tr>
+          <tr><td>🌐 WebFetch</td><td><span class="tag tag-purple">≤3 并行</span></td><td>网络 I/O，不吃内存</td></tr>
+          <tr><td>📖 Read</td><td><span class="tag tag-gold">按需加载</span></td><td>控制上下文体积，禁止预加载</td></tr>
+          <tr><td>📄 HTML 模板</td><td><span class="tag tag-red">禁止 Read</span></td><td>dashboard-template.html 130KB 撑大上下文</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>✅ 允许自由使用</h3>
+        <p>Write / Edit / Glob / Grep / Task* 等轻量操作，正常使用即可，无并发限制。</p>
+      </div>
+      <div class="card">
+        <h3>❌ 严格禁止</h3>
+        <p>多个 Python 脚本同时运行；一次 Read 多个 reference 文件；Read HTML 模板文件。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ COMMANDS ════════════ -->
+<section id="commands">
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">⚡</span> 快捷命令 <span class="line"></span></div>
+    <p class="section-desc">5 个核心命令 + 3 个跟踪管理命令</p>
+
+    <div class="card-grid-3">
+      <div class="card">
+        <h3><span class="tag tag-cyan">/analyze</span></h3>
+        <p style="margin-top:8px;"><strong>个股 15 模块深度分析</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">参数：公司名或股票代码<br>
+        执行：Phase 0-8 完整研报<br>
+        输出：Markdown 报告保存到公司资料目录</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-purple">/compare</span></h3>
+        <p style="margin-top:8px;"><strong>多公司十维度对比</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">参数：2+ 公司名/代码<br>
+        执行：批量行情 + 十维度打分<br>
+        输出：横向对比表 + 加权总分排序</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-blue">/industry</span></h3>
+        <p style="margin-top:8px;"><strong>产业全景 HTML 看板</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">参数：产业名称<br>
+        执行：Workflow A（SPA看板）<br>
+        输出：可交互 HTML 文件 + 自动验证</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-green">/quote</span></h3>
+        <p style="margin-top:8px;"><strong>实时行情速查</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">参数：6 位股票代码<br>
+        执行：PE(TTM)/PB/市值/涨跌幅/换手<br>
+        输出：终端纯文本</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-orange">/quick</span></h3>
+        <p style="margin-top:8px;"><strong>快速估值快照</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">参数：公司名或代码<br>
+        执行：PE + EPS + PEG + 消化年数<br>
+        输出：一句话格式</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-gold">buddy info</span></h3>
+        <p style="margin-top:8px;"><strong>跟踪赛道深度分析</strong></p>
+        <p style="font-size:0.82rem;color:var(--t2);">全赛道行情 + 消息解读 + 逐标交易信号<br>
+        含碳酸锂期货仓单专项追踪<br>
+        输出：完整 .md 报告</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ANALYTICS ════════════ -->
+<section>
+  <div class="wrapper">
+    <div class="section-title"><span class="icon">📐</span> 分析纪律 <span class="line"></span></div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>🔧 执行纪律</h3>
+        <ul style="list-style:none;padding:0;">
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">1. Bash/Python 严格串行</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">2. 多个查询合并为一个脚本</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">3. WebSearch ≤4 并行</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">4. WebFetch ≤3 并行</li>
+          <li style="padding:6px 0;">5. Read 按需加载，禁止预加载</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📋 内容纪律</h3>
+        <ul style="list-style:none;padding:0;">
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">1. 必须查询机构观点交叉验证</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">2. 关键指标 ≥2 个独立来源</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">3. 优先增量更新已有研报</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">4. 报告自动保存到 OneDrive</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">5. 禁止压缩终端数据</li>
+          <li style="padding:6px 0;">6. 高能耗行业必须分析绿电</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📦 报告输出规范</h3>
+        <ul style="list-style:none;padding:0;">
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">默认路径：<code>公司资料/</code></li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">文件名：<code>[公司名]_深度研究报告_[模型].md</code></li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">锂电 → <code>1. 电池/</code></li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--bd);">化工 → <code>2. 化工/</code></li>
+          <li style="padding:6px 0;">有色 → <code>3. 有色/</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="wrapper">
+    <p style="font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:2px;margin-bottom:8px;">BUDDY_STOCK v3.0</p>
+    <p>统一入口 · 15 模块个股分析 · 28 数据 Action · 6 层产业洞察 · 10 维度对比</p>
+    <p style="margin-top:8px;color:var(--tm);">Updated 2026-06-20 · DeepSeek Prefix Caching Optimized</p>
+  </div>
+</footer>
+
+<!-- ════════════ SCRIPTS ════════════ -->
+<script>
+// ── Particle System ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+class Particle {
+  constructor() {
+    this.reset();
+    this.y = Math.random() * canvas.height;
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = -10;
+    this.size = Math.random() * 1.5 + 0.5;
+    this.speedY = Math.random() * 0.4 + 0.1;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.15;
+    this.hue = Math.random() < 0.5 ? 170 : 250; // cyan or purple
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX + (mouseX - canvas.width / 2) * 0.00005;
+    if (this.y > canvas.height + 10) this.reset();
+    if (this.x < -10) this.x = canvas.width + 10;
+    if (this.x > canvas.width + 10) this.x = -10;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${this.hue}, 60%, 60%, ${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) {
+  particles.push(new Particle());
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(139,124,240,${0.04 * (1 - dist / 100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── Smooth Scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ── Intersection Observer for animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .flow-step').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'all 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

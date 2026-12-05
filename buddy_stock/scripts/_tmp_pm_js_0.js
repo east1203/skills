@@ -1,0 +1,1 @@
+try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||(q!=='light'&&localStorage.getItem('bd_theme')==='dark'))document.documentElement.classList.add('dark')}catch(e){}

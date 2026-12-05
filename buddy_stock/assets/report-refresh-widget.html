@@ -1,0 +1,231 @@
+<!-- ==== BuddyStock Report Refresh Widget v1 · auto-injected (remove this whole block to disable) ==== -->
+<style>
+#bd-rf-btn{position:fixed;right:22px;bottom:22px;z-index:2147483000;display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(18,23,32,.86);color:#e9eef6;font:600 13px/1 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.36);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .15s,transform .15s;user-select:none}
+#bd-rf-btn:hover{background:rgba(32,41,56,.94);transform:translateY(-1px)}
+#bd-rf-btn.bd-busy{cursor:progress}
+#bd-rf-btn .bd-ico{font-size:15px;line-height:1}
+#bd-rf-btn.bd-busy .bd-ico{display:inline-block;animation:bd-rf-spin 1.1s linear infinite}
+@keyframes bd-rf-spin{to{transform:rotate(360deg)}}
+#bd-rf-panel{position:fixed;right:22px;bottom:76px;z-index:2147483000;width:410px;max-width:calc(100vw - 32px);max-height:64vh;display:none;flex-direction:column;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(15,20,28,.97);color:#e9eef6;font:13px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;box-shadow:0 18px 54px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+#bd-rf-panel.bd-open{display:flex}
+.bd-rf-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,.09);font-weight:700;font-size:13.5px}
+#bd-rf-target{font-weight:400;color:#8792a5;font-size:12px}
+#bd-rf-close{cursor:pointer;color:#8792a5;font-size:14px;padding:2px 6px}
+#bd-rf-close:hover{color:#fff}
+.bd-rf-body{padding:12px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#bd-rf-status{font-size:12.5px;color:#aab5c6;min-height:20px}
+#bd-rf-status b{color:#4fd1c5}
+#bd-rf-status .bd-err{color:#f0736f}
+#bd-rf-log{display:none;margin:0;padding:9px 11px;max-height:190px;overflow:auto;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.08);border-radius:9px;font:11.5px/1.6 "Cascadia Mono",Consolas,monospace;color:#9fb0c4;white-space:pre-wrap;word-break:break-all}
+.bd-rf-ft{display:flex;gap:9px;justify-content:flex-end;padding:0 16px 14px}
+.bd-rf-ft button,.bd-rf-ft a{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#dfe7f1;font:600 12.5px/1 "Microsoft YaHei",system-ui,sans-serif;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none}
+.bd-rf-ft button:hover,.bd-rf-ft a:hover{background:rgba(255,255,255,.13)}
+#bd-rf-start{background:#2f6fed;border-color:#2f6fed;color:#fff;display:none}
+#bd-rf-start:hover{background:#4380f2}
+#bd-rf-cancel{display:none;color:#f0a19e;border-color:rgba(240,115,111,.45)}
+#bd-rf-open{display:none;background:#1f7a5c;border-color:#1f7a5c;color:#fff}
+#bd-rf-open:hover{background:#268f6b}
+@media(max-width:520px){#bd-rf-panel{right:12px;bottom:70px;width:calc(100vw - 24px)}#bd-rf-btn{right:14px;bottom:14px}}
+</style>
+<div id="bd-rf-btn" title="重新执行 buddy_stock skill，采集最新数据生成更新版报告"><span class="bd-ico">🔄</span><span>刷新报告</span></div>
+<div id="bd-rf-panel">
+  <div class="bd-rf-hd"><span>🔄 报告刷新<span id="bd-rf-target"></span></span><span id="bd-rf-close">✕</span></div>
+  <div class="bd-rf-body">
+    <div id="bd-rf-status">正在连接本地服务…</div>
+    <pre id="bd-rf-log"></pre>
+  </div>
+  <div class="bd-rf-ft">
+    <button id="bd-rf-cancel">取消任务</button>
+    <a id="bd-rf-open" href="#" target="_blank" rel="noopener">打开新报告 ↗</a>
+    <button id="bd-rf-start">开始刷新</button>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var META = __BUDDY_REFRESH_META__;
+  var PORTS = [8787, 8788, 8789, 8790, 8791, 8792, 8793, 8794];
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { base: null, job: null, since: 0, timer: null, startedAt: 0, busy: false };
+  var KEY = 'bdRefresh:' + META.cat + '/' + META.file;
+
+  function setStatus(html) { $('bd-rf-status').innerHTML = html; }
+  function setBusy(b) { st.busy = b; $('bd-rf-btn').classList.toggle('bd-busy', b); }
+  function show(el, on) { if (typeof el === 'string') el = $(el); if (el) el.style.display = on ? (el.tagName === 'PRE' ? 'block' : 'inline-block') : 'none'; }
+  function panel(open) { $('bd-rf-panel').classList.toggle('bd-open', open); }
+  function pushLog(lines) {
+    if (!lines || !lines.length) return;
+    var el = $('bd-rf-log');
+    var arr = (el.textContent ? el.textContent.split('\n') : []).concat(lines);
+    if (arr.length > 40) arr = arr.slice(-40);
+    el.textContent = arr.join('\n');
+    show(el, true);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function probeUrl(url) {
+    return new Promise(function (resolve) {
+      var ctl = new AbortController();
+      var t = setTimeout(function () { ctl.abort(); }, 700);
+      fetch(url + '/api/status', { signal: ctl.signal }).then(function (r) {
+        clearTimeout(t); resolve(r.ok ? url : null);
+      }).catch(function () { clearTimeout(t); resolve(null); });
+    });
+  }
+  function findBase() {
+    if (st.base) return Promise.resolve(st.base);
+    var oe = (location.protocol === 'http:' || location.protocol === 'https:') ? location.origin : '';
+    if (oe && /:(8787|8788|8789|8790|8791|8792|8793|8794)$/.test(oe)) {
+      // 平台 iframe 同源，直接用
+      return probeUrl(oe).then(function (ok) { st.base = ok || null; return st.base; });
+    }
+    var tries = PORTS.map(function (p) { return 'http://127.0.0.1:' + p; });
+    return Promise.all(tries.map(function (u) { return probeUrl(u); })).then(function (rs) {
+      for (var i = 0; i < rs.length; i++) if (rs[i]) { st.base = rs[i]; return st.base; }
+      return null;
+    });
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    opts.mode = 'cors';
+    return fetch(st.base + path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        d.__status = r.status; return d;
+      });
+    });
+  }
+
+  function submit() {
+    if (st.busy) return;
+    panel(true);
+    setBusy(true);
+    show('bd-rf-start', false); show('bd-rf-open', false); show('bd-rf-cancel', false);
+    setStatus('⏳ 正在提交刷新任务…');
+    findBase().then(function (base) {
+      if (!base) {
+        setBusy(false);
+        setStatus('<span class="bd-err">⚠ 本地服务未运行。</span><br>请先双击 stock_platform 目录下的 start.bat 启动交易工作台，或从平台报告中心打开本报告后重试。');
+        return;
+      }
+      return api('/api/reports/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cat: META.cat, file: META.file, name: META.name })
+      }).then(function (d) {
+        if (d.job_id) { startPolling(d.job_id, Date.now()); }
+        else { setBusy(false); setStatus('<span class="bd-err">提交失败：</span>' + (d.error || '未知错误')); }
+      });
+    }).catch(function (e) {
+      setBusy(false);
+      setStatus('<span class="bd-err">⚠ 无法连接本地服务。</span><br>若本报告是双击打开（file://），浏览器可能拦截了本地请求——请从交易工作台报告中心打开本页面后重试。');
+    });
+  }
+
+  function startPolling(jid, startedMs) {
+    st.job = jid; st.since = 0; st.startedAt = startedMs || Date.now();
+    setBusy(true); panel(true);
+    show('bd-rf-cancel', true); show('bd-rf-start', false); show('bd-rf-open', false);
+    try { localStorage.setItem(KEY, JSON.stringify({ job: jid, ts: st.startedAt })); } catch (e) {}
+    setStatus('⏳ 任务 <b>' + jid + '</b> 执行中，claude 正在后台重新分析，约 20-40 分钟。可关闭面板，完成后回来查看。');
+    tick();
+  }
+  function tick() {
+    if (!st.job) return;
+    clearTimeout(st.timer);
+    api('/api/jobs/' + st.job + '?since=' + st.since).then(function (d) {
+      if (d.__status === 404) { finish('failed', '任务不存在（服务可能已重启）'); return; }
+      pushLog(d.lines);
+      if (typeof d.total === 'number') st.since = d.total;
+      if (d.status === 'queued' || d.status === 'running') {
+        if (d.status === 'queued') setStatus('⏳ 排队中… <b>' + st.job + '</b>');
+        else {
+          var mins = Math.max(1, Math.round((Date.now() - st.startedAt) / 60000));
+          setStatus('⏳ 执行中 · 已运行 ' + mins + ' 分钟 · <b>' + st.job + '</b>');
+        }
+        st.timer = setTimeout(tick, 3000);
+      } else if (d.status === 'success') {
+        finish('success');
+      } else {
+        finish(d.status || 'failed', 'rc=' + (d.rc === undefined || d.rc === null ? '?' : d.rc));
+      }
+    }).catch(function () { st.timer = setTimeout(tick, 5000); });
+  }
+  function finish(kind, detail) {
+    setBusy(false); show('bd-rf-cancel', false); show('bd-rf-start', true);
+    if (kind === 'success') {
+      setStatus('✅ 刷新完成，正在定位新报告…');
+      findNewReport().then(function (url) {
+        if (url) {
+          $('bd-rf-open').href = url; show('bd-rf-open', true);
+          setStatus('✅ 刷新完成，新报告已生成。点击「打开新报告」查看；平台报告中心也已收录。');
+        } else {
+          setStatus('✅ 刷新完成，但未能自动定位新文件——请到平台「报告中心」查看最新一份。');
+        }
+        st.job = null;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+      });
+      return;
+    }
+    if (kind === 'canceled') setStatus('已取消任务。可点「开始刷新」重新提交。');
+    else if (kind === 'timeout') setStatus('<span class="bd-err">⚠ 任务超时（60 分钟）已终止。</span>查看上方日志排查，或稍后重试。');
+    else setStatus('<span class="bd-err">❌ 任务失败' + (detail ? '（' + detail + '）' : '') + '。</span>查看上方日志了解原因，可点「开始刷新」重试。');
+    st.job = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function findNewReport() {
+    return api('/api/reports').then(function (d) {
+      var items = (d.items || []).filter(function (it) {
+        if (it.type !== META.cat || !it.mtime) return false;
+        var t = new Date(it.mtime.replace(' ', 'T')).getTime();
+        return isFinite(t) && t >= st.startedAt - 120000;
+      });
+      if (!items.length) return null;
+      items.sort(function (a, b) { return (b.mtime || '').localeCompare(a.mtime || ''); });
+      return st.base + items[0].url;
+    }).catch(function () { return null; });
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) return;
+    findBase().then(function (base) {
+      if (!base) return;
+      var d = null;
+      try { d = JSON.parse(raw); } catch (e) { d = null; }
+      if (!d || !d.job) return;
+      st.startedAt = d.ts || Date.now();
+      api('/api/jobs/' + d.job).then(function (j) {
+        if (j && (j.status === 'queued' || j.status === 'running')) {
+          startPolling(d.job, st.startedAt);
+        } else if (j && j.status === 'success') {
+          panel(true); st.job = d.job;
+          setStatus('✅ 上次刷新已完成，正在定位新报告…');
+          finish('success');
+        } else {
+          try { localStorage.removeItem(KEY); } catch (e2) {}
+        }
+      }).catch(function () {});
+    });
+  }
+
+  $('bd-rf-btn').addEventListener('click', function () {
+    panel(true);
+    if (st.busy || st.job) return;
+    submit();
+  });
+  $('bd-rf-close').addEventListener('click', function () { panel(false); });
+  $('bd-rf-cancel').addEventListener('click', function () {
+    if (!st.job) return;
+    setStatus('正在取消…');
+    api('/api/jobs/' + st.job + '/cancel', { method: 'POST' }).then(function (d) {
+      if (!d.ok) setStatus('取消失败：任务可能已结束');
+    }).catch(function () { setStatus('取消失败：无法连接服务'); });
+  });
+  $('bd-rf-start').addEventListener('click', function () { submit(); });
+
+  $('bd-rf-target').textContent = ' · ' + META.name;
+  setTimeout(restore, 800);
+})();
+</script>
+<!-- ==== /BuddyStock Report Refresh Widget ==== -->

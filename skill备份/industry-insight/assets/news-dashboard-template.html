@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #111118;
+    --bg-card: #16161f;
+    --bg-card-hover: #1c1c28;
+    --border: #252536;
+    --border-glow: #3a3a5c;
+    --text-primary: #e8e8f0;
+    --text-secondary: #9898b0;
+    --text-muted: #6a6a80;
+    --accent-a: #06b6d4;
+    --accent-b: #a855f7;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-orange: #f59e0b;
+    --accent-watch: #f59e0b;
+    --accent-watch-glow: rgba(245, 158, 11, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #252536 #0a0a0f; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #252536; border-radius: 3px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header Bar */
+  .header-bar {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(10, 10, 15, 0.88);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .header-title {
+    font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .header-title .live-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-red);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--accent-red); }
+    50% { opacity: 0.3; box-shadow: 0 0 14px var(--accent-red); }
+  }
+  .header-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .header-meta span { font-size: 12px; color: var(--text-muted); }
+
+  /* Stats Strip */
+  .stats-strip {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+  }
+  .stats-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .stats-item .count { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 800; }
+  .stats-item .label { color: var(--text-muted); }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .filter-btn {
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-secondary); cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent-a); color: #67e8f9;
+    background: rgba(6,182,212,0.08);
+  }
+  .filter-btn.watch {
+    border-color: var(--accent-watch); color: var(--accent-watch);
+  }
+  .filter-btn.watch:hover, .filter-btn.watch.active {
+    background: rgba(245,158,11,0.12);
+  }
+
+  /* Time Group */
+  .time-group { margin-bottom: 32px; }
+  .time-group-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    color: var(--text-muted); margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* News Card */
+  .news-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px; margin-bottom: 10px;
+    transition: all 0.3s; position: relative; cursor: pointer;
+    display: grid; grid-template-columns: 140px 1fr auto; gap: 16px; align-items: start;
+  }
+  .news-card:hover {
+    background: var(--bg-card-hover); border-color: var(--border-glow);
+    transform: translateX(4px); box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  /* Watched ticker highlight */
+  .news-card.watched {
+    border-left: 3px solid var(--accent-watch);
+    box-shadow: 0 0 20px rgba(245,158,11,0.06);
+  }
+  .news-card.watched::after {
+    content: '★ 关注标的';
+    position: absolute; top: 12px; right: 16px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-watch); opacity: 0.8;
+  }
+  /* Breaking/important */
+  .news-card.breaking {
+    border-left: 3px solid var(--accent-red);
+    background: linear-gradient(135deg, rgba(239,68,68,0.04), var(--bg-card));
+  }
+
+  .news-time {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .news-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 600; color: var(--text-primary);
+  }
+  .news-hour {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent-a); font-weight: 500;
+  }
+  .news-relative {
+    font-size: 11px; color: var(--text-muted); margin-top: 2px;
+  }
+
+  .news-body { min-width: 0; }
+  .news-headline {
+    font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .news-headline a {
+    color: inherit; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .news-headline a:hover { color: var(--accent-a); }
+  .news-summary {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .news-meta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    min-width: 100px;
+  }
+  .source-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .source-cls { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .source-eastmoney { background: rgba(239,68,68,0.12); color: #f87171; }
+  .source-xinhua { background: rgba(239,68,68,0.12); color: #f87171; }
+  .source-reuters { background: rgba(6,182,212,0.12); color: #67e8f9; }
+  .source-gov { background: rgba(239,68,68,0.15); color: #f87171; }
+  .source-research { background: rgba(168,85,247,0.12); color: #c4b5fd; }
+  .source-other { background: rgba(255,255,255,0.06); color: var(--text-secondary); }
+  .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
+
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 100px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap;
+  }
+  .tag-watch { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .tag-breaking { background: rgba(239,68,68,0.2); color: #f87171; }
+  .tag-policy { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .tag-data { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .tag-tech { background: rgba(168,85,247,0.15); color: #c4b5fd; }
+  .tag-industry { background: rgba(6,182,212,0.15); color: #67e8f9; }
+
+  /* Highlight keywords */
+  .hl-watch {
+    color: #fbbf24; font-weight: 700;
+    background: rgba(245,158,11,0.12); padding: 1px 4px; border-radius: 3px;
+  }
+  .hl-important {
+    color: #f87171; font-weight: 600;
+  }
+
+  .footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 12px; line-height: 1.8; margin-top: 40px; }
+  .disclaimer { margin-top: 12px; padding: 10px 20px; border-radius: 10px; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.12); font-size: 11px; display: inline-block; }
+
+  @media (max-width: 768px) {
+    .news-card { grid-template-columns: 1fr; gap: 8px; padding: 16px; }
+    .news-meta { flex-direction: row; align-items: center; }
+    .news-card.watched::after { position: static; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- HEADER -->
+<div class="header-bar">
+  <div class="header-inner">
+    <div class="header-title">
+      <div class="live-dot"></div>
+      {{HEADER_TITLE}}
+    </div>
+    <div class="header-meta">
+      <span>📅 {{REPORT_DATE}}</span>
+      <span>🕐 更新时间 {{UPDATE_TIME}}</span>
+      <span>📊 {{TOTAL_NEWS}} 条消息</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" style="padding-top:24px;">
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-item">
+      <span class="count" style="color:#fbbf24;">{{WATCH_COUNT}}</span>
+      <span class="label">关注标的提及</span>
+    </div>
+    <div class="stats-item">
+      <span class="count" style="color:#f87171;">{{BREAKING_COUNT}}</span>
+      <span class="label">重大消息</span>
+    </div>
+    <div class="stats-item">
+      <span class="count" style="color:#60a5fa;">{{POLICY_COUNT}}</span>
+      <span class="label">政策动态</span>
+    </div>
+    <div class="stats-item">
+      <span class="count" style="color:#67e8f9;">{{TECH_COUNT}}</span>
+      <span class="label">技术/市场</span>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">全部消息</button>
+    <button class="filter-btn watch" data-filter="watched">⭐ 关注标的</button>
+    <button class="filter-btn" data-filter="breaking">🔴 重大消息</button>
+    <button class="filter-btn" data-filter="policy">📋 政策</button>
+    <button class="filter-btn" data-filter="market">📊 市场/公司</button>
+    <button class="filter-btn" data-filter="tech">🔬 技术</button>
+  </div>
+
+  <!-- NEWS FEED -->
+  {{NEWS_FEED}}
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><strong>{{HEADER_TITLE}}</strong> · 24h 产业快讯看板</p>
+    <p>数据来源：财联社、东方财富、路透社、新华社、各券商研报、公司公告</p>
+    <div class="disclaimer">⚠️ 免责声明：信息仅供参考研究，不构成投资建议。数据来源于公开渠道，可能存在延迟。</div>
+  </footer>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [], mouse = { x: -1000, y: -1000 };
+
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+  reset() {
+    this.x = Math.random() * canvas.width; this.y = -10;
+    this.size = Math.random() * 1.5 + 0.4;
+    this.speedY = Math.random() * 0.35 + 0.08;
+    this.speedX = Math.random() * 0.15 - 0.075;
+    this.opacity = Math.random() * 0.4 + 0.08;
+  }
+  update() {
+    this.y += this.speedY; this.x += this.speedX;
+    if (this.y > canvas.height + 10) this.reset();
+  }
+  draw() {
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(34,211,238,${this.opacity})`; ctx.fill();
+  }
+}
+
+for (let i = 0; i < 60; i++) { const p = new Particle(); p.y = Math.random() * canvas.height; particles.push(p); }
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Filter functionality
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.news-card').forEach(card => {
+      if (filter === 'all') { card.style.display = ''; return; }
+      card.style.display = card.dataset.tags && card.dataset.tags.includes(filter) ? '' : 'none';
+    });
+    // Hide empty time groups
+    document.querySelectorAll('.time-group').forEach(group => {
+      const visible = group.querySelectorAll('.news-card[style*="display:"]').length === 0 ||
+        Array.from(group.querySelectorAll('.news-card')).some(c => c.style.display !== 'none');
+      group.style.display = visible ? '' : 'none';
+    });
+  });
+});
+
+// Click card to open source link
+document.querySelectorAll('.news-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a') || e.target.closest('button')) return;
+    const link = card.dataset.url;
+    if (link) window.open(link, '_blank');
+  });
+});
+</script>
+</body>
+</html>

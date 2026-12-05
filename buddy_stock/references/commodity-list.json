@@ -1,0 +1,49 @@
+{
+  "name": "大宗商品价格追踪",
+  "version": "2.0",
+  "updated": "2026-07-02",
+  "description": "覆盖国际+国内核心大宗商品，含期货合约和现货品种。期货通过新浪API获取历史K线，现货通过数据源获取最新报价。",
+  "categories": [
+    {
+      "name": "贵金属",
+      "color": "#D4AF37",
+      "items": [
+        {"code": "AU0", "name": "COMEX金(沪金)", "unit": "元/克", "exchange": "SHFE", "type": "futures", "note": "通过沪金连续跟踪COMEX金价"},
+        {"code": "AG0", "name": "COMEX银(沪银)", "unit": "元/千克", "exchange": "SHFE", "type": "futures", "note": "通过沪银连续跟踪COMEX银价"}
+      ]
+    },
+    {
+      "name": "工业金属",
+      "color": "#B87333",
+      "items": [
+        {"code": "CU0", "name": "LME铜(沪铜)", "unit": "元/吨", "exchange": "SHFE", "type": "futures", "note": "通过沪铜连续跟踪LME铜价"},
+        {"code": "SN0", "name": "LME锡(沪锡)", "unit": "元/吨", "exchange": "SHFE", "type": "futures", "note": "通过沪锡连续跟踪LME锡价"},
+        {"code": "NI0", "name": "LME镍(沪镍)", "unit": "元/吨", "exchange": "SHFE", "type": "futures", "note": "通过沪镍连续跟踪LME镍价"}
+      ]
+    },
+    {
+      "name": "能源",
+      "color": "#F39C12",
+      "items": [
+        {"code": "SC0", "name": "布伦特原油(上海原油)", "unit": "元/桶", "exchange": "INE", "type": "futures", "note": "通过上海原油连续跟踪布伦特"}
+      ]
+    },
+    {
+      "name": "新能源金属",
+      "color": "#1ABC9C",
+      "items": [
+        {"code": "LC0", "name": "碳酸锂", "unit": "元/吨", "exchange": "GFEX", "type": "futures", "note": "锂电核心原料"}
+      ]
+    },
+    {
+      "name": "小金属（现货）",
+      "color": "#9B59B6",
+      "items": [
+        {"code": "MO_SPOT", "name": "钼精矿", "unit": "元/吨度", "exchange": "现货", "type": "spot", "note": "现货，当前~5,135元/吨度(Mo40%)"},
+        {"code": "CO_SPOT", "name": "电解钴", "unit": "万元/吨", "exchange": "现货", "type": "spot", "note": "现货，当前~38.5万元/吨"},
+        {"code": "SB_SPOT", "name": "锑锭", "unit": "万元/吨", "exchange": "现货", "type": "spot", "note": "现货，当前~11.5万元/吨(1#)"},
+        {"code": "W_SPOT", "name": "钨精矿", "unit": "万元/吨", "exchange": "现货", "type": "spot", "note": "现货，当前~47万元/吨(65%黑钨)"}
+      ]
+    }
+  ]
+}

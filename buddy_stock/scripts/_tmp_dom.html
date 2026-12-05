@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股11·27反弹深度复盘 | 政策底、情绪底与产业底的三重共振</title>
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --surface2:#f7f9fc; --surface3:#eef2f8;
+  --ink:#111827; --ink2:#374151; --muted:#6b7280; --line:#e3e8f0; --line2:#d5dce8;
+  --brand:#1d4ed8; --brand2:#0f3aa8; --brand-soft:#e8efff;
+  --up:#d92b2b; --up-soft:#fdecec; --down:#0f8a5f; --down-soft:#e7f7f0;
+  --gold:#a9700a; --gold-soft:#fbf3df; --purple:#6d5bd0; --purple-soft:#efecff;
+  --teal:#0d7f8c; --teal-soft:#e2f6f8;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0a0e15; --surface:#121923; --surface2:#171f2b; --surface3:#1e2836;
+  --ink:#e9eef7; --ink2:#c6cfdd; --muted:#93a0b4; --line:#263243; --line2:#334155;
+  --brand:#6ea2ff; --brand2:#9dc0ff; --brand-soft:#15264a;
+  --up:#ff6b6b; --up-soft:#3a1a1d; --down:#42d392; --down-soft:#102c23;
+  --gold:#e5b45a; --gold-soft:#3a2d14; --purple:#a795ff; --purple-soft:#251f45;
+  --teal:#4fd1c5; --teal-soft:#102e2d;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:14px;height:58px;max-width:1180px;margin:0 auto;padding:0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap;font-size:15px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#d92b2b,#6d5bd0);font-size:12px;font-weight:900;box-shadow:0 4px 12px rgba(217,43,43,.28)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:600;padding:6px 8px;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--surface2);text-decoration:none}
+.theme-btn{border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{background:var(--surface2)}
+.hero{padding:42px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.25;letter-spacing:-.02em;margin:16px 0 12px;font-weight:900}
+h1 .accent{background:linear-gradient(90deg,#d92b2b,#6d5bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:16px;color:var(--ink2);max-width:900px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;color:var(--muted);font-size:12.5px}
+.meta b{color:var(--ink2);font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:24px 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.kpi.up::after{background:var(--up)} .kpi.down::after{background:var(--down)} .kpi.gold::after{background:var(--gold)}
+.kpi .label{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .value{font-size:24px;font-weight:900;line-height:1.25;margin-top:2px;letter-spacing:-.02em}
+.kpi .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.red{color:var(--up)} .green{color:var(--down)} .gold{color:var(--gold)} .blue{color:var(--brand)} .purple{color:var(--purple)}
+section{padding:38px 0 4px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sec-kicker{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(20px,2.6vw,28px);line-height:1.35;font-weight:900;letter-spacing:-.01em;margin-top:2px}
+.sec-desc{color:var(--muted);font-size:13px;max-width:520px;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.card + .card{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+h3{font-size:16.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+h4{font-size:14.5px;font-weight:800;margin:14px 0 6px}
+p{color:var(--ink2);margin:6px 0}
+ul,ol{margin:8px 0 8px 20px;color:var(--ink2)}
+li{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface3);color:var(--ink2);white-space:nowrap}
+.tag.red{background:var(--up-soft);color:var(--up)} .tag.green{background:var(--down-soft);color:var(--down)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)} .tag.blue{background:var(--brand-soft);color:var(--brand)}
+.tag.purple{background:var(--purple-soft);color:var(--purple)}
+.callout{border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:10px;padding:14px 16px;margin:14px 0;color:var(--ink2);font-size:14px}
+.callout.red{border-left-color:var(--up);background:var(--up-soft)}
+.callout.gold{border-left-color:var(--gold);background:var(--gold-soft)}
+.callout.green{border-left-color:var(--down);background:var(--down-soft)}
+.callout b{color:var(--ink)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td.r,th.r{text-align:right}
+td.c,th.c{text-align:center}
+.chart{width:100%;height:380px}
+.chart.sm{height:300px}
+.chart.lg{height:430px}
+.note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.timeline{position:relative;margin:12px 0 4px 6px;padding-left:20px}
+.timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl-item{position:relative;padding:0 0 16px 14px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.tl-item.key::before{background:var(--up);box-shadow:0 0 0 4px var(--up-soft)}
+.tl-date{font-size:12px;font-weight:900;color:var(--brand);letter-spacing:.02em}
+.tl-item.key .tl-date{color:var(--up)}
+.tl-title{font-weight:800;margin:1px 0}
+.tl-body{font-size:13px;color:var(--ink2)}
+.scenario{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}
+.sc-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);position:relative;overflow:hidden}
+.sc-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--brand)}
+.sc-card.bull::before{background:var(--up)} .sc-card.bear::before{background:var(--down)}
+.sc-prob{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.sc-title{font-weight:900;font-size:15px;margin-top:2px}
+.sc-range{font-size:13px;color:var(--ink2);font-weight:700;margin:8px 0}
+.sc-card ul{margin-left:18px;font-size:12.5px}
+.advice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.advice{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface)}
+.advice h4{margin-top:0}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.risk-matrix td:first-child{font-weight:700}
+.score-bar{height:8px;border-radius:999px;background:var(--surface3);overflow:hidden;margin-top:6px}
+.score-bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--purple))}
+.footer{margin-top:44px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.sources{columns:2;column-gap:26px;font-size:12px}
+.sources li{break-inside:avoid;margin-bottom:7px}
+.disclaimer{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--muted);margin-top:16px}
+@media (max-width:1000px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .grid3,.scenario{grid-template-columns:1fr}
+  .grid2,.advice-grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-desc{text-align:left}
+}
+@media (max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid4{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  .chart{height:320px}
+  .sources{columns:1}
+}
+@media print{.topbar,.theme-btn{display:none}.card{box-shadow:none}body{background:#fff}}
+</style>
+<style>section:not(#holdings){display:none!important}.topbar{display:none!important}.hero{display:none!important}</style></head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="logo">A股</span><span>11·27 反弹深度复盘</span></div>
+    <nav class="nav">
+      <a href="#summary">摘要</a><a href="#market">行情全景</a><a href="#trigger">直接触发</a>
+      <a href="#five">五面共振</a><a href="#nature">反弹性质</a><a href="#outlook">后续推演</a>
+      <a href="#advice">投资建议</a><a href="#holdings">持仓影响</a><a href="#risk">风险清单</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 夜间</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">政策底 · 情绪底 · 产业底 &nbsp;|&nbsp; 2026-11-27 复盘</span>
+    <h1>11·27“大奇迹日”：<span class="accent">政策底已明牌，市场底仍待验证</span></h1>
+    <p class="lede">上证 +3.73% 收复 3600 点，创业板 +11.61%，科创50 +15.07%，全市场成交 2.02 万亿、5025 只上涨、逾 300 只涨停。这不是一次孤立的技术反弹，而是“5 个月下跌 + 杠杆出清 + 国家队托底 + 国常会午间明牌 + 科技产业催化”五重力量在极度超跌位置上的共振。本文从技术面、情绪面、政策面、产业面、外围环境五个维度拆解因果，并给出后续三种情景与操作建议。</p>
+    <div class="meta">
+      <span>数据截至：<b>2026-11-27 收盘</b></span>
+      <span>报告生成：<b>2026-11-28</b></span>
+      <span>样本：<b>沪/深/北全市场</b></span>
+      <span>口径说明：<b>涨停家数含口径差异，详见正文</b></span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi up"><div class="label">上证指数</div><div class="value num red">3606.49</div><div class="sub">+3.73% · 收复3600</div></div>
+      <div class="kpi up"><div class="label">创业板指</div><div class="value num red">2443.96</div><div class="sub">+11.61% · 年内最大单日</div></div>
+      <div class="kpi up"><div class="label">科创50</div><div class="value num red">1346.25</div><div class="sub">+15.07% · 领涨全场</div></div>
+      <div class="kpi gold"><div class="label">两市成交</div><div class="value num gold">2.02万亿</div><div class="sub">较前日 +6913亿</div></div>
+      <div class="kpi up"><div class="label">涨跌比</div><div class="value num red">5025/181</div><div class="sub">27.8 : 1 · 普涨</div></div>
+      <div class="kpi up"><div class="label">涨停 / 跌停</div><div class="value num red">300+ / 0</div><div class="sub">全口径逾400只涨停</div></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Executive Summary</div><h2>一页看懂：为什么是 11·27，而不是别的日子</h2></div>
+      <div class="sec-desc">结论先行：政策底信号极强，但单日暴涨更多是“超跌修复 + 空头回补 + 政策预期”的合力，趋势反转仍需量能与增量政策确认。</div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>✅ 五个核心判断</h3>
+        <ol>
+          <li><b>政策面是扳机：</b>国常会通稿罕见在午间休市发布，首次写入“国家队”稳市、中央汇金“类平准基金”、增量政策，直接点燃午后行情。</li>
+          <li><b>技术面是火药：</b>上证最大回撤 16.5%、创业板 50.1%、科创50 47.9%，11/25 恐慌低点 3476.47、11/26 缩量止跌、11/27 击穿前低后反包，构成威科夫“Spring→SOS”。</li>
+          <li><b>资金面是底座：</b>10 月以来宽基 ETF 净申购约 8000 亿、20 日 +4575 亿，11/27 再 +412 亿；两融从 3.03 万亿降至 2.11 万亿，杠杆已大幅出清。</li>
+          <li><b>产业面是弹性：</b>半导体设备 +17.6%、材料 +16.6%、IC 制造 +16.5%，AI 算力/CPO/国产替代催化密集，科技成为超跌反弹的最大受益方向。</li>
+          <li><b>外围是压力不是助力：</b>美联储 12/9 加息 25bp 近乎完全定价、纳指100 距高点 -19.8%，A 股走出“内部政策市”，人民币偏强与港股同步走强提供侧翼支撑。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>⚠️ 三个不要误读</h3>
+        <ul>
+          <li><b>不要把“政策底”等同于“市场底”。</b>历史上政策底后常见回踩确认，2015、2008 年甚至出现二次探底；单日长阳不等于趋势反转。</li>
+          <li><b>不要把“普涨”当成“增量资金全面入场”。</b>11/27 主力净流入 +1077 亿为软件口径，北向不再披露；保险情绪分仅 45.4，长钱仍谨慎，主要买盘是交易型资金与空头回补。</li>
+          <li><b>不要忽视 12 月的三重压力：</b>12/9 美联储议息、12 月解禁 4364 亿（环比 3.45 倍）、中央经济工作会议的预期差。</li>
+        </ul>
+        <div class="callout gold"><b>一句话策略：</b>政策底已确认，仓位可以从“防守”上调到“中性偏积极”（60%–70%），但不要在 20cm 涨停板上追高；等回踩 3520–3560 缩量确认，或用 3 日站稳 3600 作为右侧加仓信号。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="market">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Market Snapshot</div><h2>行情全景：一次“指数级别”的普涨</h2></div>
+      <div class="sec-desc">宽基、双创、北证同步大涨，银行/煤炭逆势下跌，典型的“风险偏好跃升 + 高低切换”。</div>
+    </div>
+
+    <div class="card">
+      <h3>主要指数与成交</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>指数</th><th class="r">收盘</th><th class="r">涨跌幅</th><th class="r">振幅</th><th class="r">成交额</th><th class="r">距6月高点</th><th>技术状态</th></tr></thead>
+          <tbody>
+            <tr><td><b>上证指数</b></td><td class="r num">3606.49</td><td class="r num red">+3.73%</td><td class="r num">4.12%</td><td class="r num">9298亿</td><td class="r num">-13.4%</td><td>站上MA20（3605），仍低于MA60/年线</td></tr>
+            <tr><td><b>深证成指</b></td><td class="r num">10814.02</td><td class="r num red">+7.24%</td><td class="r num">7.32%</td><td class="r num">10700亿</td><td class="r num">-34.0%</td><td>贴近MA20，MACD零下金叉</td></tr>
+            <tr><td><b>创业板指</b></td><td class="r num">2443.96</td><td class="r num red">+11.61%</td><td class="r num">11.21%</td><td class="r num">5503亿</td><td class="r num">-44.1%</td><td>站上MA20，MACD红柱放大</td></tr>
+            <tr><td><b>科创50</b></td><td class="r num">1346.25</td><td class="r num red">+15.07%</td><td class="r num">14.83%</td><td class="r num">1316亿</td><td class="r num">-39.0%</td><td>突破BOLL上轨，短线超买</td></tr>
+            <tr><td><b>北证50</b></td><td class="r num">851.79</td><td class="r num red">+13.20%</td><td class="r num">13.09%</td><td class="r num">178亿</td><td class="r num">-36.3%</td><td>超跌反弹，弹性最大</td></tr>
+            <tr><td><b>沪深300</b></td><td class="r num">4063.06</td><td class="r num red">+4.17%</td><td class="r num">4.70%</td><td class="r num">6143亿</td><td class="r num">-19.7%</td><td>站上MA20，权重搭台</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">数据来源：盘后简报 2026-11-27；距高点为相对 2026-06-22/25/30 各指数阶段高点。</div>
+    </div>
+
+    <div class="card">
+      <h3>上证指数：100 日走势与均线</h3>
+      <div id="chartIndex" class="chart lg"></div>
+      <div class="note">收盘价与 MA20/MA60（元）；柱状为成交量（亿手）。11/27 放量长阳，收盘几乎收在最高点（3610.72），但仍在 MA60（3755.86）与年线（3951.1）之下。</div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>板块涨跌：科技全面爆发，防御板块失血</h3>
+        <div id="chartSector" class="chart"></div>
+      </div>
+      <div class="card">
+        <h3>情绪温度：成交额与涨停家数</h3>
+        <div id="chartSentiment" class="chart"></div>
+        <div class="note">11/26 成交额 1.33 万亿为近 120 日 0.8% 分位；11/27 放量至 2.02 万亿，涨停由 65 家跃升至 300+（全口径逾 400）。</div>
+      </div>
+    </div>
+
+    <div class="grid4" style="margin-top:14px">
+      <div class="card"><div class="small">主力净流入（软件口径）</div><div class="value num red" style="font-size:22px;font-weight:900">+1077亿</div><div class="small">东财超大单加总，非真实席位</div></div>
+      <div class="card"><div class="small">龙虎榜净买入</div><div class="value num red" style="font-size:22px;font-weight:900">+12.7亿</div><div class="small">86 只上榜；新易盛 +6.28 亿居首</div></div>
+      <div class="card"><div class="small">国家队宽基ETF净申购</div><div class="value num red" style="font-size:22px;font-weight:900">+411.7亿</div><div class="small">份额×收盘价估算；5日 +1067亿</div></div>
+      <div class="card"><div class="small">两融余额（11/26）</div><div class="value num blue" style="font-size:22px;font-weight:900">2.106万亿</div><div class="small">较 6/25 峰值 -30.5%</div></div>
+    </div>
+  </section>
+
+  <section id="trigger">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Direct Catalyst</div><h2>直接触发：国常会“午间明牌”，史上首次写入“国家队”</h2></div>
+      <div class="sec-desc">不是盘后“事后安抚”，而是在午间休市、下午开盘前发布——政策信号直接进入交易时段，这是本次与以往最大的不同。</div>
+    </div>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">11月2日</div><div class="tl-title">股票回购增持再贷款“长期化”</div><div class="tl-body">央行会同金融监管总局、证监会召开座谈会，将阶段性安排转为长期制度性安排，再贷款利率由 1.25% 下调至 1%。</div></div>
+        <div class="tl-item"><div class="tl-date">11月6日</div><div class="tl-title">国常会首次提出“完善资本市场稳市机制”</div><div class="tl-body">与地方债务、中小金融机构风险并列，把“稳股市”纳入金融治理框架，政策脉络开始铺垫。</div></div>
+        <div class="tl-item"><div class="tl-date">11月24日</div><div class="tl-title">财政部表态 + 深圳回购座谈会 + 央行预告 1.3 万亿流动性</div><div class="tl-body">财政部称“高度重视金融稳定，前瞻性补充国有大型金融机构资本”；深圳多部门召开上市公司座谈会；央行公告 11/25 开展 5000 亿元 7 天逆回购 + 8000 亿元 MLF。</div></div>
+        <div class="tl-item key"><div class="tl-date">11月25日</div><div class="tl-title">恐慌低点：上证 -2.03% 至 3476.47</div><div class="tl-body">成交 1.39 万亿，情绪进入冰点；央行“长短结合”操作落地，跨月流动性压力最大的时点被精准对冲。</div></div>
+        <div class="tl-item"><div class="tl-date">11月26日</div><div class="tl-title">三大行 4600 亿回购增持贷款 + 广东算力“十五五”规划</div><div class="tl-body">工行/中行各近 1800 亿、建行超 1000 亿合同或承诺；广东提出 2028 年智算 1000 EFLOPS、2030 年 2500 EFLOPS，优先国产算力芯片；市场缩量止跌（1.33 万亿，0.8% 分位）。</div></div>
+        <div class="tl-item key"><div class="tl-date">11月27日 12:24</div><div class="tl-title">国常会通稿发布：首次写入“国家队”稳市</div><div class="tl-body">研究持续深化资本市场投融资综合改革；提出“加力发挥‘国家队’稳市作用”“进一步优化中央汇金公司类‘平准基金’功能，提供充足流动性保障”“实施好存量政策，谋划出台增量政策”，并部署保险、企业年金、社保等中长期资金入市。</div></div>
+        <div class="tl-item key"><div class="tl-date">11月27日 13:00</div><div class="tl-title">午后开盘直线拉升，科技股涨停潮</div><div class="tl-body">沪指从 3476 附近一路收复 3500、3600；创业板、科创50 分别大涨 11.61%、15.07%；港股恒生科技同步 +6.45%。</div></div>
+        <div class="tl-item"><div class="tl-date">11月27日 盘后</div><div class="tl-title">央行 7940 亿隔夜逆回购净投放 2225 亿；证监会打击造谣</div><div class="tl-body">跨月流动性继续呵护；监管对编造传播证券市场误导性信息作出行政处罚，稳预期与强监管并行。</div></div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:14px">
+      <div class="card"><h3>第一次：盘中发布</h3><p>通稿在午间休市发布，13:00 前完成传播，打破“盘后发布”惯例，被市场解读为“稳市不隔夜”的预期管理。</p></div>
+      <div class="card"><h3>第一次：“国家队”入通稿</h3><p>“加力发挥‘国家队’稳市作用”首次出现在国常会新闻稿；中央汇金“类平准基金”功能被明确，意味着稳市资金从“隐性”走向“显性”。</p></div>
+      <div class="card"><h3>第一次：一个月内两度部署</h3><p>11/6 与 11/27 两次国常会连续聚焦资本市场，本次稳市内容达 285 字，并首次把“稳市”与“投融资综合改革”并列。</p></div>
+    </div>
+  </section>
+
+  <section id="five">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Five Dimensions</div><h2>五面共振：为什么反弹发生在 11·27</h2></div>
+      <div class="sec-desc">政策是扳机，技术是火药，资金是底座，情绪是引信，产业是弹性；外围则是压力测试。</div>
+    </div>
+
+    <div class="card">
+      <h3>五面 + 外围：主观评分雷达</h3>
+      <div id="chartRadar" class="chart sm"></div>
+      <div class="note">评分为研究主观打分（0–100）：政策 95、情绪 69、产业 61、技术 55、估值 55、外围 35。外围分数越低代表外部压力越大。</div>
+    </div>
+
+    <div class="card">
+      <h3>1️⃣ 政策面：不是“一次性利好”，而是一条持续 6 周的铺垫链</h3>
+      <p>本轮政策底并非 11/27 突然出现，而是从 10 月 ETF 托底、11/2 回购增持再贷款长期化、11/6 国常会“稳市机制”、11/24 财政部与央行流动性、11/26 三大行 4600 亿贷款，到 11/27 国常会“国家队”明牌的连续升级。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>政策/事件</th><th>性质</th><th>市场含义</th></tr></thead>
+          <tbody>
+            <tr><td>10/13 起</td><td>宽基 ETF 持续净申购，累计约 7834 亿</td><td>资金托底</td><td>为市场提供“隐形底部”，抑制负反馈</td></tr>
+            <tr><td>11/02</td><td>回购增持再贷款转为长期制度，利率降至 1%</td><td>制度性利好</td><td>上市公司回购/增持的资金成本下降</td></tr>
+            <tr><td>11/06</td><td>国常会：完善资本市场稳市机制</td><td>定调</td><td>“稳市”进入国务院层面常设议程</td></tr>
+            <tr><td>11/24</td><td>财政部：前瞻性补充大行资本；深圳回购座谈会</td><td>金融稳定</td><td>系统重要性机构风险缓冲增强</td></tr>
+            <tr><td>11/24-25</td><td>央行 5000 亿 7 天逆回购 + 8000 亿 MLF</td><td>流动性</td><td>跨月、缴准、政府债缴款高峰精准对冲</td></tr>
+            <tr><td>11/26</td><td>工行/中行/建行合计超 4600 亿回购增持贷款</td><td>增量买盘</td><td>定向支持制造业、民企、科创</td></tr>
+            <tr><td>11/27</td><td>国常会：国家队稳市、汇金类平准基金、增量政策</td><td>总攻信号</td><td>政策底从“预期”变为“明牌”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>关键差异：</b>过去稳市政策多在盘后发布，市场次日高开低走；本次在午间休市发布，资金无需“隔夜博弈”，午后直接定价。政策信号与交易时段的“零时差”，是本轮情绪逆转的核心。</div>
+    </div>
+
+    <div class="card">
+      <h3>2️⃣ 资金面：ETF 托底 + 回购贷款 + 两融出清，三层底座</h3>
+      <div class="grid3">
+        <div class="advice"><h4>① 国家队 ETF：越跌越买</h4><p>10 月以来股票型 ETF 净申购近 8000 亿，宽基蓝筹 ETF 约 4000 亿；我们的份额估算显示 20 日 +4575 亿、11/27 单日 +412 亿。ETF 买盘在下跌中提供了“逆周期流动性”。</p></div>
+        <div class="advice"><h4>② 回购增持贷款：4600 亿在路上</h4><p>工行近 1800 亿、中行超 1800 亿、建行超 1000 亿；投向制造业、民企、集成电路/高端制造/新能源。贷款定向用于回购增持，直接改善个股供需。</p></div>
+        <div class="advice"><h4>③ 两融：从 3.03 万亿降到 2.11 万亿</h4><p>较高点 -30.5%，7 月单月 -3300 亿；两融成交占比从 10.9% 降至 8.3%。杠杆盘已大幅出清，浮筹压力显著减轻，为反弹提供了“轻装”条件。</p></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div><div id="chartEtf" class="chart sm"></div><div class="note">国家队宽基 ETF 净申购估算（亿元）：单日/5日/20日/累计。累计自 2026-10-13 起。</div></div>
+        <div><div id="chartMargin" class="chart sm"></div><div class="note">两融余额（亿元）：6/25 峰值约 3.03 万亿 → 11/26 2.106 万亿，杠杆资金持续退出。</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3️⃣ 技术面：六维交叉验证——反转日成立，趋势买点未确认</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方法</th><th>关键读数（上证）</th><th>信号</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td><b>量价关系</b></td><td>成交 2.02 万亿，较前日 +52%；量比 1.30；收盘 3606.49，接近全天最高 3610.72</td><td class="red">放量长阳、收盘近高</td><td>资金主动进攻，短线偏多</td></tr>
+            <tr><td><b>均线系统</b></td><td>MA5 3529.4 / MA10 3553.4 / MA20 3605.0 / MA60 3755.9 / 年线 3951.1</td><td class="gold">站上MA20，仍受MA60压制</td><td>短期修复，中期趋势未反转</td></tr>
+            <tr><td><b>MACD</b></td><td>DIF -52.63，DEA -52.06，柱 -1.14（前值 -17.93）</td><td class="red">零轴下方金叉在即，绿柱收缩 93.6%</td><td>动能由空转多，但仍在零轴下</td></tr>
+            <tr><td><b>BOLL / RSI / KDJ</b></td><td>BOLL 下轨 3479 / 中轨 3605 / 上轨 3731；RSI6 60.7、RSI14 48.0；K 43.9、D 29.9、J 72.0</td><td class="red">下轨反弹 + KDJ金叉 + RSI脱离超卖</td><td>短线修复，未进入超买</td></tr>
+            <tr><td><b>威科夫</b></td><td>11/25 恐慌低点 3476.47；11/26 缩量止跌；11/27 下探 3467.41 后反包</td><td class="red">SC → Spring → SOS</td><td>吸筹结构初成，等待 LPS 回踩</td></tr>
+            <tr><td><b>买点识别</b></td><td>未创 20 日新高；MACD 未零上金叉；11/26 缩量+11/27 反包构成“黄金坑候选”</td><td class="gold">左侧信号已现，右侧未确认</td><td>分批，不追高；确认看 3 日站稳 3600</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid3" style="margin-top:14px">
+        <div class="advice"><h4>支撑</h4><p><b>3520–3560</b>（11/20–24 密集区/跳空缺口）；<b>3476</b>（双底/Spring 低点）；跌破 3476 且放量 = 反弹失败。</p></div>
+        <div class="advice"><h4>压力</h4><p><b>3630–3680</b>（11 月中旬密集区/20 日高点）；<b>3756</b>（MA60）；<b>3951</b>（年线，强压力）。</p></div>
+        <div class="advice"><h4>创业板/科创50</h4><p>创业板支撑 2300–2350、压力 2630（BOLL上轨）/2844（MA60）；科创50 支撑 1247（MA20）、压力 1410（MA60）。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4️⃣ 情绪面：从“冰点”到“偏暖”，但还没到“过热”</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>指标</th><th>11/25–11/26（冰点）</th><th>11/27（修复）</th><th>读数含义</th></tr></thead>
+          <tbody>
+            <tr><td>成交额</td><td>1.39 万亿 → 1.33 万亿（120日 0.8% 分位）</td><td>2.02 万亿（+6913亿，120日 45% 分位）</td><td>放量，但尚未到“天量”</td></tr>
+            <tr><td>涨停家数</td><td>51 → 65</td><td>300+（全口径逾400）</td><td>情绪快速升温</td></tr>
+            <tr><td>涨跌比</td><td>11/20 仅 297 涨 / 4897 跌</td><td>5025 涨 / 181 跌（27.8:1）</td><td>极端普涨，次日易分化</td></tr>
+            <tr><td>晋级率</td><td>—</td><td>65 只涨停股中 29 只晋级（44.6%），3板+晋级率 66.7%</td><td>接力意愿强，游资活跃</td></tr>
+            <tr><td>拥挤度</td><td>—</td><td>76.1（“拥挤”档）；换手 1.87%（3年 73.9% 分位）</td><td>偏热，但未到极值</td></tr>
+            <tr><td>七类资金情绪</td><td>—</td><td>综合 61.8（偏暖）：量化 77.4、政府 69.6、机构 67.2、外资 57.3、散户 58、产业 53.4、保险 45.4</td><td>交易型资金主导，长钱仍谨慎</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout red"><b>情绪结论：</b>11/27 是“冰点后的第一根大阳线”，情绪修复速度快，但保险（45.4）等长钱没有明显跟进，散户/量化/游资是主要边际买盘。历史上普涨次日分化概率高，追涨 20cm 的性价比低。</div>
+    </div>
+
+    <div class="card">
+      <h3>5️⃣ 产业面：科技为什么是弹性核心</h3>
+      <div class="grid2">
+        <div>
+          <h4>跌得最深：筹码出清最彻底</h4>
+          <ul>
+            <li>6 月高点至 11 月低点：创业板最大回撤 <b>-50.1%</b>，科创50 <b>-47.9%</b>，深成指 -38.4%。</li>
+            <li>三季度电子、通信分别下跌 <b>32.65%</b>、<b>28.72%</b>；科技成交占全市场比重曾接近 50% 的历史极值。</li>
+            <li>两融从 3.03 万亿降至 2.11 万亿，科技板块的杠杆浮筹被大量清洗。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>催化最密：政策与订单同时落地</h4>
+          <ul>
+            <li><b>广东算力“十五五”</b>：2028 年 1000 EFLOPS、2030 年 2500 EFLOPS，优先国产算力芯片，PUE&lt;1.2、绿电占比&gt;80%。</li>
+            <li><b>商务部等 8 部门</b>：稳妥有序推动云计算、大模型等 AI 服务出海；工信部印发新一代通信网建设实施方案。</li>
+            <li><b>海外管制升级</b>：英伟达暂停向马来西亚/新加坡/泰国/印尼交付搭载其芯片的服务器；BIS 将远程算力服务纳入管制，设置 90 天过渡期——倒逼国产替代。</li>
+            <li><b>SEMI</b>：2026 年全球半导体设备销售额预计 +23.2% 至 1659 亿美元，测试设备 +31%。</li>
+            <li><b>AI 资本开支</b>：2026 年全球 AI 资本开支约 8200 亿美元，同比 +68%；OpenAI 年化收入半年由 214 亿升至 413 亿美元，Anthropic 二季度首次盈利，Token 日消耗半年增长约 10 倍。</li>
+            <li><b>CPO/光模块</b>：Bernstein 测算 2027 年英伟达生态光通信市场约 245 亿美元、2028 年 468 亿美元（+91%）；Rubin Ultra 单 Pod 光学内容约 540 万美元，较前代提升 5 倍以上。</li>
+            <li><b>先进封装/存储</b>：ISSCC 2027 议程列入华为定制 HBM 与长鑫存储 DDR5 混合键合研究；存储涨价与先进封装需求拉动电子化学品景气。</li>
+            <li><b>基本面</b>：1–10 月电子行业利润同比增长 1.0 倍，拉动全部规上工业利润增长 9.7 个百分点。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">数据来源：国家统计局、SEMI、Bernstein、广东发改委、商务部、公开报道；详见文末来源。</div>
+    </div>
+
+    <div class="card">
+      <h3>6️⃣ 外围环境：压力测试，而非助力</h3>
+      <div class="grid2">
+        <div>
+          <h4>压力：美联储仍在加息周期</h4>
+          <ul>
+            <li>12/9 FOMC：市场定价 25bp 加息概率约 <b>97%–100%</b>，利率将由 3.75%–4.00% 升至 4.00%–4.25%。</li>
+            <li>纳斯达克100 较 10 月高点回撤 <b>19.8%</b>，逼近技术性熊市；纳指单周 -10%，标普单周 -8.4%，VIX 一度破 39。</li>
+            <li>美股 AI 交易仍在出清，感恩节前最后一个交易日纳指 -0.62%、标普 -0.25%，道指 +0.33%。</li>
+            <li>12 月 A 股解禁 <b>4364 亿</b>，环比激增 3.45 倍，为年内次高（交行 1188.69 亿、摩尔线程 567 亿）。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>支撑：人民币偏强 + 港股共振</h4>
+          <ul>
+            <li>人民币中间价 <b>6.7075</b>，创 2022 年 7 月以来逾四年新高；在岸 6.6544、离岸 6.6613；美元指数 103.75，低于 11/23 的 22 个月高点 104.53。</li>
+            <li>港股同步走强：恒指 +2.11%，恒生科技 <b>+6.45%</b>（年内最大单日），南向净买入 45.87 亿港元；华虹宏力 +20%、天数智芯 +26%。</li>
+            <li>黄金 +3.12% 至 3675.81 美元，布伦特原油 91.45 美元——全球资金仍在对冲通胀与地缘风险，但中国资产走出独立政策行情。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout gold"><b>外围判断：</b>美联储加息与美股 AI 出清是 12 月最大的外部约束，但 11/27 A 股与港股同步大涨、人民币偏强，说明本轮定价的主导变量是“国内政策底”，而非外盘。外部风险更可能造成“回踩”，而非“逆转”。</div>
+    </div>
+  </section>
+
+  <section id="nature">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Nature of the Rally</div><h2>反弹性质：政策底 ≠ 市场底</h2></div>
+      <div class="sec-desc">历史上政策底后，市场底往往还要经历 1–3 个月的回踩确认；单日涨幅越大，次周波动通常越大。</div>
+    </div>
+
+    <div class="card">
+      <h3>历史类比：政策底后的四种剧本</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>事件</th><th>首日表现</th><th>后续路径</th><th>对本轮的启示</th></tr></thead>
+          <tbody>
+            <tr><td>2024-09-24</td><td>降准降息+资本市场组合拳</td><td>上证 +4.15%</td><td>6 个交易日 +20%+，10/8 见阶段高点后回踩</td><td>政策底后先急涨，再回踩确认</td></tr>
+            <tr><td>2019-01-04</td><td>全面降准 1 个百分点</td><td>上证 +2.05%</td><td>2440 点见底，4 个月涨至 3288（+35%）</td><td>估值底+政策底共振，慢牛启动</td></tr>
+            <tr><td>2015-07-09</td><td>救市组合拳</td><td>上证 +5.76%</td><td>反弹后 8 月二次探底，最大再跌约 30%</td><td>杠杆出清不彻底，反弹可能失败</td></tr>
+            <tr><td>2008-09-19</td><td>印花税单边征收</td><td>上证 +9.45%</td><td>10 月再创新低，最大再跌约 30%</td><td>单日情绪脉冲不等于趋势反转</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">历史不会简单重复；本轮的不同点在于：杠杆已大幅出清（两融 -30.5%）、国家队 ETF 持续托底、科技产业有订单与盈利验证。</div>
+    </div>
+
+    <div class="card">
+      <h3>统计基率：单日 +3% 之后，市场怎么走？</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>样本</th><th class="r">样本数</th><th class="r">T+5 胜率/均值</th><th class="r">T+20 胜率/均值</th><th class="r">T+60 胜率/均值</th><th>解读</th></tr></thead>
+          <tbody>
+            <tr><td>上证 +3% 以上</td><td class="r">13</td><td class="r">53.8% / +2.4%</td><td class="r">61.5% / +2.4%</td><td class="r">53.8% / +2.6%</td><td>一个月维度略偏多，但样本少</td></tr>
+            <tr><td>创业板 +3% 以上</td><td class="r">101</td><td class="r">54.5% / +1.3%</td><td class="r">53.5% / +2.0%</td><td class="r">53.1% / +1.9%</td><td>接近抛硬币，波动大</td></tr>
+            <tr><td>创业板“超跌后”+3%</td><td class="r">25–30</td><td class="r green">43.3% / -1.2%</td><td class="r">50.0% / -1.0%</td><td class="r red">64.0% / +2.2%（中位 +6.1%）</td><td>首周易回踩，2–3 个月胜率更高</td></tr>
+            <tr><td>科创50“超跌后”+3%</td><td class="r">22–26</td><td class="r red">69.2% / +2.4%</td><td class="r red">66.7% / +5.3%</td><td class="r red">68.2% / +10.7%</td><td>科技弹性更大，但回撤也更深</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">统计区间：2018-08 至 2026-11（腾讯日K，2000 个交易日）；“超跌”定义为前 40 日涨跌幅 ≤ -6%。样本存在重叠、上证样本偏少，结果仅作概率参考，不构成收益承诺。</div>
+      <div class="callout"><b>统计含义：</b>单日暴涨后，<b>首周</b>（T+5）追高的胜率并不高，尤其创业板超跌样本仅 43.3%；但 <b>2–3 个月</b>维度，科创50/创业板的胜率与赔率明显改善。这支持“不追第一天、等回踩、分批买”的操作框架。</div>
+    </div>
+
+    <div class="card">
+      <h3>三个约束：为什么还不能喊“牛市重启”</h3>
+      <div class="grid3">
+        <div class="advice"><h4>① 估值不便宜</h4><p>上证 PE 16.5、沪深300 13.7 尚可，但创业板 42.6、科创50 100.5，科技板块的估值仍高度依赖盈利兑现；反弹是“风险偏好修复”，不是“价值重估”。</p></div>
+        <div class="advice"><h4>② 盈利仍弱</h4><p>10 月制造业 PMI 49.3、非制造业 49.7，均在荣枯线下；电子行业利润 +100% 是结构性亮点，但全 A 盈利拐点尚未确认。</p></div>
+        <div class="advice"><h4>③ 外部仍紧</h4><p>美联储 12/9 加息、美股 AI 出清、12 月解禁 4364 亿——三座大山未除，增量政策需要与时间赛跑。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outlook">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Scenario Analysis</div><h2>后续推演：三种情景与关键路标</h2></div>
+      <div class="sec-desc">基准情景是“回踩确认 + 区间震荡”，而非“一路向上”；关键是成交量能否维持、政策细则能否接续。</div>
+    </div>
+
+    <div class="scenario">
+      <div class="sc-card">
+        <div class="sc-prob blue">55%</div><div class="sc-title">基准：回踩确认，区间震荡</div>
+        <div class="sc-range">上证 3520–3720 · 创业板 2300–2630</div>
+        <ul>
+          <li>未来 1–2 周回踩 3520–3560，缩量确认 Spring 有效。</li>
+          <li>12 月中央经济工作会议前，政策预期支撑风险偏好。</li>
+          <li>结构行情为主：科技内部轮动，指数不追高。</li>
+          <li>操作：回踩分批加仓，3600 上方不追。</li>
+        </ul>
+      </div>
+      <div class="sc-card bull">
+        <div class="sc-prob red">25%</div><div class="sc-title">乐观：增量政策 + 量能延续</div>
+        <div class="sc-range">上证 3756–3950 · 创业板 2700–2850</div>
+        <ul>
+          <li>平准基金/长期资金入市细则落地，成交连续 3 日 &gt;1.8 万亿。</li>
+          <li>两融回升、ETF 持续净申购，科技主升浪扩散。</li>
+          <li>12/9 美联储加息落地后“利空出尽”，美股企稳。</li>
+          <li>操作：突破 3756 后加仓，持有龙头。</li>
+        </ul>
+      </div>
+      <div class="sc-card bear">
+        <div class="sc-prob green">20%</div><div class="sc-title">悲观：脉冲结束，二次探底</div>
+        <div class="sc-range">上证 3350–3400 · 创业板 2100–2200</div>
+        <ul>
+          <li>单日暴涨后连续缩量，跌破 3476 且放量。</li>
+          <li>美联储鹰派 + 美股续跌 + 12 月解禁/IPO 抽水。</li>
+          <li>政策细则低于预期，中央经济工作会议“预期差”。</li>
+          <li>操作：跌破 3476 减仓，跌破 3400 防守。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>关键日历与路标</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>事件</th><th>为什么重要</th><th>观察指标</th></tr></thead>
+          <tbody>
+            <tr><td>12/09</td><td>美联储 FOMC</td><td>25bp 加息近乎完全定价，关注点阵图与 2027 路径</td><td>美元指数、美债收益率、纳指</td></tr>
+            <tr><td>12 月上中旬</td><td>中央经济工作会议</td><td>定调 2027 年财政/货币/产业政策，是 12 月最大政策变量</td><td>赤字率、特别国债、扩内需表述</td></tr>
+            <tr><td>12/17</td><td>交通银行 1188.69 亿解禁</td><td>12 月单日解禁峰值，影响银行权重与指数</td><td>交行成交量、银行板块</td></tr>
+            <tr><td>12 月全月</td><td>解禁 4364 亿（环比 3.45 倍）</td><td>电子、银行、建材集中，科创板芯片新股多</td><td>解禁前后减持公告</td></tr>
+            <tr><td>每日</td><td>成交额 / 两融 / ETF 净申购</td><td>判断增量资金是否持续</td><td>成交 &gt;1.8 万亿、两融回升、ETF 净买入</td></tr>
+            <tr><td>每日</td><td>涨停家数 / 晋级率 / 跌停家数</td><td>判断情绪温度与接力意愿</td><td>涨停 &gt;100、跌停 &lt;10、晋级率 &gt;40%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="advice">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Investment Playbook</div><h2>投资建议：上调仓位，但不追高</h2></div>
+      <div class="sec-desc">政策底确认后，策略从“防守”转向“中性偏积极”；核心是“回踩买、分批买、留现金”，而不是在涨停板上追。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>仓位与节奏</h3>
+        <ul>
+          <li><b>总仓位：</b>60%–70%（原 60%–75% 区间下沿），现金 30%–40%；若已满仓，利用反弹降至 80% 以下。</li>
+          <li><b>加仓点：</b>上证回踩 <b>3520–3560</b> 且缩量（成交 &lt;1.5 万亿）分批加；或连续 3 日站稳 3600 后右侧加。</li>
+          <li><b>减仓点：</b>上证冲高 <b>3756</b>（MA60）附近且量能背离，减 1/3；<b>3850–3950</b>（年线）分批止盈。</li>
+          <li><b>止损：</b>收盘跌破 <b>3476</b> 且放量，视为反弹失败，仓位降至 50% 以下。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>结构：四条主线 + 一条防御</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方向</th><th>逻辑</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td><b>国产算力/半导体设备材料</b></td><td>海外管制倒逼 + 广东算力规划 + SEMI 设备 +23.2%</td><td>回踩买，优先设备/材料/晶圆制造</td></tr>
+              <tr><td><b>光模块/CPO</b></td><td>Rubin Ultra/1.6T + Bernstein 2028 年 468 亿美元</td><td>持有龙头，涨幅过大减半，不追 20cm</td></tr>
+              <tr><td><b>AI 软件/应用</b></td><td>商务部 AI 服务出海 + 企业端落地</td><td>选订单/业绩兑现，回避纯题材</td></tr>
+              <tr><td><b>机器人/汽车智能化</b></td><td>产业趋势 + 出海订单</td><td>回调布局，控制单一持仓</td></tr>
+              <tr><td><b>银行/煤炭（防御）</b></td><td>高股息、低估值</td><td>若反弹失败再增配；当前不追高股息</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>交易纪律：五条“不”</h3>
+      <div class="grid3">
+        <div class="advice"><h4>不追单日 20cm</h4><p>涨停板上的次日溢价不稳定；等回踩 5 日/10 日均线，胜率更高。</p></div>
+        <div class="advice"><h4>不满仓单押科技</h4><p>组合若 100% 科技，单日 +10% 的另一面是回撤 +10%；保留 20%–30% 现金或低相关资产。</p></div>
+        <div class="advice"><h4>不把政策底当市场底</h4><p>政策底后常见回踩；用 3476 作为纪律线，而不是用情绪做判断。</p></div>
+        <div class="advice"><h4>不忽视解禁/减持</h4><p>12 月解禁 4364 亿，电子、银行、建材集中；个股解禁前后查公告。</p></div>
+        <div class="advice"><h4>不逆势加杠杆</h4><p>两融刚出清，若快速加杠杆，波动会被放大；等趋势确认再加。</p></div>
+        <div class="advice"><h4>不线性外推</h4><p>单日 +15% 的科创50 不等于未来 15%；用情景与赔率思考，而非涨幅。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="holdings">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Portfolio Impact</div><h2>📌 持仓影响：单日组合约 +10.8%，全线受益</h2></div>
+      <div class="sec-desc">持仓高度集中在半导体/算力/光模块/智能硬件，正好是本轮反弹的弹性核心；但集中度也是最大的风险。</div>
+    </div>
+
+    <div class="card">
+      <div class="grid4">
+        <div class="kpi up"><div class="label">组合单日涨幅（估算）</div><div class="value num red">+10.83%</div><div class="sub">按持股数×涨跌幅加权</div></div>
+        <div class="kpi"><div class="label">持仓市值（估算）</div><div class="value num">97.96万</div><div class="sub">含小米 HKD 折算前的近似值</div></div>
+        <div class="kpi up"><div class="label">上涨家数</div><div class="value num red">12 / 12</div><div class="sub">全部上涨，无一下跌</div></div>
+        <div class="kpi gold"><div class="label">科技仓位占比</div><div class="value num gold">≈100%</div><div class="sub">集中度极高，需再平衡</div></div>
+      </div>
+      <div class="note">组合涨幅按 11/27 收盘价与前收价、持股数加权估算，未计汇率与手续费；市值含小米集团-W（HKD），仅作量级参考。</div>
+
+      <div id="chartHoldings" class="chart" style="margin-top:14px"></div>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>股票</th><th>方向</th><th class="r">11/27 涨幅</th><th class="r">收盘价</th><th class="r">成本</th><th class="r">浮动盈亏</th><th>操作建议</th></tr></thead>
+          <tbody>
+            <tr><td><b>新易盛</b></td><td>光模块/CPO</td><td class="r num red">+20.00%</td><td class="r num">226.84</td><td class="r num">198.50</td><td class="r num red">+14.3%</td><td>持有不追；若次日开板放量/高开低走，减半；止损 200 附近</td></tr>
+            <tr><td><b>中际旭创</b></td><td>光模块/CPO</td><td class="r num red">+19.98%</td><td class="r num">516.15</td><td class="r num">396.56</td><td class="r num red">+30.2%</td><td>核心持仓；500 上方可分批止盈 1/3；止损 460/MA10</td></tr>
+            <tr><td><b>星宸科技</b></td><td>半导体</td><td class="r num red">+16.84%</td><td class="r num">89.22</td><td class="r num">100.21</td><td class="r num green">-11.0%</td><td>反弹至成本 100 附近减仓；不补仓；止损 80</td></tr>
+            <tr><td><b>澜起科技</b></td><td>半导体</td><td class="r num red">+15.69%</td><td class="r num">144.50</td><td class="r num">128.68</td><td class="r num red">+12.3%</td><td>持有；DDR5/互连受益；止损 130</td></tr>
+            <tr><td><b>北京君正</b></td><td>半导体</td><td class="r num red">+15.65%</td><td class="r num">94.27</td><td class="r num">95.59</td><td class="r num green">-1.4%</td><td>接近解套；95–100 减仓；存储/车规逻辑持有</td></tr>
+            <tr><td><b>圣邦股份</b></td><td>半导体</td><td class="r num red">+13.38%</td><td class="r num">82.00</td><td class="r num">73.03</td><td class="r num red">+12.3%</td><td>模拟芯片；持有；止损 74</td></tr>
+            <tr><td><b>鼎捷数智</b></td><td>工业软件/AI应用</td><td class="r num red">+11.24%</td><td class="r num">33.46</td><td class="r num">34.52</td><td class="r num green">-3.1%</td><td>持有；等 AI 订单验证；止损 30.5</td></tr>
+            <tr><td><b>浪潮信息</b></td><td>算力服务器</td><td class="r num red">+10.01%</td><td class="r num">46.81</td><td class="r num">43.77</td><td class="r num red">+7.0%</td><td>持有；算力资本开支受益；止损 42.5</td></tr>
+            <tr><td><b>紫光股份</b></td><td>算力服务器</td><td class="r num red">+9.99%</td><td class="r num">23.57</td><td class="r num">22.14</td><td class="r num red">+6.4%</td><td>持有；止损 21.5</td></tr>
+            <tr><td><b>均胜电子</b></td><td>汽车零部件/机器人</td><td class="r num red">+9.39%</td><td class="r num">18.53</td><td class="r num">21.83</td><td class="r num green">-15.1%</td><td>反弹至 20–21 减仓；止损 17</td></tr>
+            <tr><td><b>小米集团-W</b></td><td>智能硬件</td><td class="r num red">+4.51%</td><td class="r num">27.80</td><td class="r num">22.66</td><td class="r num red">+22.7%</td><td>弱于科技板块；可部分止盈；止损 26</td></tr>
+            <tr><td><b>海康威视</b></td><td>智能硬件</td><td class="r num red">+3.22%</td><td class="r num">34.26</td><td class="r num">34.01</td><td class="r num red">+0.7%</td><td>防御底仓；持有；若反弹失败可作避风港</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout red"><b>组合诊断：</b>12 只持仓全部为科技/成长方向，单日 +10.83% 是“满仓科技”的奖励，也是“满仓科技”的风险提示。若指数回踩 3520，组合回撤可能同样剧烈。<b>建议：</b>利用反弹将总仓位降至 80% 以下，优先减持“涨幅过大且偏离 MA20 &gt;15%”的品种（新易盛、中际旭创可各减 1/3），保留现金等待回踩；不要在此位置加杠杆。</div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Risk Matrix</div><h2>风险清单：12 月要盯住的六件事</h2></div>
+      <div class="sec-desc">政策底之后，最大的风险不是“不涨”，而是“追高后回踩”；用纪律替代预测。</div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="risk-matrix">
+          <thead><tr><th>风险</th><th>概率</th><th>影响</th><th>监测指标</th></tr></thead>
+          <tbody>
+            <tr><td>美联储 12/9 加息 + 鹰派指引</td><td><span class="tag red">高</span></td><td>全球估值压制，外资风险偏好回落</td><td>美元指数、美债收益率、纳指、FedWatch</td></tr>
+            <tr><td>美股 AI 交易继续出清</td><td><span class="tag red">中高</span></td><td>科技情绪传导，A 股成长承压</td><td>纳指100、VIX、英伟达/博通</td></tr>
+            <tr><td>12 月解禁 4364 亿 + IPO</td><td><span class="tag red">高</span></td><td>供给抽水，小盘/次新压力更大</td><td>解禁日历、减持公告、成交额</td></tr>
+            <tr><td>政策细则低于预期</td><td><span class="tag gold">中</span></td><td>“政策底”交易退潮，回踩 3476</td><td>中央经济工作会议、平准基金细则</td></tr>
+            <tr><td>盈利验证不足</td><td><span class="tag gold">中</span></td><td>高估值科技板块杀业绩</td><td>PMI、电子/半导体订单、Q4 预告</td></tr>
+            <tr><td>单日情绪过热后的分化</td><td><span class="tag red">高</span></td><td>涨停潮次日炸板，追高被套</td><td>涨停/跌停家数、晋级率、成交额</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout green"><b>对冲思路：</b>保留 20%–30% 现金、不要把科技仓位打到 100%；若担心外部风险，可用低相关的高股息/黄金 ETF 做小幅对冲，但不要在本轮政策底初期过度防御。</div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="sec-head"><div><div class="sec-kicker">Sources &amp; Notes</div><h2>数据与资料来源</h2></div></div>
+    <div class="card">
+      <h3>主要来源</h3>
+      <ol class="sources">
+        <li><a href="https://finance.cnr.cn/gundong/20261128/t20261128_527885868.shtml" target="_blank" rel="noopener">央广网：A股周五放量大涨 创业板指涨逾11%</a></li>
+        <li><a href="http://news.cnr.cn/native/gd/20261127/t20261127_527885084.shtml" target="_blank" rel="noopener">央广网：事关资本市场，国务院常务会议最新部署</a></li>
+        <li><a href="https://www.cnfin.com/yw-lb/detail/20261127/4501331_1.html" target="_blank" rel="noopener">新华财经：首提“国家队”稳市 国常会释放多重信号</a></li>
+        <li><a href="https://news.cctv.com/2026/11/28/ARTIy7XzsOvVYKBOnFfWUHy5261128.shtml" target="_blank" rel="noopener">央视网：持续深化资本市场投融资综合改革打出“组合拳”</a></li>
+        <li><a href="https://finance.sina.cn/2026-11-27/detail-inkaczqm3293187.d.html" target="_blank" rel="noopener">新浪财经：利好提振 A股午后全线拉升 港股同步走强</a></li>
+        <li><a href="https://fund.eastmoney.com/a/202611273941691866.html" target="_blank" rel="noopener">东方财富：国常会罕见午间“明牌” 科技股应声起飞 大资金持续进场</a></li>
+        <li><a href="https://www.chnfund.com/article/AR10648a6d-9c1f-c80b-d391-3a252ecf9aab" target="_blank" rel="noopener">中国基金报：国常会释放“稳市场”信号，十大券商首席观点</a></li>
+        <li><a href="https://www.163.com/dy/article/LCOQCSDF0514R9OJ.html" target="_blank" rel="noopener">网易财经：创业板指涨超11%！机构：政策底信号强烈，趋势反转仍需看量能</a></li>
+        <li><a href="https://finance.cnr.cn/gundong/20261125/t20261125_527882491.shtml" target="_blank" rel="noopener">央广网：MLF逆回购组合操作 央行精准调控流动性</a></li>
+        <li><a href="https://fund.eastmoney.com/a/202611263940453685.html" target="_blank" rel="noopener">东方财富：三家国有大行齐发声，回购增持贷款合计超4600亿元</a></li>
+        <li><a href="https://stock.10jqka.com.cn/20261127/c682293611.shtml" target="_blank" rel="noopener">同花顺：国常会稳市政策推动 A股午后拉升 科创50涨近14%</a></li>
+        <li><a href="https://finance.sina.com.cn/wm/2026-11-27/doc-inkaencz1058292.shtml" target="_blank" rel="noopener">新浪财经：恒科指数猛涨6%，港股AI产业链爆发</a></li>
+        <li><a href="http://stock.10jqka.com.cn/20261127/c682320461.shtml" target="_blank" rel="noopener">同花顺：12月解禁市值超4300亿元创年内次高</a></li>
+        <li><a href="https://www.bbtnews.com.cn/2026/1127/612430.shtml" target="_blank" rel="noopener">北京商报：三大人民币汇率报价全线升值</a></li>
+        <li><a href="https://www.cls.cn/detail/2393946" target="_blank" rel="noopener">财联社：外围股市拖累A股大跌，公募一线解读</a></li>
+        <li><a href="https://fund.eastmoney.com/a/202611273942014271.html" target="_blank" rel="noopener">东方财富：国常会重磅定调！A股午后强势反弹，后市如何布局</a></li>
+      </ol>
+      <div class="note" style="margin-top:10px">本地数据：盘后简报（2026-11-24 至 11-27）、拥挤度日报（11-27）、ETF资金流（11-27）、情绪日报（11-27）、持仓快照（holdings.json）、腾讯财经日K。ETF 净申购为“份额变化×收盘价”估算，不是官方披露；主力净流入为东财超大单口径，非真实席位数据。</div>
+      <div class="disclaimer">本报告为研究复盘，所有观点基于公开数据与情景假设，不构成任何投资建议或收益承诺。市场有风险，决策需结合自身风险承受能力与持仓情况。报告中“概率”为主观情景权重，不是统计保证；历史基率存在样本偏差，请谨慎使用。</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>A股 11·27 反弹深度复盘 · 政策底、情绪底与产业底的三重共振 · 2026-11-28</div>
+    <div style="margin-top:6px">由 buddy_stock 生成 · 数据截至 2026-11-27 收盘 · 仅供研究参考</div>
+  </div>
+</footer>
+
+<script src="echarts.min.js"></script>
+<script>
+const DATA = {"index":[{"d":"07-03","c":4043.64,"v":602.01,"ma20":4063.84,"ma60":4084.96},{"d":"07-06","c":4041.24,"v":590.36,"ma20":4064.51,"ma60":4087.48},{"d":"07-07","c":3990.24,"v":514.45,"ma20":4066.06,"ma60":4087.4},{"d":"07-08","c":3970.88,"v":496.23,"ma20":4064.1,"ma60":4087.47},{"d":"07-09","c":4036.59,"v":553.06,"ma20":4066.27,"ma60":4088.31},{"d":"07-10","c":3996.16,"v":627.45,"ma20":4066.73,"ma60":4088.44},{"d":"07-13","c":3913.79,"v":590.91,"ma20":4060.84,"ma60":4086.56},{"d":"07-14","c":3967.13,"v":579.98,"ma20":4054.37,"ma60":4085.56},{"d":"07-15","c":3955.58,"v":576.21,"ma20":4047.56,"ma60":4083.89},{"d":"07-16","c":3882.41,"v":535.28,"ma20":4036.27,"ma60":4081.08},{"d":"07-17","c":3764.15,"v":650.45,"ma20":4019.96,"ma60":4075.78},{"d":"07-20","c":3796.28,"v":709.23,"ma20":4001.62,"ma60":4070.96},{"d":"07-21","c":3864.37,"v":735.02,"ma20":3989.52,"ma60":4066.93},{"d":"07-22","c":3867.03,"v":614.26,"ma20":3977.33,"ma60":4063.16},{"d":"07-23","c":3876.78,"v":562.12,"ma20":3965.16,"ma60":4059.78},{"d":"07-24","c":3814.2,"v":508.2,"ma20":3954.51,"ma60":4055.24},{"d":"07-27","c":3858.25,"v":504.88,"ma20":3943.72,"ma60":4051.57},{"d":"07-28","c":3813.31,"v":494.83,"ma20":3929.67,"ma60":4046.66},{"d":"07-29","c":3828.47,"v":571.23,"ma20":3915.47,"ma60":4041.94},{"d":"07-30","c":3804.69,"v":592.3,"ma20":3904.26,"ma60":4036.01},{"d":"07-31","c":3832.26,"v":597.53,"ma20":3893.69,"ma60":4030.21},{"d":"08-03","c":3809.66,"v":524.52,"ma20":3882.11,"ma60":4024.04},{"d":"08-04","c":3822.28,"v":540.32,"ma20":3873.71,"ma60":4017.33},{"d":"08-05","c":3878.43,"v":592.16,"ma20":3869.09,"ma60":4011.73},{"d":"08-06","c":3900.35,"v":588.56,"ma20":3862.28,"ma60":4006.03},{"d":"08-07","c":3940.04,"v":564.99,"ma20":3859.47,"ma60":4002.06},{"d":"08-10","c":3966.59,"v":542.12,"ma20":3862.11,"ma60":3999.25},{"d":"08-11","c":3934.09,"v":529.49,"ma20":3860.46,"ma60":3995.96},{"d":"08-12","c":3946.68,"v":503.26,"ma20":3860.02,"ma60":3992.24},{"d":"08-13","c":3926.96,"v":572.79,"ma20":3862.24,"ma60":3988.32},{"d":"08-14","c":3927.18,"v":499.53,"ma20":3870.39,"ma60":3985.82},{"d":"08-17","c":3982.65,"v":489.83,"ma20":3879.71,"ma60":3983.65},{"d":"08-18","c":3990.3,"v":511.23,"ma20":3886.01,"ma60":3980.94},{"d":"08-19","c":3894.42,"v":572.19,"ma20":3887.38,"ma60":3976.76},{"d":"08-20","c":3903.72,"v":506.63,"ma20":3888.73,"ma60":3973.6},{"d":"08-21","c":3905.2,"v":446.9,"ma20":3893.28,"ma60":3970.37},{"d":"08-24","c":3882.01,"v":486.93,"ma20":3894.46,"ma60":3967.26},{"d":"08-25","c":3889.44,"v":464.12,"ma20":3898.27,"ma60":3964.46},{"d":"08-26","c":3912.52,"v":489.55,"ma20":3902.47,"ma60":3961.75},{"d":"08-27","c":3956.57,"v":516.78,"ma20":3910.07,"ma60":3959.62},{"d":"08-28","c":3952.18,"v":510.58,"ma20":3916.06,"ma60":3957.86},{"d":"08-31","c":3986.3,"v":576.66,"ma20":3924.9,"ma60":3957.17},{"d":"09-01","c":3979.89,"v":573.54,"ma20":3932.78,"ma60":3957.52},{"d":"09-02","c":3941.39,"v":516.47,"ma20":3935.92,"ma60":3956.37},{"d":"09-03","c":3942.09,"v":496.99,"ma20":3938.01,"ma60":3955.52},{"d":"09-04","c":3930.12,"v":537.29,"ma20":3937.52,"ma60":3954.57},{"d":"09-07","c":3932.7,"v":477.38,"ma20":3935.82,"ma60":3952.92},{"d":"09-08","c":3940.55,"v":529.99,"ma20":3936.14,"ma60":3950.33},{"d":"09-09","c":3951.51,"v":517.5,"ma20":3936.38,"ma60":3947.99},{"d":"09-10","c":3934.4,"v":484.68,"ma20":3936.76,"ma60":3945.09},{"d":"09-11","c":3888.11,"v":579.12,"ma20":3934.8,"ma60":3941.72},{"d":"09-14","c":3885.33,"v":458.89,"ma20":3929.94,"ma60":3937.09},{"d":"09-15","c":3864.28,"v":440.91,"ma20":3923.64,"ma60":3933.06},{"d":"09-16","c":3891.6,"v":459.13,"ma20":3923.5,"ma60":3929.4},{"d":"09-17","c":3875.6,"v":452.89,"ma20":3922.09,"ma60":3925.32},{"d":"09-18","c":3911.87,"v":485.71,"ma20":3922.42,"ma60":3923.4},{"d":"09-21","c":3949.91,"v":502.35,"ma20":3925.82,"ma60":3921.34},{"d":"09-22","c":3952.13,"v":506.15,"ma20":3928.95,"ma60":3918.96},{"d":"09-23","c":3936.52,"v":466.91,"ma20":3930.15,"ma60":3916.03},{"d":"09-24","c":3888.37,"v":438.53,"ma20":3926.74,"ma60":3913.69},{"d":"09-28","c":3823.62,"v":452.35,"ma20":3920.31,"ma60":3910.02},{"d":"09-29","c":3830.45,"v":399.47,"ma20":3912.52,"ma60":3906.51},{"d":"09-30","c":3842.19,"v":414.56,"ma20":3905.64,"ma60":3904.04},{"d":"10-08","c":3811.9,"v":482.2,"ma20":3899.16,"ma60":3901.39},{"d":"10-09","c":3813.79,"v":535.15,"ma20":3892.75,"ma60":3897.68},{"d":"10-12","c":3797.24,"v":461.45,"ma20":3886.1,"ma60":3894.36},{"d":"10-13","c":3800.86,"v":483.31,"ma20":3879.51,"ma60":3892.48},{"d":"10-14","c":3767.23,"v":445.96,"ma20":3870.85,"ma60":3889.15},{"d":"10-15","c":3707.48,"v":510.16,"ma20":3858.64,"ma60":3885.01},{"d":"10-16","c":3716.28,"v":472.63,"ma20":3847.74,"ma60":3882.25},{"d":"10-19","c":3730.92,"v":417.79,"ma20":3839.88,"ma60":3881.69},{"d":"10-20","c":3735.37,"v":408.69,"ma20":3832.38,"ma60":3880.68},{"d":"10-21","c":3713.03,"v":378.29,"ma20":3824.82,"ma60":3878.15},{"d":"10-22","c":3658.03,"v":437.69,"ma20":3813.14,"ma60":3874.67},{"d":"10-23","c":3690.48,"v":552.84,"ma20":3803.88,"ma60":3871.57},{"d":"10-26","c":3697.52,"v":432.79,"ma20":3793.17,"ma60":3869.62},{"d":"10-27","c":3648.3,"v":417.79,"ma20":3778.09,"ma60":3866.12},{"d":"10-28","c":3681.47,"v":433.62,"ma20":3764.55,"ma60":3863.93},{"d":"10-29","c":3651.43,"v":443.56,"ma20":3750.3,"ma60":3860.97},{"d":"10-30","c":3599.02,"v":497.97,"ma20":3735.83,"ma60":3857.55},{"d":"11-02","c":3638.03,"v":565.37,"ma20":3726.55,"ma60":3854.31},{"d":"11-03","c":3608.1,"v":536.85,"ma20":3715.43,"ma60":3850.95},{"d":"11-04","c":3686.17,"v":599.39,"ma20":3707.63,"ma60":3848.68},{"d":"11-05","c":3689.91,"v":571.29,"ma20":3701.53,"ma60":3845.54},{"d":"11-06","c":3649.18,"v":477.04,"ma20":3693.3,"ma60":3841.35},{"d":"11-09","c":3660.79,"v":427.72,"ma20":3686.48,"ma60":3836.7},{"d":"11-10","c":3663.72,"v":404.87,"ma20":3679.62,"ma60":3831.65},{"d":"11-11","c":3680.64,"v":433.12,"ma20":3675.29,"ma60":3827.43},{"d":"11-12","c":3655.83,"v":496.53,"ma20":3672.71,"ma60":3822.58},{"d":"11-13","c":3634.35,"v":472.29,"ma20":3668.61,"ma60":3817.7},{"d":"11-16","c":3602.57,"v":461.64,"ma20":3662.2,"ma60":3812.29},{"d":"11-17","c":3584.58,"v":444.07,"ma20":3654.66,"ma60":3805.66},{"d":"11-18","c":3587.83,"v":423.93,"ma20":3648.4,"ma60":3798.95},{"d":"11-19","c":3577.62,"v":412.91,"ma20":3644.38,"ma60":3793.67},{"d":"11-20","c":3533.79,"v":499.71,"ma20":3636.54,"ma60":3787.51},{"d":"11-23","c":3538.95,"v":512.19,"ma20":3628.61,"ma60":3781.4},{"d":"11-24","c":3548.37,"v":493.53,"ma20":3623.62,"ma60":3775.84},{"d":"11-25","c":3476.47,"v":472.56,"ma20":3613.37,"ma60":3768.96},{"d":"11-26","c":3476.88,"v":454.06,"ma20":3604.64,"ma60":3761.7},{"d":"11-27","c":3606.49,"v":634.63,"ma20":3605.01,"ma60":3755.86}],"sent":[{"d":"10-29","ret":-0.82,"amt":15710,"zt":39,"up":17,"down":31},{"d":"10-30","ret":-1.44,"amt":16880,"zt":47,"up":10,"down":37},{"d":"11-02","ret":1.08,"amt":17956,"zt":125,"up":35,"down":12},{"d":"11-03","ret":-0.82,"amt":17156,"zt":48,"up":2023,"down":3045},{"d":"11-04","ret":2.16,"amt":20522,"zt":118,"up":4331,"down":764},{"d":"11-05","ret":0.1,"amt":21353,"zt":84,"up":4538,"down":603},{"d":"11-06","ret":-1.1,"amt":16718,"zt":32,"up":716,"down":4431},{"d":"11-09","ret":0.32,"amt":14947,"zt":54,"up":2043,"down":3009},{"d":"11-10","ret":0.08,"amt":15170,"zt":93,"up":4003,"down":1073},{"d":"11-11","ret":0.46,"amt":16889,"zt":85,"up":3381,"down":1647},{"d":"11-12","ret":-0.67,"amt":19460,"zt":37,"up":873,"down":4600},{"d":"11-13","ret":-0.59,"amt":16672,"zt":37,"up":744,"down":4415},{"d":"11-16","ret":-0.87,"amt":14943,"zt":32,"up":1109,"down":4019},{"d":"11-17","ret":-0.5,"amt":14677,"zt":37,"up":1216,"down":3882},{"d":"11-18","ret":0.09,"amt":13802,"zt":41,"up":1277,"down":3823},{"d":"11-20","ret":-1.23,"amt":14313,"zt":28,"up":297,"down":4897},{"d":"11-24","ret":0.27,"amt":16680,"zt":55,"up":1838,"down":3267},{"d":"11-25","ret":-2.03,"amt":13928,"zt":51,"up":8,"down":45},{"d":"11-26","ret":0.01,"amt":13261,"zt":65,"up":1163,"down":2728},{"d":"11-27","ret":3.73,"amt":20176,"zt":300,"up":5025,"down":181}],"margin":[{"d":"07-16","rzye":28377},{"d":"07-17","rzye":27576},{"d":"07-20","rzye":26978},{"d":"07-21","rzye":26979},{"d":"07-22","rzye":26986},{"d":"07-23","rzye":26889},{"d":"07-24","rzye":26666},{"d":"07-27","rzye":26767},{"d":"07-28","rzye":26469},{"d":"07-29","rzye":26213},{"d":"07-30","rzye":25845},{"d":"07-31","rzye":25891},{"d":"08-03","rzye":25804},{"d":"08-04","rzye":25923},{"d":"08-05","rzye":26045},{"d":"08-06","rzye":26156},{"d":"08-07","rzye":26225},{"d":"08-10","rzye":26366},{"d":"08-11","rzye":26379},{"d":"08-12","rzye":26474},{"d":"08-13","rzye":26497},{"d":"08-14","rzye":26479},{"d":"08-17","rzye":26657},{"d":"08-18","rzye":26709},{"d":"08-19","rzye":26412},{"d":"08-20","rzye":26395},{"d":"08-21","rzye":26333},{"d":"08-24","rzye":26291},{"d":"08-25","rzye":26284},{"d":"08-26","rzye":26251},{"d":"08-27","rzye":26364},{"d":"08-28","rzye":26302},{"d":"08-31","rzye":26355},{"d":"09-01","rzye":26369},{"d":"09-02","rzye":26316},{"d":"09-03","rzye":26275},{"d":"09-04","rzye":26093},{"d":"09-07","rzye":26207},{"d":"09-08","rzye":26226},{"d":"09-09","rzye":26194},{"d":"09-10","rzye":26172},{"d":"09-11","rzye":26026},{"d":"09-14","rzye":25977},{"d":"09-15","rzye":25983},{"d":"09-16","rzye":26075},{"d":"09-17","rzye":26099},{"d":"09-18","rzye":26087},{"d":"09-21","rzye":26230},{"d":"09-22","rzye":26264},{"d":"09-23","rzye":26253},{"d":"09-24","rzye":26079},{"d":"09-28","rzye":25817},{"d":"09-29","rzye":25797},{"d":"09-30","rzye":25405},{"d":"10-08","rzye":25446},{"d":"10-09","rzye":25301},{"d":"10-12","rzye":25253},{"d":"10-13","rzye":25163},{"d":"10-14","rzye":25056},{"d":"10-15","rzye":24742},{"d":"10-16","rzye":24597},{"d":"10-19","rzye":24534},{"d":"10-20","rzye":24512},{"d":"10-21","rzye":24503},{"d":"10-22","rzye":24269},{"d":"10-23","rzye":24027},{"d":"10-26","rzye":23971},{"d":"10-27","rzye":23810},{"d":"10-28","rzye":23830},{"d":"10-29","rzye":23567},{"d":"10-30","rzye":23153},{"d":"11-02","rzye":23027},{"d":"11-03","rzye":22705},{"d":"11-04","rzye":22718},{"d":"11-05","rzye":22785},{"d":"11-06","rzye":22549},{"d":"11-09","rzye":22670},{"d":"11-10","rzye":22657},{"d":"11-11","rzye":22731},{"d":"11-12","rzye":22738},{"d":"11-13","rzye":22572},{"d":"11-16","rzye":22357},{"d":"11-17","rzye":22171},{"d":"11-18","rzye":22083},{"d":"11-19","rzye":21927},{"d":"11-20","rzye":21509},{"d":"11-23","rzye":21419},{"d":"11-24","rzye":21422},{"d":"11-25","rzye":21214},{"d":"11-26","rzye":21056}],"holdings":[{"code":"002415","name":"海康威视","price":34.26,"prev":33.19,"pct":3.22,"turn":0.76,"pe":17.65,"amp":4.82,"mcap":3139.88,"pb":3.73,"cost":34.005,"pnl":0.7,"value":137040,"prev_value":132760},{"code":"300378","name":"鼎捷数智","price":33.46,"prev":30.08,"pct":11.24,"turn":6.75,"pe":29.19,"amp":11.54,"mcap":90.86,"pb":3.71,"cost":34.5206,"pnl":-3.1,"value":137186,"prev_value":123328},{"code":"600699","name":"均胜电子","price":18.53,"prev":16.94,"pct":9.39,"turn":3.67,"pe":24.49,"amp":11.28,"mcap":287.36,"pb":1.7,"cost":21.8291,"pnl":-15.1,"value":113033,"prev_value":103334},{"code":"300223","name":"君正股份","price":94.27,"prev":81.51,"pct":15.65,"turn":11.38,"pe":17.74,"amp":15.58,"mcap":485.44,"pb":2.78,"cost":95.5933,"pnl":-1.4,"value":113124,"prev_value":97812},{"code":"01810","name":"小米集团-W","price":27.8,"prev":26.6,"pct":4.51,"turn":0.0,"pe":15.52,"amp":6.02,"mcap":7155.9279,"pb":null,"cost":22.6553,"pnl":22.7,"value":100080,"prev_value":95760},{"code":"301536","name":"星宸科技","price":89.22,"prev":76.36,"pct":16.84,"turn":10.2,"pe":22.57,"amp":16.68,"mcap":376.95,"pb":8.63,"cost":100.2077,"pnl":-11.0,"value":80298,"prev_value":68724},{"code":"000938","name":"紫光股份","price":23.57,"prev":21.43,"pct":9.99,"turn":4.9,"pe":22.07,"amp":9.47,"mcap":674.12,"pb":3.65,"cost":22.1433,"pnl":6.4,"value":70710,"prev_value":64290},{"code":"688008","name":"澜起科技","price":144.5,"prev":124.9,"pct":15.69,"turn":4.51,"pe":45.92,"amp":16.36,"mcap":1763.68,"pb":7.96,"cost":128.6763,"pnl":12.3,"value":57800,"prev_value":49960},{"code":"000977","name":"浪潮信息","price":46.81,"prev":42.55,"pct":10.01,"turn":4.97,"pe":14.14,"amp":9.66,"mcap":687.39,"pb":2.7,"cost":43.765,"pnl":7.0,"value":46810,"prev_value":42550},{"code":"300661","name":"圣邦股份","price":82.0,"prev":72.32,"pct":13.38,"turn":2.88,"pe":59.84,"amp":14.68,"mcap":564.13,"pb":5.2,"cost":73.025,"pnl":12.3,"value":49200,"prev_value":43392},{"code":"300308","name":"中际旭创","price":516.15,"prev":430.18,"pct":19.98,"turn":6.38,"pe":23.47,"amp":19.87,"mcap":6079.78,"pb":6.44,"cost":396.56,"pnl":30.2,"value":51615,"prev_value":43018},{"code":"300502","name":"新易盛","price":226.84,"prev":189.03,"pct":20.0,"turn":10.39,"pe":21.7,"amp":20.44,"mcap":3163.82,"pb":11.32,"cost":198.5,"pnl":14.3,"value":22684,"prev_value":18903}],"port_ret":10.83,"sectors_top":[{"name":"半导体设备","ret":17.6},{"name":"半导体材料","ret":16.57},{"name":"集成电路制造","ret":16.49},{"name":"半导体","ret":15.0},{"name":"数字芯片设计","ret":14.32},{"name":"通信网络设备及器件","ret":13.48},{"name":"电子","ret":12.48},{"name":"印制电路板","ret":11.65},{"name":"垂直应用软件","ret":11.65},{"name":"软件开发","ret":11.46}],"sectors_bottom":[{"name":"动力煤","ret":1.2},{"name":"煤炭","ret":1.19},{"name":"煤炭开采","ret":1.14},{"name":"白色家电","ret":1.06},{"name":"空调","ret":0.03},{"name":"城商行","ret":-0.99}],"etf":{"d1":411.7,"d5":1067.0,"d20":4575.5,"cum":7834.0},"global":[{"name":"恒生指数","price":22694.77,"pct":2.11},{"name":"道琼斯","price":50182.95,"pct":0.33},{"name":"纳斯达克","price":23585.8,"pct":-0.62},{"name":"标普500","price":7182.78,"pct":-0.25},{"name":"纽约黄金","price":3675.81,"pct":3.12},{"name":"布伦特原油","price":91.45,"pct":-0.24},{"name":"纽约原油","price":84.22,"pct":0.65}]};
+const charts = {};
+const C = () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    text: dark ? '#c6cfdd' : '#374151',
+    muted: dark ? '#93a0b4' : '#6b7280',
+    line: dark ? '#263243' : '#e3e8f0',
+    up: dark ? '#ff6b6b' : '#d92b2b',
+    down: dark ? '#42d392' : '#0f8a5f',
+    brand: dark ? '#6ea2ff' : '#1d4ed8',
+    gold: dark ? '#e5b45a' : '#a9700a',
+    purple: dark ? '#a795ff' : '#6d5bd0',
+    bg: dark ? '#121923' : '#ffffff',
+    area: dark ? 'rgba(110,162,255,.14)' : 'rgba(29,78,216,.10)'
+  };
+};
+
+function initChart(id, option) {
+  const el = document.getElementById(id);
+  if (!el || !window.echarts) return;
+  if (charts[id]) { charts[id].dispose(); }
+  charts[id] = echarts.init(el, null, { renderer: 'canvas' });
+  charts[id].setOption(option);
+}
+
+function renderAll() {
+  const c = C();
+  const axisBase = {
+    axisLine: { lineStyle: { color: c.line } },
+    axisTick: { show: false },
+    axisLabel: { color: c.muted, fontSize: 11 },
+    splitLine: { lineStyle: { color: c.line, type: 'dashed' } }
+  };
+
+  // 1. 上证指数
+  const idx = DATA.index;
+  initChart('chartIndex', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text, fontSize: 12 } },
+    legend: { data: ['收盘', 'MA20', 'MA60'], textStyle: { color: c.muted }, top: 0, itemWidth: 14, itemHeight: 8 },
+    grid: { left: 52, right: 56, top: 38, bottom: 46 },
+    xAxis: { type: 'category', data: idx.map(x => x.d), ...axisBase, splitLine: { show: false } },
+    yAxis: [
+      { type: 'value', scale: true, ...axisBase, axisLabel: { color: c.muted, fontSize: 11 } },
+      { type: 'value', name: '成交量(亿手)', nameTextStyle: { color: c.muted, fontSize: 11 }, ...axisBase, splitLine: { show: false } }
+    ],
+    series: [
+      { name: '收盘', type: 'line', data: idx.map(x => x.c), symbol: 'none', lineStyle: { width: 2.4, color: c.brand }, itemStyle: { color: c.brand }, z: 5,
+        markLine: { silent: true, symbol: 'none', label: { color: c.muted, fontSize: 10, position: 'insideStartTop' }, lineStyle: { color: c.gold, type: 'dashed', width: 1 },
+          data: [{ yAxis: 3476, name: '双底 3476' }, { yAxis: 3756, name: 'MA60 3756' }] } },
+      { name: 'MA20', type: 'line', data: idx.map(x => x.ma20), symbol: 'none', lineStyle: { width: 1.4, color: c.purple }, itemStyle: { color: c.purple } },
+      { name: 'MA60', type: 'line', data: idx.map(x => x.ma60), symbol: 'none', lineStyle: { width: 1.4, color: c.gold }, itemStyle: { color: c.gold } },
+      { name: '成交量', type: 'bar', yAxisIndex: 1, data: idx.map(x => x.v), itemStyle: { color: c.area }, barWidth: '55%' }
+    ]
+  });
+
+  // 2. 板块
+  const sec = DATA.sectors_top.concat(DATA.sectors_bottom);
+  const names = sec.map(x => x.name).reverse();
+  const vals = sec.map(x => x.ret).reverse();
+  initChart('chartSector', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    grid: { left: 92, right: 34, top: 10, bottom: 30 },
+    xAxis: { type: 'value', ...axisBase, axisLabel: { color: c.muted, fontSize: 11, formatter: '{value}%' } },
+    yAxis: { type: 'category', data: names, ...axisBase, axisLabel: { color: c.text, fontSize: 11 }, splitLine: { show: false } },
+    series: [{ type: 'bar', data: vals, barWidth: '62%',
+      itemStyle: { color: p => p.value >= 0 ? c.up : c.down, borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: 'right', color: c.muted, fontSize: 10, formatter: p => p.value.toFixed(1) + '%' } }]
+  });
+
+  // 3. 情绪
+  const s = DATA.sent;
+  initChart('chartSentiment', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    legend: { data: ['成交额(亿)', '涨停家数'], textStyle: { color: c.muted }, top: 0, itemWidth: 14, itemHeight: 8 },
+    grid: { left: 54, right: 54, top: 38, bottom: 40 },
+    xAxis: { type: 'category', data: s.map(x => x.d), ...axisBase, splitLine: { show: false }, axisLabel: { color: c.muted, fontSize: 10, rotate: 35 } },
+    yAxis: [
+      { type: 'value', ...axisBase, axisLabel: { color: c.muted, fontSize: 11 } },
+      { type: 'value', ...axisBase, splitLine: { show: false }, axisLabel: { color: c.muted, fontSize: 11 } }
+    ],
+    series: [
+      { name: '成交额(亿)', type: 'bar', data: s.map(x => x.amt), itemStyle: { color: c.area }, barWidth: '55%' },
+      { name: '涨停家数', type: 'line', yAxisIndex: 1, data: s.map(x => x.zt), symbol: 'circle', symbolSize: 5, lineStyle: { width: 2, color: c.up }, itemStyle: { color: c.up } }
+    ]
+  });
+
+  // 4. ETF
+  const e = DATA.etf;
+  initChart('chartEtf', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    grid: { left: 54, right: 24, top: 24, bottom: 30 },
+    xAxis: { type: 'category', data: ['11/27单日', '近5日', '近20日', '累计(10/13起)'], ...axisBase, splitLine: { show: false }, axisLabel: { color: c.muted, fontSize: 11 } },
+    yAxis: { type: 'value', ...axisBase, axisLabel: { color: c.muted, fontSize: 11, formatter: '{value}亿' } },
+    series: [{ type: 'bar', data: [e.d1, e.d5, e.d20, e.cum], barWidth: '48%',
+      itemStyle: { color: p => p.dataIndex === 3 ? c.purple : c.up, borderRadius: [5, 5, 0, 0] },
+      label: { show: true, position: 'top', color: c.text, fontSize: 11, formatter: p => p.value.toFixed(0) + '亿' } }]
+  });
+
+  // 5. 两融
+  const m = DATA.margin;
+  initChart('chartMargin', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    grid: { left: 58, right: 24, top: 24, bottom: 36 },
+    xAxis: { type: 'category', data: m.map(x => x.d), ...axisBase, splitLine: { show: false }, axisLabel: { color: c.muted, fontSize: 10, interval: Math.max(0, Math.floor(m.length / 6)) } },
+    yAxis: { type: 'value', scale: true, ...axisBase, axisLabel: { color: c.muted, fontSize: 11, formatter: v => (v / 10000).toFixed(1) + '万亿' } },
+    series: [{ type: 'line', data: m.map(x => x.rzye), symbol: 'none', lineStyle: { width: 2.2, color: c.down },
+      areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: c.down + '44' }, { offset: 1, color: c.down + '00' }] } } }]
+  });
+
+  // 6. 持仓
+  const h = DATA.holdings.slice().sort((a, b) => a.pct - b.pct);
+  initChart('chartHoldings', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    grid: { left: 96, right: 46, top: 12, bottom: 30 },
+    xAxis: { type: 'value', ...axisBase, axisLabel: { color: c.muted, fontSize: 11, formatter: '{value}%' } },
+    yAxis: { type: 'category', data: h.map(x => x.name), ...axisBase, axisLabel: { color: c.text, fontSize: 11 }, splitLine: { show: false } },
+    series: [{ type: 'bar', data: h.map(x => x.pct), barWidth: '60%',
+      itemStyle: { color: c.up, borderRadius: [0, 5, 5, 0] },
+      label: { show: true, position: 'right', color: c.muted, fontSize: 10, formatter: p => '+' + p.value.toFixed(1) + '%' } }]
+  });
+
+  // 7. 雷达
+  initChart('chartRadar', {
+    backgroundColor: 'transparent',
+    animationDuration: 600,
+    tooltip: { backgroundColor: c.bg, borderColor: c.line, textStyle: { color: c.text } },
+    radar: {
+      indicator: [
+        { name: '政策', max: 100 }, { name: '情绪', max: 100 }, { name: '产业', max: 100 },
+        { name: '技术', max: 100 }, { name: '估值', max: 100 }, { name: '外围', max: 100 }
+      ],
+      radius: '64%', center: ['50%', '54%'],
+      axisName: { color: c.text, fontSize: 12 },
+      splitLine: { lineStyle: { color: c.line } },
+      splitArea: { areaStyle: { color: [c.area, 'transparent'] } },
+      axisLine: { lineStyle: { color: c.line } }
+    },
+    series: [{ type: 'radar', data: [{ value: [95, 69, 61, 55, 55, 35], name: '11/27 六维评分' }],
+      symbol: 'circle', symbolSize: 5, lineStyle: { color: c.brand, width: 2 }, itemStyle: { color: c.brand },
+      areaStyle: { color: c.area } }]
+  });
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 白天' : '🌙 夜间';
+  setTimeout(renderAll, 30);
+}
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+(function initTheme() {
+  const saved = localStorage.getItem('theme');
+  const t = saved || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 白天' : '🌙 夜间';
+})();
+window.addEventListener('load', renderAll);
+window.addEventListener('resize', () => { Object.values(charts).forEach(ch => ch && ch.resize()); });
+</script>
+
+
+</body></html>
